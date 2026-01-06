@@ -110,6 +110,18 @@
         right: 0px !important;
         top: 68px !important;
     }
+    .contactForm form input {
+        width: 365px;
+    }
+    .contactForm form label {
+        width: 365px;
+    }
+    .contactForm form input[type="file"] {
+        width: 365px;
+    }
+    .commentForm form input {
+        width: 365px;
+    }
 }
 @media (min-width: 1280px) and (max-width: 1400px){
     /**************** Header ***************/
@@ -186,7 +198,13 @@
         height: 295px !important;
     }
 }
-@media (min-width: 992px) and (max-width: 1200px){
+@media (min-width: 320px) and (max-width: 1199px){
+    .commentDiv{
+        display: flex;
+        flex-direction: column;
+    }
+}
+@media (min-width: 992px) and (max-width: 1199px){
     /**************** Header ***************/
     .mainMenu {
         width: 50%;
@@ -1528,6 +1546,15 @@
     }
     #map {
         height: 400px;
+    }
+    .contactDiv{
+        display: flex;
+        flex-direction: column;
+        /* justify-content: space-between; */
+    }
+    .adminContactDiv{
+        display: flex;
+        flex-direction: column;
     }
     /**************** Event Page ***************/
     .eventThumb {

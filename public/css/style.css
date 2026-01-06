@@ -798,9 +798,9 @@ body.hasAdminFixedHeader {
 .commonTittle.folio{
     padding-bottom: 23px;
 }
-.portfolioArea.commonSection{
+/* .portfolioArea.commonSection{
     padding-bottom: 24px;
-}
+} */
 .folioSubTittle{
     background: #e2396f none repeat scroll 0 0;
     color: #fff;
@@ -1324,6 +1324,7 @@ div.pp_default .pp_close{
 .postContent {
     background: #fff;
     padding: 0 37px 45px;
+    /* position: relative; */
 }
 .postContent h3 a{
     color: #404040;
@@ -1340,7 +1341,8 @@ div.pp_default .pp_close{
 }
 /************************ Subscribe Section *******************************/
 .subscribeArea{
-    padding: 120px 0;
+    padding: 70px 0;
+    /* padding: 120px 0; */
     background: #fff;
     position: relative;
 }
@@ -1447,12 +1449,13 @@ div.pp_default .pp_close{
 }
 .footerContent p{
     font-size: 30px;
-    line-height: .9;
+    line-height: 1.1;
     color: #fff;
 }
 .copyRight{
-    padding: 80px 0;
-    background: #fff;
+    padding-top: 34px;
+    /* padding: 80px 0; */
+    /* background: #fff; */
 }
 .copyRight p{
     font-size: 16px;
@@ -1610,8 +1613,13 @@ div.pp_default .pp_close{
 }
 .postMeta {
     border-top: 1px solid #e5e5e5;
-    margin-top: 33px;
+    margin-top: auto;
+    /* margin-top: 33px; */
     padding-top: 25px;
+    /* position: absolute; */
+    /* width: 100%; */
+    /* top: auto; */
+    /* bottom: 0; */
 }
 .metaLeft{
     position: relative;
@@ -1664,6 +1672,8 @@ div.pp_default .pp_close{
     width: 12px;
 }
 .postContent.two{
+    display: flex;
+    flex-direction: column;
     height: 321px;
     padding-bottom: 39px;
 }
@@ -2000,9 +2010,9 @@ div.pp_default .pp_close{
 ************************ Folio Page Two ********************
 ************************************************************/
 /************************ Folio Section *******************************/
-.portfolioArea.commonSection.folioPage2 {
+/* .portfolioArea.commonSection.folioPage2 {
     padding-bottom: 120px;
-}
+} */
 .portfolioArea.folioPage2:after {
     background: rgba(0, 0, 0, 0) url("/images/rectangle/feature.png") no-repeat scroll center center;
     bottom: -40px;
@@ -2141,6 +2151,9 @@ div.pp_default .pp_close{
 }
 .loader2{
     background: rgba(0, 0, 0, 0) url("/images/diagonal.png") repeat scroll center center;
+}
+.loader2.commonSection{
+    padding: 116px 0 118px;
 }
 .blogSidbarPost{
     display: table;
@@ -2294,19 +2307,6 @@ div.pp_default .pp_close{
     width: 80px;
     z-index: 1;
 }
-/* .loader2:after {
-    background: rgba(0, 0, 0, 0) url("/images/rectangle/feature.png") no-repeat scroll center center;
-    bottom: -40px;
-    content: "";
-    height: 40px;
-    left: 4px;
-    margin: 0 auto;
-    position: absolute;
-    right: 0;
-    top: auto;
-    width: 80px;
-    z-index: 1;
-} */
 .loaderAfter:after {
     background: rgba(0, 0, 0, 0) url("/images/rectangle/feature.png") no-repeat scroll center center;
     bottom: -40px;
@@ -2319,17 +2319,6 @@ div.pp_default .pp_close{
     top: auto;
     width: 80px;
     z-index: 1;
-    /* background: rgba(0, 0, 0, 0) url("/images/rectangle/feature.png") no-repeat scroll center center;
-    bottom: -40px;
-    content: "";
-    height: 40px;
-    left: 4px;
-    margin: 0 auto;
-    position: absolute;
-    right: 0;
-    top: auto;
-    width: 80px;
-    z-index: 1; */
 }
 #blogPostCarousel .carousel-indicators li {
     background-color: #fff;
@@ -2731,7 +2720,7 @@ div.pp_default .pp_close{
     /* display: flex;
     justify-content: center; */
 
-    width: 100%;
+    /* width: 100%; */
     min-height: 78px;
 
     /* display: flex; */
@@ -3463,6 +3452,22 @@ div.pp_default .pp_close{
     width: 80px;
     z-index: 1;
 }
+.homeContactArea{
+    background: rgba(0, 0, 0, 0) url("/images/diagonal.png") repeat scroll center center;
+}
+.homeContactArea:after{
+    background: rgba(0, 0, 0, 0) url("/images/rectangle/feature.png") no-repeat scroll center center;
+    bottom: -40px;
+    content: "";
+    height: 40px;
+    left: 5px;
+    margin: 0 auto;
+    position: absolute;
+    right: 0;
+    top: auto;
+    width: 80px;
+    z-index: 1;
+}
 .contactForm h1{
     font-size: 50px;
     padding-bottom: 30px;
@@ -3529,7 +3534,18 @@ div.pp_default .pp_close{
     border-color: #e2396f;
     color: #fff;
 }
-
+.contactDiv{
+    display: flex;
+    justify-content: space-between;
+}
+.adminContactDiv{
+    display: flex;
+    justify-content: space-between;
+}
+.commentDiv{
+    display: flex;
+    justify-content: space-between;
+}
 /*====================== New Home1 ========================*/
 .caroselArea{
     margin-top: 115px;

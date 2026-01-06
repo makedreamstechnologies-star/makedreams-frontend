@@ -43,9 +43,11 @@ const AdminPortServForm = ({ adminPortServForm, portServEdit, portServUpdate, se
                         <div className="contactForm">
                             <h1>Post Service<span> for Portfolio</span></h1>
                             <form onSubmit={handleSubmit} id="" autoComplete="off">
-                                <input className={`required ${errors.label && touched.label ? "border-danger": ""}`} type="text" placeholder="Label" name="label" value={values.label} onChange={handleChange} onBlur={handleBlur}/>
+                                <div className="adminContactDiv">
+                                    <input className={`required ${errors.label && touched.label ? "border-danger": ""}`} type="text" placeholder="Label" name="label" value={values.label} onChange={handleChange} onBlur={handleBlur}/>
 
-                                <input className={`required ${errors.key && touched.key ? "border-danger": ""} me-0`} type="text" placeholder="Key" name="key" value={values.key} onChange={handleChange} onBlur={handleBlur}/>
+                                    <input className={`required ${errors.key && touched.key ? "border-danger": ""} me-0`} type="text" placeholder="Key" name="key" value={values.key} onChange={handleChange} onBlur={handleBlur}/>
+                                </div>
 
                                 <button disabled={isSubmitting} type="submit">{portServEdit ? `${portServUpdate ? "Updating..." : "Update"}` : `${portServSend ? "Posting..." : "Post"}`}</button>
                             </form>

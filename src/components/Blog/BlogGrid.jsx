@@ -89,7 +89,7 @@ export default function BlogGrid() {
                                                     </NavLink>
                                                     <div className="postContent two">
                                                         <h3><NavLink to={`/blogs/${title.replaceAll(" ", "-")}`}>{title}</NavLink></h3>
-                                                        {summary.length > 180 ? <p>{summary.substring(0, 181)}...</p> : <p>{summary}</p>}
+                                                        {summary.length > 180 ? <p className="mb-5">{summary.substring(0, 181)}...</p> : <p className="mb-5">{summary}</p>}
                                                         {/* <div dangerouslySetInnerHTML={{ __html: description.length > 181 ? description.substring(0, 182) + "..." : description }} /> */}
                                                         <div className="postMeta">
                                                             <div className="metaLeft pull-left">

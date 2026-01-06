@@ -111,122 +111,47 @@ export default function Folio() {
         {portLoading ?
             <Loader2/>
           :
-            <>
-                <section className="portfolioArea commonSection folioPage2">
-                    <div className="container">
-                        <div className="row">
-                            {portfolio && portfolio.length !==0 ?
-                                <FadeInUp>
-                                    <div className="col-lg-12 col-sm-12 col-xs-12">
-                                        <ul className="folioBtn text-center">
+            <section className="portfolioArea commonSection folioPage2">
+                <div className="container">
+                    <div className="row">
+                        {portfolio && portfolio.length !==0 ?
+                            <FadeInUp>
+                                <div className="col-lg-12 col-sm-12 col-xs-12">
+                                    <ul className="folioBtn text-center">
+                                        <li 
+                                            className={`filter ${activeCategory === "all" ? "active" : ""}`}
+                                            onClick={() => changeCategory("all")}
+                                        >
+                                            All
+                                        </li>
+                                        {serviceItem.map((curSItem, index) => (
                                             <li 
-                                                className={`filter ${activeCategory === "all" ? "active" : ""}`}
-                                                onClick={() => changeCategory("all")}
+                                                className={`filter ${activeCategory === curSItem.key ? "active" : ""}`}
+                                                onClick={() => changeCategory(curSItem.key)}
+                                                key={index}
                                             >
-                                                All
+                                                {curSItem.label}
                                             </li>
-                                            {serviceItem.map((curSItem, index) => (
-                                                <li 
-                                                    className={`filter ${activeCategory === curSItem.key ? "active" : ""}`}
-                                                    onClick={() => changeCategory(curSItem.key)}
-                                                    key={index}
-                                                >
-                                                    {curSItem.label}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </FadeInUp>
-                            :
-                                <FadeInUp>
-                                    <div className="singleTesti text-center">
-                                        <h2>Coming <span>Soon</span></h2>
-                                    </div>
-                                </FadeInUp>
-                            }
-                        </div>
-                        <FadeInUp>
-                            <div className="d-flex flex-wrap justify-content-center" ref={scrollPortTop}>
-                            {/* <div className="d-flex flex-wrap justify-content-around" ref={scrollPortTop}> */}
-                            {/* <div className="row customHeadFolio" ref={scrollPortTop}> */}
-                            {/* <div className="row row-cols-4 d-flex justify-content-center gap-0 column-gap-4 mt-3 p-0" ref={scrollPortTop}> */}
-                            {shouldAnimate ?
-                                <AnimatePresence mode="popLayout">
-                                    {paginatedProj.map((curProj, index) => {
-                                        return (
-                                            <div className={`col-lg-4 col-sm-4 col-xs-12 text-center customFolio me-0 ${Array.isArray(curProj.service) ? curProj.service.map(s => s.key).join(' ') : ''}`} key={index}>
-                                                <motion.div
-                                                    layout
-                                                    initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                                                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                                                    exit={{ opacity: 0, scale: 0.9, y: -20 }}
-                                                    transition={{ duration: 0.3 }}
-                                                >
-                                                    <HoverDir
-                                                        className="folioImg customImg2"
-                                                        overlay={
-                                                            <div className="folioHover2">
-                                                                <div className="customDesc">
-                                                                    {curProj.summary && curProj.summary.length > 180 ?
-                                                                        <p>{curProj.summary.substring(0, 180)}...</p>
-                                                                    :
-                                                                        <p>{curProj.summary}</p>
-                                                                    }
-                                                                </div>
-                                                            </div>
-                                                        }
-                                                    >
-                                                        {curProj.logo ? (
-                                                            <div className="p-3 bg-white">
-                                                                <img src={curProj.logo.url} alt="Project title" loading="lazy"/>
-                                                            </div>
-                                                        ) : (
-                                                            <div className="p-3 defaultImg">
-                                                                <div className="centeredTextImg">{curProj.title}</div>
-                                                            </div>
-                                                        )}
-                                                    </HoverDir>
-                                                    <div className="portfolioDetails customPortfolioDetails ps-0 pe-0">
-                                                        {isMobile ?
-                                                            <h3><NavLink to={`/portfolio/${curProj.title.replaceAll(" ", "-")}`}>{curProj.title}</NavLink></h3>
-                                                        :
-                                                            (curProj.title.length > 14 ?
-                                                                <h3 onMouseEnter={() => setIsHover(curProj._id)} onMouseLeave={() => setIsHover(null)}>
-                                                                    <NavLink
-                                                                        to={`/portfolio/${curProj.title.replaceAll(" ", "-")}`}
-                                                                        className="marquee"
-                                                                    >
-                                                                        {isHover === curProj._id ? 
-                                                                            <div className="marquee-inner">
-                                                                                <span>{curProj.title}</span>
-                                                                                <span>{curProj.title}</span>
-                                                                            </div>
-                                                                        :
-                                                                            <div>{curProj.title.substring(0, 14)}...</div>
-                                                                        }
-                                                                    </NavLink>
-                                                                </h3>
-                                                            :
-                                                                <h3><NavLink to={`/portfolio/${curProj.title.replaceAll(" ", "-")}`}>{curProj.title}</NavLink></h3>
-                                                            )
-                                                        }
-                                                        <p className="potCategory">
-                                                            {curProj.service.map((curService, index) => (
-                                                            <React.Fragment key={index}>
-                                                                {index > 0 && <span>,</span>}
-                                                                <span>{curService.label}</span>
-                                                            </React.Fragment>
-                                                            ))}
-                                                        </p>
-                                                        <div className="clearfix"></div>
-                                                    </div>
-                                                </motion.div>
-                                            </div>
-                                        )
-                                    })}
-                                </AnimatePresence>
-                              : 
-                                paginatedProj.map((curProj, index) => {
+                                        ))}
+                                    </ul>
+                                </div>
+                            </FadeInUp>
+                        :
+                            <FadeInUp>
+                                <div className="singleTesti text-center">
+                                    <h2>Coming <span>Soon</span></h2>
+                                </div>
+                            </FadeInUp>
+                        }
+                    </div>
+                    <FadeInUp>
+                        <div className="d-flex flex-wrap justify-content-center" ref={scrollPortTop}>
+                        {/* <div className="d-flex flex-wrap justify-content-around" ref={scrollPortTop}> */}
+                        {/* <div className="row customHeadFolio" ref={scrollPortTop}> */}
+                        {/* <div className="row row-cols-4 d-flex justify-content-center gap-0 column-gap-4 mt-3 p-0" ref={scrollPortTop}> */}
+                        {shouldAnimate ?
+                            <AnimatePresence mode="popLayout">
+                                {paginatedProj.map((curProj, index) => {
                                     return (
                                         <div className={`col-lg-4 col-sm-4 col-xs-12 text-center customFolio me-0 ${Array.isArray(curProj.service) ? curProj.service.map(s => s.key).join(' ') : ''}`} key={index}>
                                             <motion.div
@@ -297,49 +222,122 @@ export default function Folio() {
                                             </motion.div>
                                         </div>
                                     )
-                                })
-                            }
+                                })}
+                            </AnimatePresence>
+                            : 
+                            paginatedProj.map((curProj, index) => {
+                                return (
+                                    <div className={`col-lg-4 col-sm-4 col-xs-12 text-center customFolio me-0 ${Array.isArray(curProj.service) ? curProj.service.map(s => s.key).join(' ') : ''}`} key={index}>
+                                        <motion.div
+                                            layout
+                                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                                            exit={{ opacity: 0, scale: 0.9, y: -20 }}
+                                            transition={{ duration: 0.3 }}
+                                        >
+                                            <HoverDir
+                                                className="folioImg customImg2"
+                                                overlay={
+                                                    <div className="folioHover2">
+                                                        <div className="customDesc">
+                                                            {curProj.summary && curProj.summary.length > 180 ?
+                                                                <p>{curProj.summary.substring(0, 180)}...</p>
+                                                            :
+                                                                <p>{curProj.summary}</p>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                }
+                                            >
+                                                {curProj.logo ? (
+                                                    <div className="p-3 bg-white">
+                                                        <img src={curProj.logo.url} alt="Project title" loading="lazy"/>
+                                                    </div>
+                                                ) : (
+                                                    <div className="p-3 defaultImg">
+                                                        <div className="centeredTextImg">{curProj.title}</div>
+                                                    </div>
+                                                )}
+                                            </HoverDir>
+                                            <div className="portfolioDetails customPortfolioDetails ps-0 pe-0">
+                                                {isMobile ?
+                                                    <h3><NavLink to={`/portfolio/${curProj.title.replaceAll(" ", "-")}`}>{curProj.title}</NavLink></h3>
+                                                :
+                                                    (curProj.title.length > 14 ?
+                                                        <h3 onMouseEnter={() => setIsHover(curProj._id)} onMouseLeave={() => setIsHover(null)}>
+                                                            <NavLink
+                                                                to={`/portfolio/${curProj.title.replaceAll(" ", "-")}`}
+                                                                className="marquee"
+                                                            >
+                                                                {isHover === curProj._id ? 
+                                                                    <div className="marquee-inner">
+                                                                        <span>{curProj.title}</span>
+                                                                        <span>{curProj.title}</span>
+                                                                    </div>
+                                                                :
+                                                                    <div>{curProj.title.substring(0, 14)}...</div>
+                                                                }
+                                                            </NavLink>
+                                                        </h3>
+                                                    :
+                                                        <h3><NavLink to={`/portfolio/${curProj.title.replaceAll(" ", "-")}`}>{curProj.title}</NavLink></h3>
+                                                    )
+                                                }
+                                                <p className="potCategory">
+                                                    {curProj.service.map((curService, index) => (
+                                                    <React.Fragment key={index}>
+                                                        {index > 0 && <span>,</span>}
+                                                        <span>{curService.label}</span>
+                                                    </React.Fragment>
+                                                    ))}
+                                                </p>
+                                                <div className="clearfix"></div>
+                                            </div>
+                                        </motion.div>
+                                    </div>
+                                )
+                            })
+                        }
+                        </div>
+                        {totalPages > 1 && (
+                            <div className="col-lg-12 text-center">
+                                <ul className="defaultPagi">
+                                    <li>
+                                        <button
+                                            disabled={currentPage === 1}
+                                            onClick={() => setCurrentPage((p) => p - 1)}
+                                        >
+                                            <i className="fa fa-angle-left"></i>
+                                        </button>
+                                    </li>
+
+                                    {Array.from({ length: totalPages }).map((_, i) => (
+                                        <li
+                                            key={i}
+                                            className={currentPage === i + 1 ? "active" : ""}
+                                        >
+                                            <button
+                                                onClick={() => setCurrentPage(i + 1)}
+                                            >
+                                                {i + 1}
+                                            </button>
+                                        </li>
+                                    ))}
+
+                                    <li>
+                                        <button
+                                            disabled={currentPage === totalPages}
+                                            onClick={() => setCurrentPage((p) => p + 1)}
+                                        >
+                                            <i className="fa fa-angle-right"></i>
+                                        </button>
+                                    </li>
+                                </ul>
                             </div>
-                            {totalPages > 1 && (
-                                <div className="col-lg-12 text-center">
-                                    <ul className="defaultPagi">
-                                        <li>
-                                            <button
-                                                disabled={currentPage === 1}
-                                                onClick={() => setCurrentPage((p) => p - 1)}
-                                            >
-                                                <i className="fa fa-angle-left"></i>
-                                            </button>
-                                        </li>
-
-                                        {Array.from({ length: totalPages }).map((_, i) => (
-                                            <li
-                                                key={i}
-                                                className={currentPage === i + 1 ? "active" : ""}
-                                            >
-                                                <button
-                                                    onClick={() => setCurrentPage(i + 1)}
-                                                >
-                                                    {i + 1}
-                                                </button>
-                                            </li>
-                                        ))}
-
-                                        <li>
-                                            <button
-                                                disabled={currentPage === totalPages}
-                                                onClick={() => setCurrentPage((p) => p + 1)}
-                                            >
-                                                <i className="fa fa-angle-right"></i>
-                                            </button>
-                                        </li>
-                                    </ul>
-                                </div>
-                            )}
-                        </FadeInUp>
-                    </div>
-                </section>
-            </>
+                        )}
+                    </FadeInUp>
+                </div>
+            </section>
         }
     </>
   )

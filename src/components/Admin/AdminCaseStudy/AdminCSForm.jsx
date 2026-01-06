@@ -56,12 +56,14 @@ const AdminCSForm = ({ adminCsForm, csEdit, csUpdating, setCsUpdating, csSending
                     <div className="contactForm">
                         <h1>Post <span>Case Study</span></h1>
                         <form onSubmit={handleSubmit} id="" autoComplete="off">
-                            <input className={`required ${errors.title && touched.title ? "border-danger": ""} mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
+                            <div className="adminContactDiv">
+                                <input className={`required ${errors.title && touched.title ? "border-danger": ""} mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
 
-                            <label className={`required ${errors.csImage && touched.csImage ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
-                                <input className={`required ${errors.csImage && touched.csImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="csImage" name="csImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("csImage", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
-                                { values.csImage ? values.csImage.name : "Upload Image" }
-                            </label>
+                                <label className={`required ${errors.csImage && touched.csImage ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
+                                    <input className={`required ${errors.csImage && touched.csImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="csImage" name="csImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("csImage", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
+                                    { values.csImage ? values.csImage.name : "Upload Image" }
+                                </label>
+                            </div>
 
                             <input className={`required ${errors.summary && touched.summary ? "border-danger": ""} w-100 mb-3`} type="text" placeholder="Summary" name="summary" value={values.summary} onChange={handleChange} onBlur={handleBlur}/>
 

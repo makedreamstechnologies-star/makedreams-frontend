@@ -4,10 +4,6 @@ const api = axios.create({
     baseURL: `${import.meta.env.VITE_API_KEY}`
 })
 
-export const getAdminUsers = ()=>{
-    return api.get("/api/admin")
-}
-
 export const registerAdmin = (values)=>{
     return api.post("/api/admin/register", values)
 }

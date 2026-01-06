@@ -50,13 +50,16 @@ const AdminJobForm = ({ adminJobForm, jobEdit, jobUpdating, setJobUpdating, jobS
                     <div className="contactForm">
                         <h1>Post <span>Job</span></h1>
                         <form onSubmit={handleSubmit} id="" autoComplete="off">
-                            <input className={`required ${errors.title && touched.title ? "border-danger": ""} mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
+                            <div className="adminContactDiv">
+                                <input className={`required ${errors.title && touched.title ? "border-danger": ""} mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
 
-                            <input className={`required ${errors.position && touched.position ? "border-danger": ""} m-0 mb-3`} type="text" placeholder="Position" name="position" value={values.position} onChange={handleChange} onBlur={handleBlur}/>
+                                <input className={`required ${errors.position && touched.position ? "border-danger": ""} m-0 mb-3`} type="text" placeholder="Position" name="position" value={values.position} onChange={handleChange} onBlur={handleBlur}/>
+                            </div>
+                            <div className="adminContactDiv">
+                                <input className={`required ${errors.experience && touched.experience ? "border-danger": ""} mb-3`} type="text" placeholder="Experience" name="experience" value={values.experience} onChange={handleChange} onBlur={handleBlur}/>
 
-                            <input className={`required ${errors.experience && touched.experience ? "border-danger": ""} mb-3`} type="text" placeholder="Experience" name="experience" value={values.experience} onChange={handleChange} onBlur={handleBlur}/>
-
-                            <input className={`required ${errors.qualification && touched.qualification ? "border-danger": ""} m-0 mb-3`} type="text" placeholder="Qualification" name="qualification" value={values.qualification} onChange={handleChange} onBlur={handleBlur}/>
+                                <input className={`required ${errors.qualification && touched.qualification ? "border-danger": ""} m-0 mb-3`} type="text" placeholder="Qualification" name="qualification" value={values.qualification} onChange={handleChange} onBlur={handleBlur}/>
+                            </div>
 
                             <textarea className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
 

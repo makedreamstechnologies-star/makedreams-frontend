@@ -139,9 +139,8 @@ export default function Careers() {
                             </div>
                         </div>
                     </div>
-                </section>
-                <section className="contactArea commonSection">
-                    <div className="container">
+                    {/* <section className="contactArea commonSection"> */}
+                    <div className="container pt-5">
                         <div className="row">
                             <div className="col-lg-8 col-lg-offset-2 col-sm-12 col-xs-12 text-center">
                                 <FadeInUp delay={0.7}>
@@ -183,7 +182,9 @@ export default function Careers() {
                             </div>
                         </div>
                     </div>
+                {/* </section> */}
                 </section>
+                
             </>
           :
             <section className="blogSidebarArea commonSection">

@@ -79,9 +79,11 @@ export default function ComBlogForm({ blogId, fetchComments, reply }) {
     <>
         <h1 ref={reply}>Leave a Comment</h1>
         <form onSubmit={handleSubmit}>
-            <input className={`required ${errors.commenterName && touched.commenterName ? "border-danger": ""}`} type="text" placeholder="Full name" name="commenterName" value={values.commenterName} onChange={handleChange} onBlur={handleBlur}/>
+            <div className="commentDiv">
+                <input className={`required ${errors.commenterName && touched.commenterName ? "border-danger": ""}`} type="text" placeholder="Full name" name="commenterName" value={values.commenterName} onChange={handleChange} onBlur={handleBlur}/>
 
-            <input className={`required ${errors.commentEmail && touched.commentEmail ? "border-danger": ""}`} type="email" placeholder="Email address" name="commentEmail" value={values.commentEmail} onChange={handleChange} onBlur={handleBlur}/>
+                <input className={`required ${errors.commentEmail && touched.commentEmail ? "border-danger": ""}`} type="email" placeholder="Email address" name="commentEmail" value={values.commentEmail} onChange={handleChange} onBlur={handleBlur}/>
+            </div>
 
             <input type="text" name="spam_detect" className="d-none" tabIndex="-1" autoComplete="off"/>
 

@@ -42,9 +42,11 @@ const AdminEveCateForm = ({ adminEveCateForm, eveCateEdit, eveCateUpdate, setEve
                     <div className="contactForm">
                         <h1>Post Category<span> for Events</span></h1>
                         <form onSubmit={handleSubmit} id="" autoComplete="off">
-                            <input className={`required ${errors.key && touched.key ? "border-danger": ""}`} type="text" placeholder="Key" name="key" value={values.key} onChange={handleChange} onBlur={handleBlur}/>
+                            <div className="adminContactDiv">
+                                <input className={`required ${errors.key && touched.key ? "border-danger": ""}`} type="text" placeholder="Key" name="key" value={values.key} onChange={handleChange} onBlur={handleBlur}/>
 
-                            <input className={`required ${errors.label && touched.label ? "border-danger": ""} me-0`} type="text" placeholder="Label" name="label" value={values.label} onChange={handleChange} onBlur={handleBlur}/>
+                                <input className={`required ${errors.label && touched.label ? "border-danger": ""} me-0`} type="text" placeholder="Label" name="label" value={values.label} onChange={handleChange} onBlur={handleBlur}/>
+                            </div>
 
                             <button disabled={isSubmitting} type="submit">{eveCateEdit ? `${eveCateUpdate ? "Updating..." : "Update"}` : `${eveCateSend ? "Posting..." : "Post"}`}</button>
                         </form>

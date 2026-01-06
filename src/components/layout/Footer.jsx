@@ -18,12 +18,23 @@ export default function Footer() {
                             <FadeInUp delay={0.4}>
                                 <p>{import.meta.env.VITE_COMPANY_ADDRESS}</p>
                             </FadeInUp>
+                            <div className="copyRight">
+                                <div className="container">
+                                    <div className="row">
+                                        <FadeInUp delay={0.45}>
+                                            <div className="col-lg-12 col-sm-12 col-xs-12 text-center">
+                                                <p>&copy; {new Date().getFullYear()} Makedreams Technologies. All rights reserved.</p>
+                                            </div>
+                                        </FadeInUp>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section className="copyRight">
+        {/* <section className="copyRight">
             <div className="container">
                 <div className="row">
                     <FadeInUp>
@@ -33,7 +44,7 @@ export default function Footer() {
                     </FadeInUp>
                 </div>
             </div>
-        </section>
+        </section> */}
     </footer>
   )
 }

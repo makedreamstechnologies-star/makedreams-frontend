@@ -89,33 +89,35 @@ const AdminEventForm = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, ev
                             <h1>Post <span>Event's Details</span></h1>
                             <form onSubmit={handleSubmit} id="" autoComplete="off">
                                 <input className={`required ${errors.title && touched.title ? "border-danger": ""} w-100 mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
+                                {/* <div className="adminContactDiv"> */}
+                                    <select className={`required ${errors.category && touched.category ? "border-danger": ""} mb-3 select_form`} type="text" id="category" name="category" value={values.category} onChange={handleChange} onBlur={handleBlur}>
+                                        <option value="" disabled>-- Select Category--</option>
+                                        { categoryList && categoryList.map((curCItem, index)=>{
+                                                return(
+                                                    <option key={index} value={curCItem.key} className="admin-option">{curCItem.label}</option>
+                                                )
+                                            })
+                                        }
+                                    </select>
 
-                                <select className={`required ${errors.category && touched.category ? "border-danger": ""} mb-3 select_form`} type="text" id="category" name="category" value={values.category} onChange={handleChange} onBlur={handleBlur}>
-                                    <option value="" disabled>-- Select Category--</option>
-                                    { categoryList && categoryList.map((curCItem, index)=>{
-                                            return(
-                                                <option key={index} value={curCItem.key} className="admin-option">{curCItem.label}</option>
-                                            )
-                                        })
-                                    }
-                                </select>
-
-                                <label className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
-                                    <input className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="singleImage" name="singleImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("singleImage", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
-                                    { values.singleImage ? values.singleImage.name : "Upload Image" }
-                                </label>
-
-                                <div className="img-video-form">
-                                    <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload mb-3`}>
-                                        <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{const files = Array.from(event.currentTarget.files);
-                                                                        setFieldValue("multipleImages", files);}} onBlur={handleBlur} hidden/>
-                                        {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
+                                    <label className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
+                                        <input className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="singleImage" name="singleImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("singleImage", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
+                                        { values.singleImage ? values.singleImage.name : "Upload Image" }
                                     </label>
+                                {/* </div> */}
+                                <div className="adminContactDiv">
+                                    {/* <div className="img-video-form"> */}
+                                        <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload mb-3`}>
+                                            <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{const files = Array.from(event.currentTarget.files);
+                                                                            setFieldValue("multipleImages", files);}} onBlur={handleBlur} hidden/>
+                                            {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
+                                        </label>
 
-                                    <label className={`required ${errors.video && touched.video ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
-                                        <input className={`required ${errors.video && touched.video ? "border-danger": ""}`} type= "file" accept="video/*" id="video" name="video" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("video", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
-                                        { values.video ? values.video.name : "Upload Video" }
-                                    </label>
+                                        <label className={`required ${errors.video && touched.video ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
+                                            <input className={`required ${errors.video && touched.video ? "border-danger": ""}`} type= "file" accept="video/*" id="video" name="video" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("video", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
+                                            { values.video ? values.video.name : "Upload Video" }
+                                        </label>
+                                    {/* </div> */}
                                 </div>
 
                                 <textarea className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>

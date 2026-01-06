@@ -988,6 +988,12 @@ label {
     height: 600px !important;
     /* object-fit: contain !important; */
   }
+  .custom_file_upload{
+    width: 365px;
+  }
+  .select_form{
+    width: 365px;
+  }
 }
 
 /* @media (max-width: 2565px) and (min-width:1489px){

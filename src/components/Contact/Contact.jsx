@@ -86,7 +86,7 @@ export default function Contact() {
                     if (response.status === 201) {
                         await sendEmailOfMessage(values);
                     }
-                    action.resetForm();
+                    // action.resetForm();
                     showAlert(response.data.message, "success");
                 } catch (error) {
                     console.error("Submission error: ", error);
@@ -98,11 +98,12 @@ export default function Contact() {
                     showAlert(message, "danger");
                 } finally {
                     setSending(false);
+                    action.resetForm();
                 }
             } else {
                 showAlert("Fill the Captcha", "danger");
             }
-            action.resetForm();
+            // action.resetForm();
         }
     });
 
@@ -123,22 +124,25 @@ export default function Contact() {
                             <div className="contactForm">
                                 <h1>Contact <span>Form</span></h1>
                                 <form onSubmit={handleSubmit} id="unContactForm">
-                                    <input className={`required ${errors.full_name && touched.full_name ? "border-danger": ""}`} type="text" placeholder="Full name" name="full_name" value={values.full_name} onChange={handleChange} onBlur={handleBlur}/>
+                                    <div className="contactDiv">
+                                        <input className={`required ${errors.full_name && touched.full_name ? "border-danger": ""}`} type="text" placeholder="Full name" name="full_name" value={values.full_name} onChange={handleChange} onBlur={handleBlur}/>
 
-                                    <input className={`required ${errors.email_address && touched.email_address ? "border-danger": ""}`} type="email" placeholder="Email address" id="contact_email" name="email_address" value={values.email_address} onChange={handleChange} onBlur={handleBlur}/>
+                                        <input className={`required ${errors.email_address && touched.email_address ? "border-danger": ""}`} type="email" placeholder="Email address" id="contact_email" name="email_address" value={values.email_address} onChange={handleChange} onBlur={handleBlur}/>
+                                    </div>
 
                                     <input type="text" name="spam_detect" className="d-none" tabIndex="-1" autoComplete="off"/>
 
                                     <div className="clearfix"></div>
                                     <textarea className={`required ${errors.message && touched.message ? "border-danger": ""} mb-3`} placeholder="Message" name="message" value={values.message} onChange={handleChange} onBlur={handleBlur}></textarea>
-
-                                    <div className="reCaptcha-wrapper">
-                                        <ReCAPTCHA
-                                            ref={recaptchaRef}
-                                            sitekey={import.meta.env.VITE_CAPTCHA_SITE_KEY}
-                                            onChange={handleOnChange}
-                                            className="reCaptcha"
-                                        />
+                                    <div className="d-flex justify-content-center">
+                                        <div className="reCaptcha-wrapper">
+                                            <ReCAPTCHA
+                                                ref={recaptchaRef}
+                                                sitekey={import.meta.env.VITE_CAPTCHA_SITE_KEY}
+                                                onChange={handleOnChange}
+                                                className="reCaptcha"
+                                                />
+                                        </div>
                                     </div>
 
                                     <button disabled={isSubmitting} type="submit" id="unConSubmit">{ sending ? "Sending..." : "Send" }</button>

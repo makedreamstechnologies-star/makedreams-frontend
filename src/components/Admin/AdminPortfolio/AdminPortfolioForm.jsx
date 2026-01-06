@@ -112,48 +112,53 @@ const AdminPortfolioForm = ({ adminPortForm, portEdit, portUpdating, setPortUpda
                 <div className="col-lg-8 col-lg-offset-2 col-sm-12 col-xs-12 text-center">
                     <div className="contactForm">
                         <h1>Post <span>Project</span></h1>
-                        <form className="d-flex justify-content-center flex-wrap" onSubmit={handleSubmit} id="" autoComplete="on">
-                            <div className="dropdown-wrapper mb-3" ref={dropdownRef}>
-                                <label className={`required ${errors.service && touched.service ? "border-danger": ""} custom_label`} onClick={handleDropdown}>{selectedServicesText()}</label>
-                                <ul className={`dropdown-list ${clicked ? "" : "d-none"}`}>
-                                    { serviceList && serviceList.map((curSItem, index)=>{
-                                        return(
-                                            <li className="custom_checkbox" key={index}>
-                                                <input type="checkbox" id={curSItem.key} name="service" value={values.service} checked={values.service.includes(curSItem.key)}
-                                                    onChange={(e) => {
-                                                        const isChecked = e.target.checked;
-                                                        const updated = isChecked
-                                                        ? [...values.service, curSItem.key]
-                                                        : values.service.filter((val) => val !== curSItem.key);
-                                                        setFieldValue('service', updated);
-                                                    }}
-                                                    autoComplete="off"
-                                                />
-                                                <label htmlFor={curSItem.key}>{curSItem.label}</label>
-                                            </li>
-                                        )
-                                    })}
-                                </ul>
+                        {/* <form className="d-flex justify-content-center flex-wrap" onSubmit={handleSubmit} id="" autoComplete="on"> */}
+                        <form onSubmit={handleSubmit} id="" autoComplete="on">
+                            <div className="adminContactDiv">
+                                <div className="dropdown-wrapper mb-3" ref={dropdownRef}>
+                                    <label className={`required ${errors.service && touched.service ? "border-danger": ""} custom_label`} onClick={handleDropdown}>{selectedServicesText()}</label>
+                                    <ul className={`dropdown-list ${clicked ? "" : "d-none"}`}>
+                                        { serviceList && serviceList.map((curSItem, index)=>{
+                                            return(
+                                                <li className="custom_checkbox" key={index}>
+                                                    <input type="checkbox" id={curSItem.key} name="service" value={values.service} checked={values.service.includes(curSItem.key)}
+                                                        onChange={(e) => {
+                                                            const isChecked = e.target.checked;
+                                                            const updated = isChecked
+                                                            ? [...values.service, curSItem.key]
+                                                            : values.service.filter((val) => val !== curSItem.key);
+                                                            setFieldValue('service', updated);
+                                                        }}
+                                                        autoComplete="off"
+                                                    />
+                                                    <label htmlFor={curSItem.key}>{curSItem.label}</label>
+                                                </li>
+                                            )
+                                        })}
+                                    </ul>
+                                </div>
+
+                                <input className={`required ${errors.title && touched.title ? "border-danger": ""} me-0 mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
                             </div>
+                            <div className="adminContactDiv">
+                                <input className={`required ${errors.url && touched.url ? "border-danger": ""} mb-3`} type="text" placeholder="Project url" name="url" value={values.url} onChange={handleChange} onBlur={handleBlur} autoComplete="url"/>
 
-                            <input className={`required ${errors.title && touched.title ? "border-danger": ""} me-0 mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
+                                <label className={`required ${errors.logo && touched.logo ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
+                                    <input className={`required ${errors.logo && touched.logo ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="logo" name="logo" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("logo", event.currentTarget.files[0])}} onBlur={handleBlur} autoComplete="off" hidden/>
+                                    { values.logo ? values.logo.name : "Upload Logo" }
+                                </label>
+                            </div>
+                            <div className="adminContactDiv">
+                                <label className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""} custom_file_upload mb-3`}>
+                                    <input className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="singleImage" name="singleImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("singleImage", event.currentTarget.files[0])}} onBlur={handleBlur} autoComplete="off" hidden/>
+                                    { values.singleImage ? values.singleImage.name : "Upload Image" }
+                                </label>
 
-                            <input className={`required ${errors.url && touched.url ? "border-danger": ""} mb-3`} type="text" placeholder="Project url" name="url" value={values.url} onChange={handleChange} onBlur={handleBlur} autoComplete="url"/>
-
-                            <label className={`required ${errors.logo && touched.logo ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
-                                <input className={`required ${errors.logo && touched.logo ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="logo" name="logo" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("logo", event.currentTarget.files[0])}} onBlur={handleBlur} autoComplete="off" hidden/>
-                                { values.logo ? values.logo.name : "Upload Logo" }
-                            </label>
-
-                            <label className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""} custom_file_upload mb-3`}>
-                                <input className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="singleImage" name="singleImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("singleImage", event.currentTarget.files[0])}} onBlur={handleBlur} autoComplete="off" hidden/>
-                                { values.singleImage ? values.singleImage.name : "Upload Image" }
-                            </label>
-
-                            <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
-                                <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("multipleImages", event.currentTarget.files)}} onBlur={handleBlur} autoComplete="off" hidden/>
-                                {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
-                            </label>
+                                <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
+                                    <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("multipleImages", event.currentTarget.files)}} onBlur={handleBlur} autoComplete="off" hidden/>
+                                    {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
+                                </label>
+                            </div>
 
                             <input className={`required ${errors.summary && touched.summary ? "border-danger": ""} w-100 me-0 mb-3`} type="text" placeholder="Summary" name="summary" value={values.summary} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
 

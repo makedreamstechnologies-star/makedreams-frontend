@@ -107,9 +107,11 @@ export default function RepBlogForm({ blogId, fetchComments, commentId, setIsRep
     <>
         <h1 ref={reply}>Leave a Reply</h1>
         <form onSubmit={handleSubmit}>
-            <input className={`required ${errors.replyBy && touched.replyBy ? "border-danger": ""}`} type="text" placeholder="Full name" name="replyBy" value={values.replyBy} onChange={handleChange} onBlur={handleBlur}/>
+            <div className="commentDiv">
+                <input className={`required ${errors.replyBy && touched.replyBy ? "border-danger": ""}`} type="text" placeholder="Full name" name="replyBy" value={values.replyBy} onChange={handleChange} onBlur={handleBlur}/>
 
-            <input className={`required ${errors.replierEmail && touched.replierEmail ? "border-danger": ""}`} type="email" placeholder="Email address" name="replierEmail" value={values.replierEmail} onChange={handleChange} onBlur={handleBlur}/>
+                <input className={`required ${errors.replierEmail && touched.replierEmail ? "border-danger": ""}`} type="email" placeholder="Email address" name="replierEmail" value={values.replierEmail} onChange={handleChange} onBlur={handleBlur}/>
+            </div>
 
             <input type="text" name="spam_detect" className="d-none" tabIndex="-1" autoComplete="off"/>
 

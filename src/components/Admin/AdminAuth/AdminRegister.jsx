@@ -57,21 +57,23 @@ export default function AdminRegister() {
                         showAlert("Registration Successful", "success");
                         navigate('/admin/login');
                         setSecretKey(false);
+                        action.resetForm();
                     } else {
                         setSecretKey(true);
                     }
                 } catch (error) {
                     if (error.response && error.response.status === 400) {
+                        action.resetForm();
                         showAlert("Account Already Registered", "danger");
                     } else {
                         console.error("Submission error:", error);
                         showAlert("An error occurred while registering user.", "danger");
                     }
                 }
+                recaptchaRef.current.reset();
             } else {
                 showAlert("Fill the Captcha", "danger");
             }
-            action.resetForm();
         }
     })
 

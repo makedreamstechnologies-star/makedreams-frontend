@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import ScrollToTop from '../ScrollToTop'
 import Header from './Header'
 import { Outlet } from 'react-router-dom'
@@ -7,7 +7,6 @@ import Footer from './Footer'
 import Loader from '../Loader/Loader'
 import BactToTop from '../BactToTop'
 import { updatedTitle } from '../TitleFunction'
-import FadeInUp from '../animations/FadeInUp'
 // import { usePageLoader } from '../../hooks/usePageLoader'
 
 export default function AppLayout() {
@@ -89,18 +88,10 @@ export default function AppLayout() {
       <div className="boxWrapper">
         <ScrollToTop/>
         <Header/>
-        <Outlet/>
-        <section className="subscribeArea">
-          <div className="container">
-            <FadeInUp>
-            <div className="row">
-              <div className="col-lg-12 col-sm-12 col-xs-12 text-center">
-                <Subscribe/>
-              </div>
-            </div>
-            </FadeInUp>
-          </div>
-        </section>
+        <Suspense fallback={<Loader/>}>
+          <Outlet/>
+        </Suspense>
+        <Subscribe/>
         <Footer/>
         <BactToTop/>
       </div>

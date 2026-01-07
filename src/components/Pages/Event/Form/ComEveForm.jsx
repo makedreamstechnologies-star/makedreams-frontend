@@ -55,12 +55,10 @@ export default function ComEventForm({ eventId, reply, setComments }) {
                     fetchComments();
                     action.resetForm();
                     setCaptchaStatus(false);
-                    recaptchaRef.current.reset();
                     showAlert(response.data.message, "success");
                 } catch (error) {
                     console.error("Submission error: ", error);
                     action.resetForm();
-                    recaptchaRef.current.reset();
                     const message =
                         error.response?.data?.error ||
                         error.message ||
@@ -69,6 +67,7 @@ export default function ComEventForm({ eventId, reply, setComments }) {
                 } finally {
                     setSending(false);
                 }
+                recaptchaRef.current.reset();
             } else {
                 showAlert("Fill the Captcha", "danger");
             }

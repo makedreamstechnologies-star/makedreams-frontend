@@ -301,7 +301,7 @@ export const validateAdminRegister = Yup.object({
 
 export const validateAdminLogin = Yup.object({
     email : Yup.string().matches(email_reg, "Please Enter a valid Email").required("Required"),
-    password : Yup.string().min(6,'Password must contain atleast 6 characters').max(20, 'Password must be at most 20 characters').minLowercase(1, 'Password must contain at least 1 lower case letter').minUppercase(1, 'Password must contain at least 1 upper case letter').minNumbers(1, 'Password must contain at least 1 number').minSymbols(1, 'Password must contain at least 1 special character').required("Required")
+    password : Yup.string().required("Required")
 })
 
 export const validateAdminForgotPass = Yup.object({

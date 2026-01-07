@@ -202,19 +202,22 @@ export default function EventSingle() {
                                                                     const textColor = generateTextColorFromString(uniqueKey);
                                                                     return (
                                                                         <li key={index}>
-                                                                            <div className="commentWrap">
-                                                                                <div className="commenterImg" style={{backgroundColor: bgColor, color: textColor}}>
-                                                                                    <div className="d-flex justify-content-center align-items-center">{name}</div>
-                                                                                </div>
-                                                                                <div className="fullComment">
-                                                                                    <div className="commentMeta">
-                                                                                        <p className="pull-left">{curReply.replyBy}, {curReply.createdOn}</p>
-                                                                                        <NavLink className="pull-right" onClick={()=>handleSecondReply(curComment._id, curReply.replyBy)}>reply</NavLink>
-                                                                                        <div className="clearfix"></div>
+                                                                            {/* <div className="commentWrap"> */}
+                                                                            <div className="replyWrap">
+                                                                                {/* <div className="replierSection"> */}
+                                                                                    <div className="commenterImg" style={{backgroundColor: bgColor, color: textColor}}>
+                                                                                        <div className="d-flex justify-content-center align-items-center">{name}</div>
                                                                                     </div>
-                                                                                    <p>{curReply.replyText}</p>
-                                                                                </div>
-                                                                                <div className="clearfix"></div>
+                                                                                    <div className="fullComment">
+                                                                                        <div className="commentMeta">
+                                                                                            <p className="pull-left">{curReply.replyBy}, {curReply.createdOn}</p>
+                                                                                            <NavLink className="pull-right" onClick={()=>handleSecondReply(curComment._id, curReply.replyBy)}>reply</NavLink>
+                                                                                            <div className="clearfix"></div>
+                                                                                        </div>
+                                                                                        <p>{curReply.replyText}</p>
+                                                                                    </div>
+                                                                                    <div className="clearfix"></div>
+                                                                                {/* </div> */}
                                                                             </div>
                                                                         </li>
                                                                     )})

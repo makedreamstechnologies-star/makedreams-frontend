@@ -41,10 +41,9 @@ export default function AdminLogin() {
                 values.captcha_token = captchaToken;
                 try {
                     await loginAdmin(values);
-                    recaptchaRef.current.reset();
                     navigate('/admin');
+                    action.resetForm();
                 } catch (error) {
-                    recaptchaRef.current.reset();
                     if (error.response && error.response.status === 400) {
                         showAlert("Invalid Credentials", "danger");
                     } else {
@@ -52,10 +51,10 @@ export default function AdminLogin() {
                         showAlert("An error occurred while logging in", "danger");
                     }
                 }
+                recaptchaRef.current.reset();
             } else {
                 showAlert("Fill the Captcha", "danger");
             }
-            action.resetForm();
         }
     })
 

@@ -105,7 +105,7 @@ function App() {
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <Suspense fallback={<Loader/>}><AppLayout/></Suspense>,
+      element: <AppLayout/>,
       // element: <AppLayout/>,
       errorElement: <ErrorPage/>,
       children:[

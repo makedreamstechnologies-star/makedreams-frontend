@@ -77,7 +77,6 @@ export default function RepEveForm({ eventId, commentId, setIsReplying, replyTo,
                         replyText: ""
                     });
                     action.resetForm();
-                    recaptchaRef.current.reset();
                     showAlert(response.data.message, "success");
                     try {
                         await postSGEventReply(eventId, commentId);
@@ -86,7 +85,6 @@ export default function RepEveForm({ eventId, commentId, setIsReplying, replyTo,
                     }
                 } catch (error) {
                     console.error("Submission error: ", error);
-                    recaptchaRef.current.reset();
                     const message =
                         error.response?.data?.error ||
                         error.message ||
@@ -94,11 +92,12 @@ export default function RepEveForm({ eventId, commentId, setIsReplying, replyTo,
                     showAlert(message, "danger");
                 } finally {
                     setSending(false);
+                    setIsReplying(false);
                 }
+                recaptchaRef.current.reset();
             } else {
                 showAlert("Fill the Captcha", "danger");
             }
-            setIsReplying(false);
         }
     });
 

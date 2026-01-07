@@ -22,7 +22,7 @@ export default function AdminForgotPassword() {
         validationSchema: validateAdminForgotPass,
         onSubmit: async(values, action)=>{
             try {
-                const res = await verifyAdminUser(values);
+                await verifyAdminUser(values);
                 setIsSend(true);
                 setCooldown(30);
             } catch (error) {

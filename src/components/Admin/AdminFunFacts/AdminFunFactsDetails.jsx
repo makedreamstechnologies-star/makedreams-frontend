@@ -143,12 +143,7 @@ export default function AdminFunFactsDetails() {
             className: "btn-secondary",
             onClick: (row) => handleFunFactModify(row),
         },
-        {
-            label: "Delete",
-            className: "btn-danger",
-            onClick: (row) => handleFunFactDelete(row._id),
-        },
-    ], [handleFunFactModify, handleFunFactDelete]);
+    ], [handleFunFactModify]);
 
     const [items, setItems] = useState([]);
     useEffect(()=>{
@@ -181,12 +176,12 @@ export default function AdminFunFactsDetails() {
                                 defaultItemsPerPage={5}
                                 actions={actions}
                             />
-                            {funFact.length === 1 ? null
+                            {/* {funFact.length === 1 ? null
                               :
                                 <div className="clearAll">
                                     <button className="btn btn-danger mt-5" onClick={handleFunFactDeleteAll}>Delete All</button>
                                 </div>
-                            }
+                            } */}
                         </div>
                     </section>
                   :

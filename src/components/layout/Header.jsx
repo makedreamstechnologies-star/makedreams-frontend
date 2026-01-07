@@ -97,8 +97,8 @@ export default function Header() {
             $("ul li.hasNoChild").on("click", function () {
                 $(".mainMenu > ul, .innerMenu > ul").slideUp("slow");
                 $(".menuButton").removeClass("active");
-                // $("ul li.hasChild > a").next(".dropSub, .dropMenu").slideUp("slow");
-                $(".dropSub, .dropMenu").slideUp("slow");
+                $("ul li.hasChild > a").next(".dropSub, .dropMenu").slideUp("slow");
+                // $(".dropSub, .dropMenu").slideUp("slow");
             });
         }
 
@@ -185,7 +185,8 @@ export default function Header() {
 
             <ul className="header_ul">
                 <li className="hasNoChild"><NavLink to="/">Home</NavLink></li>
-                <li className="hasChild"><NavLink to="/about">About</NavLink>
+                <li className="hasChild">
+                    <NavLink to="/about">About</NavLink>
                     <ul className="dropMenu">
                         <li className="hasNoChild"><NavLink to="/about">About Us</NavLink></li>
                         <li className="hasNoChild"><NavLink to="/team">Team</NavLink></li>

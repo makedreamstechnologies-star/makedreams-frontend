@@ -82,7 +82,6 @@ export default function Contact() {
                 setSending(true);
                 try {
                     const response = await postContact(values);
-                    recaptchaRef.current.reset();
                     if (response.status === 201) {
                         await sendEmailOfMessage(values);
                     }
@@ -90,7 +89,6 @@ export default function Contact() {
                     showAlert(response.data.message, "success");
                 } catch (error) {
                     console.error("Submission error: ", error);
-                    recaptchaRef.current.reset();
                     const message =
                         error.response?.data?.error ||
                         error.message ||
@@ -100,6 +98,7 @@ export default function Contact() {
                     setSending(false);
                     action.resetForm();
                 }
+                recaptchaRef.current.reset();
             } else {
                 showAlert("Fill the Captcha", "danger");
             }

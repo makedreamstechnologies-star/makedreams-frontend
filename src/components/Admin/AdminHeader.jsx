@@ -185,8 +185,8 @@ export default function AdminHeader() {
             $("ul li.hasNoChild").on("click", function () {
                 $(".mainMenu > ul, .innerMenu > ul").slideUp("slow");
                 $(".menuButton").removeClass("active");
-                // $("ul li.hasChild > a").next(".dropSub, .dropMenu").slideUp("slow");
-                $(".dropSub, .dropMenu").slideUp("slow");
+                $("ul li.hasChild > a").next(".dropSub, .dropMenu").slideUp("slow");
+                // $(".dropSub, .dropMenu").slideUp("slow");
             });
         }
 
@@ -223,9 +223,9 @@ export default function AdminHeader() {
                     <span></span>
                 </div>
                 <ul className="header_ul">
-                    <li className="hasChild"><NavLink to="/admin">About</NavLink>
+                    <li className="hasChild"><NavLink to="/admin" end>About</NavLink>
                         <ul className="dropMenu">
-                            <li className="hasNoChild"><NavLink to="/admin">Team</NavLink></li>
+                            <li className="hasNoChild"><NavLink to="/admin" end>Team</NavLink></li>
                             <li className="hasNoChild"><NavLink to="/admin/events">Events</NavLink></li>
                             <li className="hasNoChild"><NavLink to="/admin/funFacts">Fun Facts</NavLink></li>
                         </ul>

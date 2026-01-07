@@ -408,15 +408,21 @@
         width: 610px;
     }
     .commentsSection ol > li > ul > li{
-        width: 610px;
+        /* width: 610px; */
+        width: 530px;
+        margin-left: 80px;
     }
     /* This */
 
-    .commentsSection ol > li > ul > li .commenterImg {
+    /* .commentsSection ol > li > ul > li .commenterImg {
         margin-left: 80px;
-    }
+    } */
+    /* .commentsSection ol > li > ul > li{
+        margin-left: 80px;
+    } */
     .commentsSection ol > li > ul > li .fullComment {
-        width: 70%;
+        width: 78%;
+        /* width: 70%; */
     }
     .commentsSection ol > li > ul > li > ul > li .commenterImg {
         margin-left: 145px;
@@ -870,15 +876,21 @@
         width: 633.13px;
     }
     .commentsSection ol > li > ul > li{
-        width: 633.13px;
+        /* width: 633.13px; */
+        width: 583.13px;
+        margin-left: 50px;
     }
     /* This */
 
-    .commentsSection ol > li > ul > li .commenterImg {
+    /* .commentsSection ol > li > ul > li .commenterImg {
         margin-left: 50px;
-    }
+    } */
+    /* .commentsSection ol > li > ul > li{
+        margin-left: 50px;
+    } */
     .commentsSection ol > li > ul > li .fullComment {
-        width: 68%;
+        width: 80%;
+        /* width: 68%; */
     }
     .commentsSection ol > li > ul > li > ul > li .commenterImg {
         margin-left: 80px;
@@ -1494,10 +1506,14 @@
     }
     .commentsSection ol > li > ul > li {
         display: block;
+        margin-left: 0;
     }
     .commentsSection ol > li > ul > li .commenterImg {
         margin-left: 0;
     }
+    /* .commentsSection ol > li > ul > li{
+        margin-left: 0;
+    } */
     .commentsSection ol > li > ul > li .fullComment {
         width: 100%;
     }

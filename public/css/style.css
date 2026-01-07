@@ -1221,7 +1221,6 @@ div.pp_default .pp_close{
     background-color: white;
 }
 .sliderDummy{
-    /* display: none; */
     visibility: hidden;
     background-color: white;
     height: 695px;
@@ -1231,12 +1230,8 @@ div.pp_default .pp_close{
     display: table;
     clear: both;
 }
-/* .postThumb{
-    position: relative;
-} */
 .postThumb{
     position: relative;
-    /* display: inline-block; */
     transition: transform 0.3s ease;
 }
 .postThumb:hover {
@@ -1271,6 +1266,7 @@ div.pp_default .pp_close{
     font-size: 80px;
     color: #fff;
     padding: 23px 0 9px;
+    height: 96px;
 }
 .postDate p{
     font-size: 20px;
@@ -1300,7 +1296,9 @@ div.pp_default .pp_close{
     padding: 8px 0;
     position: relative;
     text-transform: uppercase;
-    top: 18px;
+    /* top: 1.5px; */
+    top: 17.5px;
+    /* top: 18px; */
     -webkit-transition: all 400ms ease-in-out;
     -moz-transition: all 400ms ease-in-out;
     -ms-transition: all 400ms ease-in-out;
@@ -2598,10 +2596,11 @@ div.pp_default .pp_close{
 .commentsSection ol > li{
     display: inline-block;
 }
-.commentsSection ol > li > ul > li .commenterImg{
+/* .commentsSection ol > li > ul > li .commenterImg{
     margin-left: 100px;
-}
+} */
 .commentsSection ol > li > ul > li{
+    margin-left: 100px;
     display: inline-block;
 }
 .commentsSection ol > li > ul > li .fullComment{
@@ -2642,9 +2641,27 @@ div.pp_default .pp_close{
     width: 650px;
 }
 .commentWrap{
+    border-top: 1px solid #e5e5e5;
     border-bottom: 1px solid #e5e5e5;
-    padding-bottom: 30px;
-    margin-bottom: 30px;
+    padding: 30px 0;
+    /* padding-bottom: 30px;
+    margin-top: 30px; */
+    /* margin-bottom: 30px; */
+}
+.commentsSection ol > li:first-child .commentWrap{
+    border-top: none;
+    padding-top: 0;
+}
+.replyWrap{
+    transform: scale(0.9);
+    transform-origin: right center;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 20px 0;
+    /* padding-bottom: 20px; */
+    /* margin-top: 20px; */
+}
+.commentsSection ol > li > ul > li:last-child .replyWrap{
+    border: none;
 }
 .commentMeta{
     padding-bottom: 4px;

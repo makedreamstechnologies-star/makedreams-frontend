@@ -163,9 +163,13 @@ body.hasAdminFixedHeader {
 .hasChild.active:after {
     color: #e2396f;
 }
-.mainMenu > ul > li.active > a,
+/* .mainMenu > ul > li.active > a, */
+.mainMenu > ul > li > a.active,
 .mainMenu > ul > li > a:focus,
-.mainMenu > ul > li > a:hover{
+.mainMenu > ul > li > a:hover,
+.mainMenu > ul > li > ul > li > a.active,
+.mainMenu > ul > li > ul > li > a:focus,
+.mainMenu > ul > li > ul > li > a:hover{
 /* .mainMenu > ul > li:hover > a{ */
     color: #e2396f;
 }

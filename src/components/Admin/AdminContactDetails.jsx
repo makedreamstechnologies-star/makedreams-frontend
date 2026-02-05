@@ -105,36 +105,34 @@ export default function AdminContactDetails() {
   return (
     <>
         {loadingCont ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {contacts && contacts.length !== 0 ? 
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Messages</h2>
-                            </div>
-                            <FilterableTable
-                                data={contacts}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                                expandableRow={expandableRow}
-                            />
-                            { contacts.length === 1 ? null
-                              :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handleContactDeleteAll}>Delete All</button>
-                                </div>
-                            }
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Messages</h2>
                         </div>
-                    </section>
+                        <FilterableTable
+                            data={contacts}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                            expandableRow={expandableRow}
+                        />
+                        { contacts.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handleContactDeleteAll}>Delete All</button>
+                            </div>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
                             <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt="Makedreams Logo"/><span>Messages</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }

@@ -15,5 +15,9 @@ export const generateTextColorFromString = (input) => {
     }
 
     const hue = hash % 360;
-    return `hsl(${hue}, 70%, 30%)`; // darker text
+    return `hsl(${hue}, 70%, 30%)`;
 };
+
+export const getInitials = (name)=>{
+    return name.split(" ").map(word => word[0].toUpperCase()).join("");
+}

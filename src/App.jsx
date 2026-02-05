@@ -8,11 +8,11 @@ import Home from './components/Home/HomeType/Home';
 // import FolioSingle from './components/Portfolio/FolioSingle';
 // import BlogGrid from './components/Blog/BlogGrid';
 // import BlogSingle from './components/Blog/BlogSingle';
-// import Member from './components/Pages/Member';
+// import Member from './components/About/Member';
 // import CaseStudy from './components/CaseStudy/CaseStudy';
 // import CSSingle from "./components/CaseStudy/CSSingle";
-// import Event from './components/Pages/Event/Event';
-// import EventSingle from './components/Pages/Event/EventSingle';
+// import Event from './components/About/Event/Event';
+// import EventSingle from './components/About/Event/EventSingle';
 // import Careers from "./components/Careers/Careers";
 // import About from './components/About/About';
 // import Contact from './components/Contact/Contact';
@@ -33,7 +33,9 @@ import Home from './components/Home/HomeType/Home';
 // import AdminResetPassword from "./components/Admin/AdminAuth/AdminResetPassword";
 // import AdminErrorPage from "./components/Admin/AdminErrorPage";
 import Loader from "./components/Loader/Loader";
-// import Loader2 from "./components/Loader/Loader2";
+import Loader2 from "./components/Loader/Loader2";
+import BreadcrumLoader from "./components/Loader/BreadcrumLoader";
+import BreadcumLoaderAdmin from "./components/Loader/BreadcumLoaderAdmin";
 
 function App() {
 
@@ -54,11 +56,11 @@ function App() {
   // const FolioSingle = lazyWithDelay(() => import('./components/Portfolio/FolioSingle'), 100);
   // const BlogGrid = lazyWithDelay(() => import('./components/Blog/BlogGrid'), 100);
   // const BlogSingle = lazyWithDelay(() => import('./components/Blog/BlogSingle'), 100);
-  // const Member = lazyWithDelay(() => import('./components/Pages/Member'), 100);
+  // const Member = lazyWithDelay(() => import('./components/About/Member'), 100);
   // const CaseStudy = lazyWithDelay(() => import('./components/CaseStudy/CaseStudy'), 100);
   // const CSSingle = lazyWithDelay(() => import('./components/CaseStudy/CSSingle'), 100);
-  // const Event = lazyWithDelay(() => import('./components/Pages/Event/Event'), 100);
-  // const EventSingle = lazyWithDelay(() => import('./components/Pages/Event/EventSingle'), 100);
+  // const Event = lazyWithDelay(() => import('./components/About/Event/Event'), 100);
+  // const EventSingle = lazyWithDelay(() => import('./components/About/Event/EventSingle'), 100);
   // const About = lazyWithDelay(() => import('./components/About/About'), 100);
   // const Careers = lazyWithDelay(() => import('./components/Careers/Careers'), 100);
   // const Contact = lazyWithDelay(() => import('./components/Contact/Contact'), 100);
@@ -69,11 +71,11 @@ function App() {
   const FolioSingle = lazy(() => import("./components/Portfolio/FolioSingle"));
   const BlogGrid = lazy(() => import("./components/Blog/BlogGrid"));
   const BlogSingle = lazy(() => import("./components/Blog/BlogSingle"));
-  const Member = lazy(() => import("./components/Pages/Member"));
+  const Member = lazy(() => import("./components/About/Member"));
   const CaseStudy = lazy(() => import("./components/CaseStudy/CaseStudy"));
   const CSSingle = lazy(() => import("./components/CaseStudy/CSSingle"));
-  const Event = lazy(() => import("./components/Pages/Event/Event"));
-  const EventSingle = lazy(() => import("./components/Pages/Event/EventSingle"));
+  const Event = lazy(() => import("./components/About/Event/Event"));
+  const EventSingle = lazy(() => import("./components/About/Event/EventSingle"));
   const Careers = lazy(() => import("./components/Careers/Careers"));
   const About = lazy(() => import("./components/About/About"));
   const Contact = lazy(() => import("./components/Contact/Contact"));
@@ -106,7 +108,7 @@ function App() {
     {
       path: "/",
       element: <AppLayout/>,
-      // element: <AppLayout/>,
+      // element: <Suspense fallback={<BreadcrumLoader/>}><AppLayout/></Suspense>,
       errorElement: <ErrorPage/>,
       children:[
         {
@@ -118,11 +120,13 @@ function App() {
           children:[
             {
               index: true,
-              element: <Folio/>,
+              // element: <Folio/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><Folio/></Suspense>,
             },
             {
               path: ":id",
-              element: <FolioSingle/>,
+              // element: <FolioSingle/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><FolioSingle/></Suspense>,
             },
           ]
         },
@@ -131,28 +135,33 @@ function App() {
           children:[
             {
               index: true,
-              element: <BlogGrid/>,
+              // element: <BlogGrid/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><BlogGrid/></Suspense>,
             },
             {
               path: ":id",
-              element: <BlogSingle/>,
+              // element: <BlogSingle/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><BlogSingle/></Suspense>,
             }
           ]
         },
         {
           path: "team",
-          element: <Member/>,
+          // element: <Member/>,
+          element: <Suspense fallback={<BreadcrumLoader/>}><Member/></Suspense>,
         },
         {
           path: "case-studies",
           children:[
             {
               index: true,
-              element: <CaseStudy/>,
+              // element: <CaseStudy/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><CaseStudy/></Suspense>,
             },
             {
               path: ":id",
-              element: <CSSingle/>,
+              // element: <CSSingle/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><CSSingle/></Suspense>,
             },
           ]
         },
@@ -161,25 +170,29 @@ function App() {
           children:[
             {
               index: true,
-              element: <Event/>,
+              // element: <Event/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><Event/></Suspense>,
             },
             {
               path: ":id",
-              element: <EventSingle/>,
+              // element: <EventSingle/>,
+              element: <Suspense fallback={<BreadcrumLoader/>}><EventSingle/></Suspense>,
             },
           ]
         },
         {
           path: "careers",
-          element: <Careers/>,
+          element: <Suspense fallback={<BreadcrumLoader/>}><Careers/></Suspense>,
         },
         {
           path: "about",
-          element: <About/>,
+          // element: <About/>,
+          element: <Suspense fallback={<BreadcrumLoader/>}><About/></Suspense>,
         },
         {
           path: "contact",
-          element: <Contact/>,
+          // element: <Contact/>,
+          element: <Suspense fallback={<BreadcrumLoader/>}><Contact/></Suspense>,
         },
       ]
     },
@@ -205,6 +218,7 @@ function App() {
     },
     {
       path: "/admin",
+      // element: <Suspense><ProtectedRoutes/></Suspense>,
       element: <Suspense fallback={<Loader/>}><ProtectedRoutes/></Suspense>,
       // element: <ProtectedRoutes/>,
       errorElement: <ErrorPage/>,
@@ -212,44 +226,44 @@ function App() {
         {
           path: "",
           // element: <Suspense fallback={<Loader2/>}><Admin/></Suspense>,
-          element: <Admin/>,
+          element: <Suspense fallback={<Loader/>}><Admin/></Suspense>,
           errorElement: <AdminErrorPage/>,
           children:[
             {
               index: true,
-              element: <AdminMemberDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminMemberDetails/></Suspense>,
             },
             {
               path: "events",
-              element: <AdminEventsDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminEventsDetails/></Suspense>,
             },
             {
               path: "funFacts",
-              element: <AdminFunFactsDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminFunFactsDetails/></Suspense>,
             },
             {
               path: "portfolio",
-              element: <AdminPortfolioDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminPortfolioDetails/></Suspense>,
             },
             {
               path: "case-studies",
-              element: <AdminCSDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminCSDetails/></Suspense>,
             },
             {
-              path: "blog",
-              element: <AdminBlogDetails/>,
+              path: "blogs",
+              element: <Suspense fallback={<Loader2/>}><AdminBlogDetails/></Suspense>,
             },
             {
               path: "testimonials",
-              element: <AdminReviewDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminReviewDetails/></Suspense>,
             },
             {
               path: "careers",
-              element: <AdminJobDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminJobDetails/></Suspense>,
             },
             {
               path: "messages",
-              element: <AdminContactDetails/>,
+              element: <Suspense fallback={<Loader2/>}><AdminContactDetails/></Suspense>,
             },
           ]
         },
@@ -258,8 +272,9 @@ function App() {
   ]);
 
   return (
-    // <Suspense fallback={<Loader2/>}>
+    // <Suspense fallback={<BreadcrumLoader/>}>
       <RouterProvider router={router}/>
+      // {/* <RouterProvider router={router} fallbackElement={<Loader />}/> */}
     // </Suspense>
   )
 }

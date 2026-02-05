@@ -62,7 +62,6 @@ export default function HoverDir({ children, overlay, className = "" }) {
         >
             {children}
 
-            {/* Direction-aware overlay */}
             <motion.div
                 animate={controls}
                 initial={{ opacity: 0 }}

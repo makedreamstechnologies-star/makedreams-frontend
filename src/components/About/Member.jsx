@@ -37,7 +37,7 @@ export default function Member() {
                             <div className="row">
                                 <div className="col-lg-12 col-sm-12 col-xs-12 text-center">
                                     <FadeInUp>
-                                        <h2 className="commonTittle ">Our Team</h2>
+                                        <h2 className="commonTittle ">Meet Our Team</h2>
                                     </FadeInUp>
                                     <FadeInUp delay={0.35}>
                                         <p className="subTittle">A team of innovators dedicated to building meaningful digital experiences.</p>
@@ -51,7 +51,7 @@ export default function Member() {
                                             <div className="col-lg-3 col-sm-6 col-xs-12 text-center teamCard" key={index}>
                                                 <FadeInUp delay={0.3 + (index % 4) * 0.05}>
                                                     <div className="sinlgeTeam">
-                                                        <div className="teamImg profileImg">
+                                                        <div className="profileImg">
                                                             {/* {curMem.profileImage.url ? } */}
                                                             {curMem.profileImage ?
                                                                 <img src={curMem.profileImage?.url} width="262" height="262" alt="Member's Image"/>
@@ -63,9 +63,11 @@ export default function Member() {
                                                             } */}
                                                         </div>
                                                         <div className="teamDetails">
-                                                            <h3>{curMem.name}</h3>
+                                                            <h3>{curMem.name.split(" ")[0]}</h3>
+                                                            <h4>{curMem.name.split(" ")[1]}</h4>
+                                                            {/* <h3>{curMem.name}</h3> */}
                                                             <h5>{curMem.designation}</h5>
-                                                            <div className="topSocial2 text-center">
+                                                            {/* <div className="topSocial2 text-center">
                                                                 {curMem.url.length !== 0 ?
                                                                     <ul>
                                                                         <li><a href={curMem.url} className="linkedin" target="_blank">LinkedIn</a>
@@ -73,7 +75,7 @@ export default function Member() {
                                                                     </ul>
                                                                     : null
                                                                 }
-                                                            </div>
+                                                            </div> */}
                                                         </div>
                                                     </div>
                                                 </FadeInUp>

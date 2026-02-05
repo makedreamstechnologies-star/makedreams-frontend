@@ -5,7 +5,8 @@ import Loader2 from "../../Loader/Loader2";
 import FadeInUp from "../../animations/FadeInUp";
 import { getEvent, getMostPopularEve } from "../../../api/databaseApi/eventApi";
 import { getEventCategory } from "../../../api/databaseApi/eventsCategoryApi";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import EventCard from "./EventCard";
 
 export default function Event() {
     const [events, setEvents] = useState([]);
@@ -68,11 +69,6 @@ export default function Event() {
     const changeCategory = (key) => {
         setActiveCategory(key);
         setCurrentPage(1);
-    };
-
-    const truncateText = (html, limit) => {
-        const text = html.replace(/<[^>]+>/g, "");
-        return text.length > limit ? text.substring(0, limit) + "..." : text;
     };
 
     const didMount = useRef(false);
@@ -162,10 +158,6 @@ export default function Event() {
                                                             <div className="sidePostImg">
                                                                 <img
                                                                     src={curMV.singleImage?.url}
-                                                                    // src={
-                                                                    //     curMV.singleImage?.url ||
-                                                                    //     "/images/blogSidebar/widget1.jpg"
-                                                                    // }
                                                                     alt="Event's Image"
                                                                     loading="lazy"
                                                                 />
@@ -185,79 +177,16 @@ export default function Event() {
                                                 </aside>
                                             </div>
                                         </div>
-                                        <div className="col-lg-8 col-sm-6 col-md-8 col-xs-12 col-lg-offset-1" ref={scrollEventTop}>
-                                            {shouldAnimate ? 
+                                        <div className="col-lg-8 col-sm-8 col-md-8 col-xs-12 col-lg-offset-1" ref={scrollEventTop}>
+                                            {shouldAnimate ?
                                                 <AnimatePresence mode="popLayout">
                                                     {paginatedEvents.map((curEve, idx) => (
-                                                        <motion.div
-                                                            key={curEve._id || idx}
-                                                            layout
-                                                            initial={{ opacity: 0, scale: 0.9, y: 15 }}
-                                                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                                                            exit={{ opacity: 0, scale: 0.9, y: -15 }}
-                                                            transition={{ duration: 0.4 }}
-                                                            className={`singleEvents ${curEve.category.key}`}
-                                                        >
-                                                            <div className="eventThumb">
-                                                                <NavLink to={`/events/${curEve.title.replaceAll(" ", "-")}`}>
-                                                                    <img
-                                                                        src={curEve.singleImage?.url}
-                                                                        alt="Event's Image"
-                                                                        loading="lazy"
-                                                                    />
-                                                                </NavLink>
-                                                            </div>
-                                                            <div className="eventDet">
-                                                                <h4>
-                                                                    <NavLink to={`/events/${curEve.title.replaceAll(" ", "-")}`}>
-                                                                        {curEve.title}
-                                                                    </NavLink>
-                                                                </h4>
-                                                                {curEve.description.length > 170 ? 
-                                                                    curEve.description[0] === "<" ? <p>{truncateText(curEve.description, 170)}</p> : <p>{curEve.description.substring(0, 170)}...</p>
-                                                                    :
-                                                                    curEve.description[0] === "<" ? <div dangerouslySetInnerHTML={{ __html: curEve.description }} /> : <p>{curEve.description}</p>
-                                                                }
-                                                                {/* <p>{truncateText(curEve.description, 170)}</p> */}
-                                                                <div className="evMeta">
-                                                                    <p className="dat">
-                                                                        <i className="icon-calendar3"></i>
-                                                                        {curEve.createdOn}
-                                                                    </p>
-                                                                </div>
-                                                            </div>
-                                                        </motion.div>
+                                                        <EventCard key={curEve._id || idx} curEve={curEve} animate={true}/>
                                                     ))}
                                                 </AnimatePresence>
                                                 :
                                                 paginatedEvents.map((curEve, idx) => (
-                                                    <div key={idx} className={`singleEvents ${curEve.category.key} noAnimation`}>
-                                                        <div className="eventThumb">
-                                                            <NavLink to={`/events/${curEve.title.replaceAll(" ", "-")}`}>
-                                                                <img
-                                                                    src={curEve.singleImage?.url}
-                                                                    alt="Event's Image"
-                                                                    loading="lazy"
-                                                                />
-                                                            </NavLink>
-                                                        </div>
-                                                        <div className="eventDet">
-                                                            <h4>
-                                                                <NavLink to={`/events/${curEve.title.replaceAll(" ", "-")}`}>
-                                                                    {curEve.title}
-                                                                </NavLink>
-                                                            </h4>
-
-                                                            <p>{truncateText(curEve.description, 170)}</p>
-
-                                                            <div className="evMeta">
-                                                                <p className="dat">
-                                                                    <i className="icon-calendar3"></i>
-                                                                    {curEve.createdOn}
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                    <EventCard key={curEve._id || idx} curEve={curEve} animate={false}/>
                                                 ))
                                             }
                                             {totalPages > 1 && (

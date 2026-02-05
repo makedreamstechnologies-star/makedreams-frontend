@@ -1,23 +1,9 @@
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
 
 export default function FadeOut({ children, delay = 0, className }) {
 
-  const [shouldAnimate, setShouldAnimate] = useState(true);
   const isMobile = window.innerWidth <= 490;
 
-  // useEffect(()=>{
-  //   const handleResize = ()=>{
-  //     setShouldAnimate(window.innerWidth >= 490);
-  //   }
-
-  //   handleResize();
-
-  //   window.addEventListener('resize', handleResize);
-  //   return () => window.removeEventListener('resize', handleResize);
-  // }, []);
-
-  // if (!shouldAnimate) {
   if (isMobile) {
     return <div className={className}>{children}</div>
   }

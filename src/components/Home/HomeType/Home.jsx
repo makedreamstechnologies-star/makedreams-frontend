@@ -4,6 +4,7 @@ import Carousel from '../Feature/Carousel';
 import Testimonial from '../Feature/Testimonial';
 import Skill from '../Skill/Skill';
 import FunFact from '../FunFact';
+// import Subscribe from '../../Subscribe';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       </section>
       <Skill/>
       <FunFact/>
+      {/* <Subscribe/> */}
       {/* <BlogSection/> */}
     </>
   )

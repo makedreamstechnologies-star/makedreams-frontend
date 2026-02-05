@@ -153,6 +153,7 @@ export default function AdminApplDetails() {
         {
             label: "Download",
             className: "btn-primary",
+            // customButton: (row) => <a key={row._id} target="_blank" className={`btn btn-sm m-2 ms-0 btn-primary}`} href={`${import.meta.env.VITE_API_KEY}/api/applications/${row._id}/resume`}>Download</a>,
             onClick: (row) => downloadResume(row._id, row.full_name, row.position),
         },
         {
@@ -165,35 +166,33 @@ export default function AdminApplDetails() {
   return (
     <>
         {loadingAppl ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {applicants && applicants.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Applicant{ applicants.length === 1 ? "'s" : "s" } <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Details</span></h2>
-                            </div>
-                            <FilterableTable
-                                data={applicants}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                            />
-                            {applicants.length === 1 ? null
-                                :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handleApplDeleteAll}>Delete All</button>
-                                </div>
-                            }
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Applicant{ applicants.length === 1 ? "'s" : "s" } <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Details</span></h2>
                         </div>
-                    </section>
+                        <FilterableTable
+                            data={applicants}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                        />
+                        {applicants.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handleApplDeleteAll}>Delete All</button>
+                            </div>
+                        }
+                    </div>
                     :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
                             <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Applicants</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }

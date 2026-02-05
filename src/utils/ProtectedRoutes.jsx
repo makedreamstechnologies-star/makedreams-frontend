@@ -13,9 +13,10 @@ export default function ProtectedRoutes() {
       const res = await getAdminUser();
       setVerified(res.data?.verified);
     } catch (error) {
-      console.error(error);
+      console.error("Error: ", error.response.data.message);
       setVerified(false);
-    } finally {
+    }
+      finally {
       setLoading(false);
     }
   }

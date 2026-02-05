@@ -67,6 +67,30 @@
   margin-bottom: 0%;
 }
 
+.custom_label2{
+  border: 1px solid rgb(229, 229, 229);
+  display: flex;
+  padding-top: 9px;
+  padding-left: 18px;
+  padding-bottom: 13px;
+  width: 370px;
+  /* height: 60px; */
+  height: auto;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 500;
+  background-color: rgb(255, 255, 255);
+  color: rgb(151, 151, 151);
+  margin-bottom: 0%;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.custom_label2 input{
+  width: 50px !important;
+  height: 20px;
+}
+
 .custom_checkbox{
   border: 1px solid rgb(229, 229, 229);
   border-top: none;
@@ -116,6 +140,7 @@
   gap: 50px;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: start;
 }
 
 .infoBlockDetails{
@@ -207,9 +232,17 @@
   border: 0.8px solid rgb(220, 53, 69);
 }
 
-.submitBtn{
-  margin-right: 30px;    
+.submitButton{
+  display: flex;
+  /* flex-direction: column; */
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
 }
+
+/* .submitBtn{
+  margin-right: 30px;    
+} */
 
 .custom-text{
   color: black;
@@ -354,7 +387,22 @@
 .profileImg img{
   height: 262.5px;
   object-fit: cover;
-  background-color: white;
+  
+  background: radial-gradient(
+    circle at center,
+    #f8c8dc 0%,
+    #fde6ef 40%,
+    #ffffff 75%
+  );
+  /* background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #fde6ef 40%,
+    #fbd7e6 50%,
+    #fde6ef 60%,
+    #ffffff 100%
+  ); */
+  /* background-color: white; */
 }
 
 .bottom-right{
@@ -607,12 +655,6 @@
 .folioSwipe .swiper-pagination .swiper-pagination-bullet-active{
   background: #404040;
 }
-
-/* .postThumb:hover .postDate {
-  transform: translateX(5px);
-  transform: translateY(3px);
-  transition: transform 0.3s ease;
-} */
 
 .instaCard img {
   transition: transform 0.3s ease;
@@ -951,6 +993,28 @@ label {
   pointer-events: none;
 }
 
+.add-button{
+    background: transparent none repeat scroll 0 0;
+    border: 2px solid #404040;
+    color: #404040;
+    display: inline-block;
+    font-size: 13px;
+    /* margin-top: 30px; */
+    padding: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    -webkit-transition: all 700ms ease-in-out;
+    -moz-transition: all 700ms ease-in-out;
+    -ms-transition: all 700ms ease-in-out;
+    -o-transition: all 700ms ease-in-out;
+    transition: all 700ms ease-in-out;
+}
+.add-button:hover {
+    background: #e2396f none repeat scroll 0 0;
+    border-color: #e2396f;
+    color: #fff;
+}
+
 .admin-desc-img{
   width: 300px;
 }
@@ -1011,7 +1075,7 @@ label {
 @media screen and (max-width:1439px) and (min-width:1368px){
   .logo_left{
     width: 200px;
-    padding-left: 30px;
+    /* padding-left:s 30px; */
   }
   .topSocial_right{
     width: 200px;
@@ -1033,7 +1097,7 @@ label {
 @media screen and (max-width:1367px) and (min-width:1219px){
   .logo_left{
     width: 200px;
-    padding-left: 30px;
+    /* padding-left: 30px; */
   }
   .topSocial_right{
     width: 200px;
@@ -1083,7 +1147,7 @@ label {
 @media (max-width:1219px) and (min-width:1200px){
   .logo_left{
     width: 200px;
-    padding-left: 30px;
+    /* padding-left: 30px; */
   }
   .topSocial_right{
     width: 200px;
@@ -1113,6 +1177,9 @@ label {
   .custom_label{
     width: 459.41px;
   }
+  .custom_label2{
+    width: 459.41px;
+  }
   .dropdown-wrapper{
     width: 459.41px;
   }
@@ -1121,7 +1188,7 @@ label {
   }
   .logo_left{
     width: 200px;
-    padding-left: 30px;
+    /* padding-left: 30px; */
   }
   .topSocial_right{
     width: 200px;
@@ -1174,11 +1241,18 @@ label {
   .custom_label{
     width: 340px;
   }
+  .custom_label2{
+    width: 340px;
+  }
   .dropdown-wrapper{
     width: 340px;
   }
   .custom_checkbox{
     width: 100%;
+  }
+  .infoBlock{
+    display: flex;
+    justify-content: center;
   }
   .sidebar-section{
     display: none;
@@ -1222,6 +1296,9 @@ label {
   .custom_label{
     width: 100%;
   }
+  .custom_label2{
+    width: 100%;
+  }
   .img-video-form{
     display: block;
   }
@@ -1248,10 +1325,11 @@ label {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0;
   }
-  .submitBtn{
+  /* .submitBtn{
     margin-right: 0px;
-  }
+  } */
   .sidebar-section{
     display: none;
   }
@@ -1312,4 +1390,7 @@ label {
   .customForm {
     padding: 10px;
   }
+  /* .custom_label2{
+    height: auto;
+  } */
 }

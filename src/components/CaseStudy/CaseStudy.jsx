@@ -5,20 +5,19 @@ import Loader2 from '../Loader/Loader2';
 import Breadcrumb from '../Breadcrumb'
 import ZoomIn from '../animations/ZoomIn';
 import FadeInUp from '../animations/FadeInUp';
+// import useLoadMore from '../../hooks/useLoadMore';
 
 export default function CaseStudy() {
 
-    const [cs, setCS] = useState([]);
+    const csCount = 4;
     const [allCS, setAllCS] = useState([]);
+    const [visibleCount, setVisibleCount] = useState(csCount);
     const [csLoading, setCSLoading] = useState(true);
-    const [load, setLoad] = useState(false);
 
     const fetchCS = async()=>{
         try {
             const res = await getCS();
             setAllCS(res.data);
-            setCS(res.data.slice(0, 6));
-            // setCS(res.data.slice(0, 6).reverse());
         } catch (error) {
             console.error(error);
         } finally {
@@ -28,36 +27,40 @@ export default function CaseStudy() {
 
     useEffect(()=>{
         fetchCS();
-    }, [])
+    }, []);
+
+    // const {visibleData, handleLoadMore, hasMore} = useLoadMore(allCS, csCount);
+
+    const visibleCS = allCS.slice(0, visibleCount);
 
     // Load more data
-    const loadMoreData = (load)=>{
-        if (load) {
-            setCS(prev => [...prev, ...allCS.slice(6)]);
-        } else {
-            setCS(allCS.slice(0, 6));
-        }
-    };
+    // const loadMoreData = (load)=>{
+    //     if (load) {
+    //         setCS(prev => [...prev, ...allCS.slice(6)]);
+    //     } else {
+    //         setCS(allCS.slice(0, 6));
+    //     }
+    // };
 
-    useEffect(()=>{
-        loadMoreData(load);
-    }, [load]);
+    // useEffect(()=>{
+    //     loadMoreData(load);
+    // }, [load]);
 
     const handleLoadMore =()=>{
-        setLoad(prev => !prev);
+        setVisibleCount(prev => prev + csCount);
     }
 
   return (
     <>
-        <Breadcrumb title="Case Studies" sub2="Case Study"/>
+        <Breadcrumb title="Case Studies" sub2="Case Studies"/>
         { csLoading ? <Loader2/>
           :
             <section className="blogGridArea commonSection">
                 <div className="container">
                     <div className="row">
-                        {cs && cs.length !==0 ?
+                        {visibleCS && visibleCS.length !==0 ?
                             <>
-                                { cs && cs.map((curCS, index)=>{
+                                { visibleCS && visibleCS.map((curCS, index)=>{
                                     return(
                                         <div className="col-lg-6 col-sm-6 col-xs-12 text-center" key={index}>
                                             <ZoomIn>
@@ -68,7 +71,7 @@ export default function CaseStudy() {
                                                             {curCS.csImage &&
                                                             //     <img src="/images/blogGrid/thumb2.jpg" width="555" height="370" alt=""/>
                                                             //   :
-                                                                <img src={curCS.csImage.url} width="555" height="370" alt={curCS.csImage?.filename || `Case Study's Image`} loading="lazy"/>
+                                                                <img src={curCS.csImage.url} width="555" height="370" alt={curCS.csImage?.filename || `Case Study's Image`}/>
                                                             }
                                                             <div className="postDate caseDate">
                                                                 <h1>{curCS.createdDate}</h1>
@@ -76,9 +79,10 @@ export default function CaseStudy() {
                                                             </div>
                                                         </div>
                                                     </NavLink>
-                                                    <div className="postContent two">
+                                                    <div className="postContent">
                                                         <h3><NavLink to={`/case-studies/${curCS.title.replaceAll(" ", "-")}`}>{curCS.title}</NavLink></h3>
-                                                        <p>{curCS.summary}</p>
+                                                        {curCS.summary.length > 180 ? <p className="">{curCS.summary.substring(0, 181)}...</p> : <p className="">{curCS.summary}</p>}
+                                                        {/* <p>{curCS.summary}</p> */}
                                                         {/* <div className="postMeta">
                                                             <div className="metaLeft pull-left">
                                                                 <i className="icon-user3"></i>
@@ -97,9 +101,9 @@ export default function CaseStudy() {
                                     )
                                 })}
                                 <div className="clearfix"></div>
-                                {allCS.length > 6 &&
+                                {visibleCS.length < allCS.length &&
                                     <div className="col-lg-12 text-center">
-                                        <a className="defaultButton" onClick={handleLoadMore}>{load ? "Load Less" : "Load More"}</a>
+                                        <button className="defaultButton" onClick={handleLoadMore}>Load More</button>
                                     </div>
                                 }
                             </>

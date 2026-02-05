@@ -8,7 +8,37 @@ export default function Header() {
     // const [openDropdown, setOpenDropdown] = useState(null);
 
     const [lastScroll, setLastScroll] = useState(0);
-    const isMobile = window.innerWidth <= 991;
+    const [dropMenuClick, setDropMenuClick] = useState(false);
+    // const isMobile = window.innerWidth <= 991;
+
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 991);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 991);
+        };
+
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    // useEffect(() => {
+    //     const mediaQuery = window.matchMedia("(max-width: 991px)");
+
+    //     const handleChange = (e) => setIsMobile(e.matches);
+
+    //     setIsMobile(mediaQuery.matches);
+    //     mediaQuery.addEventListener("change", handleChange);
+
+    //     return () => mediaQuery.removeEventListener("change", handleChange);
+    // }, []);
+
+    const handleDropMenu = ()=>{
+        setDropMenuClick(true);
+        setTimeout(() => {
+            setDropMenuClick(false);
+        }, 1500);
+    }
 
     const [scrolled, setScrolled] = useState(false);
     useEffect(() => {
@@ -61,7 +91,7 @@ export default function Header() {
     useEffect(()=>{
         if (!window.jQuery) return;
         const $ = window.jQuery;
-        const isMobile = $(window).width() <= 991;
+        // const isMobile = $(window).width() <= 991;
 
         // Remove all old event listeners
         $(".menuButton").off("click");
@@ -109,7 +139,7 @@ export default function Header() {
             $("ul li.hasChild").off("click");
             $("ul li.hasNoChild").off("click");
         };
-    },[]);
+    }, []);
 
     useEffect(() => {
         if (scrolled && isMobile) {
@@ -121,93 +151,95 @@ export default function Header() {
 
   return (
     <header className={`headerArea ${scrolled ? "headerFix animated fadeInUp1" : ""}`}>
-        <div className="logo pull-left logo_left">
-            <div className="logoImg">
-                <NavLink to="/">
-                    <img src="/images/MAKEDREAMS-logotype.webp" width="180" height="40" alt="Makedreams Logo"/>
-                </NavLink>
+        <div className="container">
+            <div className="logo pull-left logo_left">
+                <div className="logoImg">
+                    <NavLink to="/">
+                        <img src="/images/MAKEDREAMS-logotype.webp" width="180" height="40" alt="Makedreams Logo"/>
+                    </NavLink>
+                </div>
             </div>
-        </div>
-        <nav className="mainMenu pull-left">
-            <div
-                className="menuButton hidden-lg hidden-md"
-                // className={`menuButton hidden-lg hidden-md ${menuOpen ? "active" : ""}`}
-                // onClick={toggleMenu}
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <nav className="mainMenu pull-right">
+                <div
+                    className="menuButton hidden-lg hidden-md"
+                    // className={`menuButton hidden-lg hidden-md ${menuOpen ? "active" : ""}`}
+                    // onClick={toggleMenu}
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
 
-            {/* <ul className={`header_ul ${menuOpen ? "open" : ""}`}>
-                {[
-                    { label: "Home", to: "/", child: null },
-                    {
-                        label: "About",
-                        to: "/about",
-                        child: [
-                            { label: "About Us", to: "/about" },
-                            { label: "Team", to: "/team" },
-                            { label: "Events", to: "/events" },
-                        ],
-                    },
-                    { label: "Portfolio", to: "/portfolio" },
-                    { label: "Blog", to: "/blogs" },
-                    { label: "Case Study", to: "/case-studies" },
-                    { label: "Careers", to: "/careers" },
-                    { label: "Contact", to: "/contact" },
-                ].map((item, index) => (
-                    <li
-                        key={index}
-                        className={`${item.child ? "hasChild" : "hasNoChild"} ${activeItem === index ? "active" : ""}`}
-                    >
-                        <NavLink
-                            to={item.to}
-                            onClick={(e) => item.child ? handleParentClick(index, e) : handleItemClick(index)}
+                {/* <ul className={`header_ul ${menuOpen ? "open" : ""}`}>
+                    {[
+                        { label: "Home", to: "/", child: null },
+                        {
+                            label: "About",
+                            to: "/about",
+                            child: [
+                                { label: "About Us", to: "/about" },
+                                { label: "Team", to: "/team" },
+                                { label: "Events", to: "/events" },
+                            ],
+                        },
+                        { label: "Portfolio", to: "/portfolio" },
+                        { label: "Blog", to: "/blogs" },
+                        { label: "Case Study", to: "/case-studies" },
+                        { label: "Careers", to: "/careers" },
+                        { label: "Contact", to: "/contact" },
+                    ].map((item, index) => (
+                        <li
+                            key={index}
+                            className={`${item.child ? "hasChild" : "hasNoChild"} ${activeItem === index ? "active" : ""}`}
                         >
-                            {item.label}
-                        </NavLink>
+                            <NavLink
+                                to={item.to}
+                                onClick={(e) => item.child ? handleParentClick(index, e) : handleItemClick(index)}
+                            >
+                                {item.label}
+                            </NavLink>
 
-                        {item.child && (
-                            <ul className={`dropMenu ${openDropdown === index ? "open" : ""}`}>
-                                {item.child.map((sub, i) => (
-                                    <li key={i} className="hasNoChild">
-                                        <NavLink to={sub.to} onClick={() => handleItemClick(index)}>
-                                            {sub.label}
-                                        </NavLink>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
+                            {item.child && (
+                                <ul className={`dropMenu ${openDropdown === index ? "open" : ""}`}>
+                                    {item.child.map((sub, i) => (
+                                        <li key={i} className="hasNoChild">
+                                            <NavLink to={sub.to} onClick={() => handleItemClick(index)}>
+                                                {sub.label}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </li>
+                    ))}
+                </ul> */}
+
+                <ul className="header_ul">
+                    <li className="hasNoChild"><NavLink to="/">Home</NavLink></li>
+                    <li className={`hasChild ${dropMenuClick ? "dropMenuClick" : ""}`}>
+                        <NavLink to="/about">About</NavLink>
+                        <ul className={`dropMenu`}>
+                            <li className="hasNoChild"><NavLink to="/about" onClick={handleDropMenu}>About Us</NavLink></li>
+                            <li className="hasNoChild"><NavLink to="/team" onClick={handleDropMenu}>Team</NavLink></li>
+                            <li className="hasNoChild"><NavLink to="/events" onClick={handleDropMenu}>Events</NavLink></li>
+                        </ul>
                     </li>
-                ))}
-            </ul> */}
-
-            <ul className="header_ul">
-                <li className="hasNoChild"><NavLink to="/">Home</NavLink></li>
-                <li className="hasChild">
-                    <NavLink to="/about">About</NavLink>
-                    <ul className="dropMenu">
-                        <li className="hasNoChild"><NavLink to="/about">About Us</NavLink></li>
-                        <li className="hasNoChild"><NavLink to="/team">Team</NavLink></li>
-                        <li className="hasNoChild"><NavLink to="/events">Events</NavLink></li>
-                    </ul>
-                </li>
-                <li className="hasNoChild"><NavLink to="/portfolio">Portfolio</NavLink></li>
-                <li className="hasNoChild"><NavLink to="/blogs">Blog</NavLink></li>
-                <li className="hasNoChild"><NavLink to="/case-studies">Case Study</NavLink></li>
-                <li className="hasNoChild"><NavLink to="/careers">Careers</NavLink></li>
-                <li className="hasNoChild"><NavLink to="/contact">Contact</NavLink></li>
-            </ul>
-        </nav>
-        <div className="topSocial pull-right topSocial_right">
-            <ul>
-                <li><NavLink className="facebook" to={import.meta.env.VITE_FACEBOOK_LINK} aria-label="Facebook link" target="_blank"><i className="fa fa-facebook"></i></NavLink></li>
-                <li><NavLink className="instagram" to={import.meta.env.VITE_INSTAGRAM_LINK} aria-label="Instagram link" target="_blank"><i className="fa fa-instagram"></i></NavLink></li>
-                <li><NavLink className="linkedin" to={import.meta.env.VITE_LINKEDIN_LINK} aria-label="Linkedin link" target="_blank"><i className="fa fa-linkedin"></i></NavLink></li>
-            </ul>
+                    <li className="hasNoChild"><NavLink to="/portfolio">Portfolio</NavLink></li>
+                    <li className="hasNoChild"><NavLink to="/blogs">Blogs</NavLink></li>
+                    <li className="hasNoChild"><NavLink to="/case-studies">Case Studies</NavLink></li>
+                    <li className="hasNoChild"><NavLink to="/careers">Careers</NavLink></li>
+                    <li className="hasNoChild"><NavLink to="/contact">Contact</NavLink></li>
+                </ul>
+            </nav>
+            {/* <div className="topSocial pull-right topSocial_right">
+                <ul>
+                    <li><NavLink className="facebook" to={import.meta.env.VITE_FACEBOOK_LINK} aria-label="Facebook link" target="_blank"><i className="fa fa-facebook"></i></NavLink></li>
+                    <li><NavLink className="instagram" to={import.meta.env.VITE_INSTAGRAM_LINK} aria-label="Instagram link" target="_blank"><i className="fa fa-instagram"></i></NavLink></li>
+                    <li><NavLink className="linkedin" to={import.meta.env.VITE_LINKEDIN_LINK} aria-label="Linkedin link" target="_blank"><i className="fa fa-linkedin"></i></NavLink></li>
+                </ul>
+            </div> */}
+            <div className="clearfix"></div>
         </div>
-        <div className="clearfix"></div>
     </header>
   )
 }

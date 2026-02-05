@@ -1,7 +1,6 @@
-import Skill from '../Home/Skill/Skill'
 import Breadcrumb from '../Breadcrumb'
 import ZoomIn from '../animations/ZoomIn'
-import InstagramFeed from '../InstagramFeed'
+// import InstagramFeed from '../InstagramFeed'
 import { useRef, useState } from 'react'
 
 export default function About() {
@@ -65,7 +64,7 @@ export default function About() {
                 <> 
                     <p>
                         We create powerful e-commerce platforms designed to boost conversions and deliver seamless 
-                        shopping experiences. Using Magento, WooCommerce, Shopify, and custom solutions, we help brands 
+                        shopping experiences. Using Magento, Shopify, and custom solutions, we help brands 
                         scale confidently online.
                     </p>
                     <p>

@@ -15,6 +15,7 @@ export default function Careers() {
     const [sending, setSending] = useState(false);
     const [readMore, setReadMore] = useState({});
     const { showAlert } = useTimedAlert();
+    const jobCardRefs = useRef({});
 
     const fetchJob = async()=> {
         const res = await getJob().finally(()=>setJobLoading(false));
@@ -25,12 +26,14 @@ export default function Careers() {
     }, []);
 
     let isSingleJob = job && Object.keys(job).length === 1;
+    const fieldList = [];
 
     const handleApply = (position)=>{
         setInitialValues({
             full_name: initialValues.full_name,
             email_address: initialValues.email_address,
             phone_number: initialValues.phone_number,
+            it_related : initialValues.it_related,
             position,
             resume: initialValues.resume
         })
@@ -53,14 +56,30 @@ export default function Careers() {
     };
 
     const handleReadMore = (index)=>{
-        setReadMore(prev => ({...prev, [index]: !prev[index]}));
-    }
+        // setReadMore(prev => ({...prev, [index]: !prev[index]}));
+        setReadMore(prev => {
+            const isClosing = prev[index];
+            if (isClosing) {
+                jobCardRefs.current[index]?.scrollIntoView({
+                    behavior: "instant",
+                    block: "start"
+                });
+            }
+            return { ...prev, [index]: !prev[index] };
+        });
+    };
+
+    const truncateText = (html, limit) => {
+        const text = html.replace(/<[^>]+>/g, "");
+        return text.length > limit ? text.substring(0, limit) + "..." : text;
+    };
 
     // For handling Form data
     const [initialValues, setInitialValues] = useState({
         full_name: "",
         email_address: "",
         phone_number: "",
+        it_related: false,
         position: "",
         resume: ""
     });
@@ -70,12 +89,16 @@ export default function Careers() {
         validationSchema: validationApplicateSchema,
         enableReinitialize: true,
         onSubmit: async(values, action) => {
-            setSending(true)
+            setSending(true);
             try {
                 const formData = new FormData();
                 for (const key in values) {
                     formData.append(key, values[key]);
                 }
+
+                // for (let [key, value] of formData.entries()) {
+                //     console.log(`${key}:`, value);
+                // }
 
                 const res = await postAppl(formData).finally(()=>setSending(false));
                 action.resetForm();
@@ -92,6 +115,7 @@ export default function Careers() {
                 full_name: "",
                 email_address: "",
                 phone_number: "",
+                it_related: false,
                 position: "",
                 resume: "" 
             })
@@ -118,17 +142,31 @@ export default function Careers() {
                                     return(
                                         <React.Fragment key={index}>
                                             <FadeInUp delay={0.4 + (index % 2) * 0.1} className="singleEvents infoBlockDetails">
-                                                <div className="eventDetJob">
+                                                <div className="eventDetJob" ref={(el) => (jobCardRefs.current[index] = el)}>
                                                     <h3>{curJob.title}</h3>
                                                     <div className="memberMeta apply">
                                                         <li><i className="icon-user3"></i><span>Position:</span>{curJob.title}</li>
                                                         <li><i className="icon-clock4"></i><span>Experience:</span>{curJob.experience}</li>
                                                         <li><i className="icon-graduate"></i><span>Qualification:</span>{curJob.qualification}</li>
-                                                        <p className="pt-3 pb-3">{readMore[index] ? `${curJob.description}` : `${curJob.description.substring(0, 450)}...`}</p>
-                                                        {curJob.description.length > 450 ?
-                                                            <p onClick={()=>handleReadMore(index)} className="read-more mb-2">{readMore[index] ? "Read Less" : "Read More"}</p>
+                                                        <div className="folioItemDesc pb-3">
+                                                            {readMore[index] || curJob.description.length <= 490 ?
+                                                                curJob.description[0] === "<" ?
+                                                                    <div dangerouslySetInnerHTML={{ __html: curJob.description }} /> 
+                                                                    :
+                                                                    <p>{curJob.description}</p>
+                                                                :
+                                                                curJob.description[0] === "<" ?
+                                                                    <p>{truncateText(curJob.description, 490)}</p>
+                                                                    :
+                                                                    <p>{curJob.description.substring(0, 490)}...</p>
+                                                            }
+                                                        </div>
+                                                        {curJob.description.length > 490 ?
+                                                            <p onClick={()=>handleReadMore(index)} className="read-more pb-3 stick-bottom">{readMore[index] ? "Read Less" : "Read More"}</p>
                                                           : null
                                                         }
+                                                    </div>
+                                                    <div className="apply">
                                                         <button onClick={()=>handleApply(curJob.position)}>Apply</button>
                                                     </div>
                                                 </div>
@@ -157,6 +195,23 @@ export default function Careers() {
                                             <input className={`required ${errors.phone_number && touched.phone_number ? "border-danger": ""} m-0`} type="text" placeholder="Phone Number" name="phone_number" value={values.phone_number} onChange={handleChange} onBlur={handleBlur}/>
                                             {errors.phone_number && touched.phone_number && errors.phone_number !== "Required" ? <p className="text-danger admin-form-error">{errors.phone_number}</p> : ""}
 
+                                            <label className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} custom_label2 m-0`} htmlFor="it_related">
+                                                Is your field of study or experience related to Computer Science or a similar technical field?
+                                                <input className="m-auto me-2 ms-3" type="checkbox" name="it_related" checked={values.it_related} onChange={handleChange} onBlur={handleBlur} id="it_related"/>
+                                            </label>
+
+                                            {/* <input className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} m-0`} type="text" placeholder="Phone Number" name="it_related" value={values.it_related} onChange={handleChange} onBlur={handleBlur}/> */}
+
+                                            {/* <select className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} mb-3 select_form`} type="text" id="category" name="category" value={values.it_related} onChange={handleChange} onBlur={handleBlur}>
+                                                <option value="" disabled>-- Select Your Field--</option>
+                                                { it_fieldList && it_fieldList.map((curFieldItem, index)=>{
+                                                        return(
+                                                            <option key={index} value={curFieldItem.key} className="admin-option">{curFieldItem.label}</option>
+                                                        )
+                                                    })
+                                                }
+                                            </select> */}
+
                                             <select className={`required ${errors.position && touched.position ? "border-danger": ""} select_form m-0`} type="text" id="position" name="position" value={values.position} onChange={handleChange} onBlur={handleBlur}>
                                                 <option value="" disabled>-- Select Position--</option>
                                                 {
@@ -172,19 +227,18 @@ export default function Careers() {
                                                 <input className={`required ${errors.resume && touched.resume ? "border-danger": ""}`} type= "file" accept=".pdf" id="resume" name="resume" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("resume", event.currentTarget.files[0]);}} onBlur={handleBlur} hidden/>
                                                 { values.resume ? values.resume.name : "Upload Resume" }
                                             </label>
+                                            <p className="text-dark" style={{maxWidth: "340px"}}>Instructions:- Size of the resume must be under 200KB</p>
 
                                             {errors.resume && touched.resume && errors.resume !== "Required" ? <p className="text-danger admin-form-error">{errors.resume}</p> : ""}
 
-                                            <button disabled={isSubmitting} type="submit">{ sending ? "Sending..." : "Send" }</button>
+                                            <button disabled={isSubmitting} type="submit">{ sending ? "Submitting..." : "Submit" }</button>
                                         </form>
                                     </div>
                                 </FadeInUp>
                             </div>
                         </div>
                     </div>
-                {/* </section> */}
                 </section>
-                
             </>
           :
             <section className="blogSidebarArea commonSection">

@@ -29,8 +29,12 @@ export default function Admin() {
                     </div>
                 </div>
             </section>
-            <Outlet/>
-            <AdminSubDetails/>
+            <section className="blogSidebarArea commonSection">
+                <div className="container">
+                    <Outlet/>
+                    <AdminSubDetails/>
+                </div>
+            </section>
             <AdminFooter/>
             <BactToTop/>
         </div>

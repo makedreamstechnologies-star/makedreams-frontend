@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { getProject } from '../../../api/databaseApi/portfolioApi';
 import Loader2 from '../../Loader/Loader2';
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -7,6 +7,23 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
 import FadeInUp from '../../animations/FadeInUp';
+
+function StableHeight({ children }) {
+    const ref = useRef(null);
+    const [height, setHeight] = useState(null);
+
+    useEffect(() => {
+        if (ref.current && !height) {
+        setHeight(ref.current.offsetHeight);
+        }
+    }, [height]);
+
+    return (
+        <div style={{ minHeight: height }} ref={ref}>
+        {children}
+        </div>
+    );
+}
 
 export default function Carousel() {
 
@@ -77,6 +94,7 @@ export default function Carousel() {
 
   return (
     <>
+        <StableHeight>
         {portLoading ?
             <Loader2 background="transparent" after={false}/>
           :
@@ -143,7 +161,7 @@ export default function Carousel() {
                                                     </div>
                                                 )}
                                                 <div className="memberDetails carouselDetails">
-                                                {/* <div className={`${curPort.singleImage ? "memberDetails" : "memberDetails memberDetailsNoImg"} carouselDetails`}> */}
+                                                    {/* <div className={`${curPort.singleImage ? "memberDetails" : "memberDetails memberDetailsNoImg"} carouselDetails`}> */}
                                                     <h3>{curPort.title}</h3>
                                                     <p>{curPort.summary}</p>
                                                     <ul className="memberMeta">
@@ -162,9 +180,7 @@ export default function Carousel() {
                                                     </ul>
                                                     <div className="mt-4 apply">
                                                     {curPort.url.length !== 0 &&
-                                                        <a href={curPort.url} target="_blank" rel="noreferrer">
-                                                            <button>View Live</button>
-                                                        </a>
+                                                        <a href={curPort.url} target="_blank" rel="noreferrer">View Live</a>
                                                     }
                                                     </div>
                                                 </div>
@@ -229,6 +245,7 @@ export default function Carousel() {
                 </div>
             // </section>
         }
+        </StableHeight>
     </>
   )
 }

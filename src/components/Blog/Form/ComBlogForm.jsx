@@ -13,21 +13,6 @@ export default function ComBlogForm({ blogId, fetchComments, reply }) {
     const [captchaToken, setCaptchaToken] = useState("");
     const { showAlert } = useTimedAlert();
 
-    //Getting the Comments
-    // const fetchComments = async()=>{
-    //     if (blogId) {
-    //         try {
-    //             const res = await getComBlog(blogId);
-    //             setComments(res.data);
-    //         } catch (error) {
-    //             console.error("Error while fetching Blog data: ", error);
-    //         }
-    //     }
-    // }
-    // useEffect(() => {
-    //     fetchComments();
-    // }, [blogId]);
-
     const handleOnChange = (token)=>{
         setCaptchaStatus(true);
         setCaptchaToken(token);
@@ -99,6 +84,10 @@ export default function ComBlogForm({ blogId, fetchComments, reply }) {
                     className="reCaptcha"
                 />
             </div>
+
+            {errors.commenterName && touched.commenterName && errors.commenterName !== "Required" ? <p className="text-danger">{errors.commenterName}</p> : ""}
+            {errors.commentEmail && touched.commentEmail && errors.commentEmail !== "Required" ? <p className="text-danger">{errors.commentEmail}</p> : ""}
+            {errors.commentText && touched.commentText && errors.commentText !== "Required" ? <p className="text-danger">{errors.commentText}</p> : ""}
 
             <button disabled={isSubmitting} type="submit">{ sending ? "Posting..." : "Leave a comment" }</button>
         </form>

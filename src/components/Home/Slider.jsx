@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { loadScripts, unloadScripts } from '../../utils/loadScripts';
 import { NavLink } from 'react-router-dom';
-import Loader from '../Loader/Loader';
+// import Loader from '../Loader/Loader';
 
 export default function Slider() {
 
@@ -211,7 +211,9 @@ export default function Slider() {
                 {/* <li data-transition="boxslide" data-slotamount="7"> */}
                 <li data-transition="boxfade" data-slotamount="7" data-masterspeed="1000">
                     {/* <img src="/images/home1/slider_1.jpg" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="high" loading="eager"/> */}
-                    <img src="/images/home1/slider_2.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="high" loading="eager"/>
+                    {/* <div className="slideOverlay"></div> */}
+                    <img src="/images/home1/slider_3.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="high" loading="eager"/>
+                    {/* <img src="/images/home1/slider_1.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="high" loading="eager"/> */}
                     {/* <img src="/images/home1/slider113.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="high" loading="eager"/> */}
                     {/* <img src="/images/home1/slider113.webp" width="1920" height="920" alt="slidebg1" loading="eager" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="high"/> */}
                     <div className="tp-caption lightgrey_divider lft fadeout"
@@ -243,7 +245,8 @@ export default function Slider() {
                             data-start="1300"
                             data-easing="easeInOutElastic">
                         <div className="capItalic-div">
-                            <p className="capItalic">We turn your digital dreams into reality with scalable web and mobile<br/> solutions, built to accelerate your business.</p>
+                            <p className="capItalic">We turn your digital dreams into reality with scalable web<br/> and mobile solutions, built to accelerate your business.</p>
+                            {/* <p className="capItalic">We turn your digital dreams into reality with scalable web and mobile<br/> solutions, built to accelerate your business.</p> */}
                         </div>
                     </div>
                     <div className="tp-caption lightgrey_divider lfb fadeout"
@@ -272,7 +275,8 @@ export default function Slider() {
                 <li data-transition="curtain-3" data-slotamount="7" data-masterspeed="1000">
                     {/* <img src="/images/home1/slider32_test.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/> */}
                     {/* <img src="/images/home1/slider_test_2.jpg" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/> */}
-                    <img src="/images/home1/slider_3.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    {/* <div className="slideOverlay"></div> */}
+                    <img src="/images/home1/slider_2.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
                     <div className="tp-caption lightgrey_divider lft fadeout"
                             data-x="left"
                             data-y="235"
@@ -296,7 +300,8 @@ export default function Slider() {
                             data-start="1300"
                             data-easing="easeInOutElastic">
                         <div className="capItalic-div">
-                            <p className="capItalic">From custom apps to responsive websites we build with modern<br/> technologies for performance and security.</p>
+                            <p className="capItalic">From custom apps to responsive websites we build with<br/> modern technologies for performance and security.</p>
+                            {/* <p className="capItalic">From custom apps to responsive websites we build with modern<br/> technologies for performance and security.</p> */}
                         </div>
                     </div>
                     <div className="tp-caption lightgrey_divider lfb fadeout"
@@ -321,7 +326,8 @@ export default function Slider() {
                     </div>
                 </li>
                 <li data-transition="slotslide-horizontal" data-slotamount="7" data-masterspeed="1000">
-                    <img src="/images/home1/slider_5_copy.jpg" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    {/* <div className="slideOverlay"></div> */}
+                    <img src="/images/home1/slider_1.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
                     <div className="tp-caption lightgrey_divider lft fadeout"
                             data-x="left"
                             data-y="235"
@@ -345,7 +351,7 @@ export default function Slider() {
                             data-start="1300"
                             data-easing="easeInOutElastic">
                         <div className="capItalic-div">
-                            <p className="capItalic">We build high-performance Android and iOS apps that delight<br/> users and scale with your business.</p>
+                            <p className="capItalic">We build high-performance Android and iOS apps that<br/> delight users and scale with your business.</p>
                         </div>
                     </div>
                     <div className="tp-caption lightgrey_divider lfb fadeout"
@@ -370,7 +376,8 @@ export default function Slider() {
                 </li>
                 {/* <li data-transition="boxfade" data-slotamount="7" data-masterspeed="1000"> */}
                 <li data-transition="boxslide" data-slotamount="7" data-masterspeed="1000">
-                    <img src="/images/home1/slider32_test.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    {/* <div className="slideOverlay"></div> */}
+                    <img src="/images/home1/slider_4.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
                     <div className="tp-caption lightgrey_divider lft fadeout"
                             data-x="left"
                             data-y="235"
@@ -394,7 +401,7 @@ export default function Slider() {
                             data-start="1300"
                             data-easing="easeInOutElastic">
                         <div className="capItalic-div">
-                            <p className="capItalic">Connect, automate, and scale with cloud solutions and APIs that boost<br/> efficiency and security.</p>
+                            <p className="capItalic">Connect, automate, and scale with cloud solutions and APIs<br/> that boost efficiency and security.</p>
                         </div>
                     </div>
                     <div className="tp-caption lightgrey_divider lfb fadeout"

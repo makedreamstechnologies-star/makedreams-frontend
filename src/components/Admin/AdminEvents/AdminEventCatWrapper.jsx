@@ -3,7 +3,7 @@ import AdminEveCategory from './AdminEventCategory/AdminEveCategory';
 import AdminEventForm from './AdminEventForm';
 import { getEventCategory } from '../../../api/databaseApi/eventsCategoryApi';
 
-const AdminEventCatWrapper = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, eveSending, setEveSending, addEveData, updateEveData, updateData }) => {
+const AdminEventCatWrapper = ({ adminEveForm, showForm, toggleForm, eveEdit, setEveEdit, eveUpdating, setEveUpdating, eveSending, setEveSending, addEveData, updateEveData, updateData, setUpdateData }) => {
 
     const [categoryList, setCategoryList] = useState([]);
     const [loadingEveCate, setLoadingEveCate] = useState(true);
@@ -25,7 +25,7 @@ const AdminEventCatWrapper = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdati
 
   return (
     <>
-        <AdminEventForm adminEveForm={adminEveForm} eveEdit={eveEdit} eveUpdating={eveUpdating} setEveUpdating={setEveUpdating} eveSending={eveSending} setEveSending={setEveSending} addEveData={addEveData} updateEveData={updateEveData} updateData={updateData} categoryList={categoryList}/>
+        <AdminEventForm adminEveForm={adminEveForm} showForm={showForm} toggleForm={toggleForm} eveEdit={eveEdit} setEveEdit={setEveEdit} eveUpdating={eveUpdating} setEveUpdating={setEveUpdating} eveSending={eveSending} setEveSending={setEveSending} addEveData={addEveData} updateEveData={updateEveData} updateData={updateData} setUpdateData={setUpdateData} categoryList={categoryList}/>
         <AdminEveCategory categoryList={categoryList} setCategoryList={setCategoryList} fetchCategories={fetchCategories} loadingEveCate={loadingEveCate}/>
     </>
   )

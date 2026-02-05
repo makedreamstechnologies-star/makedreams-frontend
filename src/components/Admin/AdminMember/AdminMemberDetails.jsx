@@ -5,17 +5,12 @@ import Loader2 from '../../Loader/Loader2';
 import FilterableTable from '../../FilterableTable';
 import { useTimedAlert } from '../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../hooks/useShowFormAndScroll';
 
 export default function AdminMemberDetails() {
 
     // For Scrolling to Member Form
     const adminMemForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
 
     const [memSending, setMemSending] = useState(false);
     const [memUpdating, setMemUpdating] = useState(false);
@@ -26,6 +21,7 @@ export default function AdminMemberDetails() {
     const memoizedUpdateData = useMemo(() => updateData, [updateData?._id]);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminMemForm);
 
     // Getting the Members Details
     const fetchMem = useCallback(async()=>{
@@ -64,7 +60,7 @@ export default function AdminMemberDetails() {
     const handleMemModify = useCallback(async(curMem)=>{
         setUpdateData(curMem);
         setMemEdit(true);
-        scrollToSection(adminMemForm);
+        openForm();
     }, []);
 
     const updateMemData = useCallback(async(values)=>{
@@ -161,18 +157,14 @@ export default function AdminMemberDetails() {
     const [items, setItems] = useState([]);
     useEffect(()=>{
         if (mem && mem.length>0) {
-            const mapped = mem.map(({ _id, name, designation, url, profileImage }, index)=>({
+            const mapped = mem.map(({ _id, name, designation, profileImage }, index)=>({
                 index: index+1,
                 _id,
                 name,
                 designation,
-                url,
                 profileImage: <div className="clientTestiImg2"><img src={profileImage?.url} alt={profileImage?.filename || `Member's image`} className="mb-3"/></div>,
-                // profileImage: <div className="clientTestiImg2"><img src={`${import.meta.env.VITE_API_KEY}/api/member/image/${_id}`} alt={profileImage?.filename || `Member's image`} className="mb-3"/></div>,
                 profileImageData: {
                     url: profileImage?.url || "",
-                    // url: `${import.meta.env.VITE_API_KEY}/api/member/image/${_id}` || "",
-                    contentType: profileImage?.contentType || "No contentType",
                     filename: profileImage?.filename || "No image",
                 },
             }));
@@ -182,7 +174,7 @@ export default function AdminMemberDetails() {
 
     const expandableRow = useCallback((row)=>(
         <div className="p-2">
-            {row.profileImageData.contentType !== "No contentType" && <img src={row.profileImageData?.url} alt={row.profileImageData?.filename || 'Member image'} className="admin-profile-img"/>}
+            {row.profileImageData?.url && <img src={row.profileImageData?.url} alt={row.profileImageData?.filename || 'Member image'} className="admin-profile-img"/>}
             <p className="mb-1"><strong>Name:</strong> {row.name}</p>
             <p className="mb-1"><strong>Designation:</strong> {row.designation}</p>
         </div>
@@ -190,41 +182,39 @@ export default function AdminMemberDetails() {
 
   return (
     <>
+        <AdminMemberForm adminMemForm={adminMemForm} showForm={showForm} toggleForm={toggleForm} memEdit={memEdit} setMemEdit={setMemEdit} memUpdating={memUpdating} setMemUpdating={setMemUpdating} memSending={memSending} setMemSending={setMemSending} addMemData={addMemData} updateMemData={updateMemData} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
         {loadingMem ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {mem && mem.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Member{ mem.length === 1 ? "" : "s" } Details</span></h2>
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Member{ mem.length === 1 ? "" : "s" } Details</span></h2>
+                        </div>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                            expandableRow={expandableRow}
+                        />
+                        {mem.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                    <button className="btn btn-danger mt-3" onClick={handleMemDeleteAll}>Delete All</button>
                             </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                                expandableRow={expandableRow}
-                            />
-                            {mem.length === 1 ? null
-                              :
-                                <div className="clearAll">
-                                        <button className="btn btn-danger mt-5" onClick={handleMemDeleteAll}>Delete All</button>
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Members <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Posted</span></h2>
+                            <h2>No Members <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Added</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }
-        <AdminMemberForm adminMemForm={adminMemForm} memEdit={memEdit} memUpdating={memUpdating} setMemUpdating={setMemUpdating} memSending={memSending} setMemSending={setMemSending} addMemData={addMemData} updateMemData={updateMemData} updateData={memoizedUpdateData}/>
     </>
   )
 };

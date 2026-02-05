@@ -5,17 +5,22 @@ import Loader2 from '../../Loader/Loader2';
 import FilterableTable from '../../FilterableTable';
 import { useTimedAlert } from '../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../hooks/useShowFormAndScroll';
 
 export default function AdminCSDetails() {
 
     // For Scrolling to Csfolio Form
     const adminCsForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
+    // const scrollToSection = useCallback((ref)=>{
+    //     ref.current?.scrollIntoView({
+    //         behavior: "smooth",
+    //         block: "start",
+    //     });
+    //     // window.scrollTo({
+    //     // top: ref.current.offsetTop,
+    //     // behavior: 'smooth'
+    //     // })
+    // }, []);
 
     const [csSending, setCsSending] = useState(false);
     const [csUpdating, setCsUpdating] = useState(false);
@@ -26,6 +31,7 @@ export default function AdminCSDetails() {
     const memoizedUpdateData = useMemo(() => updateData, [updateData?._id]);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminCsForm);
 
     // Getting the Case Studies Details
     const fetchCs = useCallback(async()=>{
@@ -65,7 +71,8 @@ export default function AdminCSDetails() {
     const handleCsModify = useCallback(async(curCs)=>{
         setUpdateData(curCs);
         setCsEdit(true);
-        scrollToSection(adminCsForm);
+        openForm();
+        // scrollToSection(adminCsForm);
     }, []);
 
     const updateCsData = useCallback(async(values)=>{
@@ -172,10 +179,8 @@ export default function AdminCSDetails() {
                 title,
                 summary,
                 description,
-                // csImage: <img src={csImage.url} style={{width: "150px", height: "100px"}}/>,
                 csImageData: {
                     url: csImage.url || "",
-                    contentType: csImage?.contentType || "No contentType",
                     filename: csImage?.filename || "No image",
                 },
             }));
@@ -186,21 +191,35 @@ export default function AdminCSDetails() {
     const expandableRow = useCallback((row)=>(
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
-            {row.csImageData.contentType !== "No contentType" && <img src={row.csImageData.url} alt={row.csImageData?.filename || 'Csfolio image'} className="mb-3 admin-desc-img"/>}
+            {row.csImageData?.url &&
+                <>
+                    <p className="mb-1"><strong>Posted image:</strong> </p>
+                    <img src={row.csImageData.url} alt={row.csImageData?.filename || 'Csfolio image'} className="mb-3 admin-desc-img"/>
+                </>
+            }
             <p className="mb-1"><strong>Description:</strong> </p>
-            {row.description[0] === "<" ? <div dangerouslySetInnerHTML={{ __html: row.description }} /> : <p className="mb-3">{row.description}</p>}
+            <div className="postPage">
+                <div className="blogPostContent">
+                    {row.description[0] === "<" ?
+                        <div dangerouslySetInnerHTML={{ __html: row.description }} />
+                        :
+                        <p className="mb-3">{row.description}</p>
+                    }
+                </div>
+            </div>
         </div>
     ), []);
 
   return (
     <>
+        <AdminCSForm adminCsForm={adminCsForm} showForm={showForm} toggleForm={toggleForm} csEdit={csEdit} setCsEdit={setCsEdit} csUpdating={csUpdating} setCsUpdating={setCsUpdating} csSending={csSending} setCsSending={setCsSending} addCsData={addCsData} updateCsData={updateCsData} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
         {loadingCs ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {cs && cs.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
+                    // <section className="blogSidebarArea commonSection">
+                        <div className="sub-container">
                             <div className="singleTesti text-center mb-5">
                                 <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>{ cs.length === 1 ? "Case Study" : "Case Studies" }</span></h2>
                             </div>
@@ -212,23 +231,24 @@ export default function AdminCSDetails() {
                                 expandableRow={expandableRow}
                             />
                             {cs.length === 1 ? null
-                                  :
-                                    <div className="clearAll">
-                                        <button className="btn btn-danger mt-5" onClick={handleCsDeleteAll}>Delete All</button>
-                                    </div>
-                                }
+                              :
+                                <div className="clearAll">
+                                    <button className="btn btn-danger mt-3" onClick={handleCsDeleteAll}>Delete All</button>
+                                </div>
+                            }
                         </div>
-                    </section>
+                    // </section>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    // <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Case Studies <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Posted</span></h2>
+                            <h2>No Case Studies <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Added</span></h2>
                         </div>
-                    </section>
+                    </div>
+                    // </section>
                 }
             </>
         }
-        <AdminCSForm adminCsForm={adminCsForm} csEdit={csEdit} csUpdating={csUpdating} setCsUpdating={setCsUpdating} csSending={csSending} setCsSending={setCsSending} addCsData={addCsData} updateCsData={updateCsData} updateData={memoizedUpdateData}/>
     </>
   )
 };

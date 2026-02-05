@@ -4,13 +4,14 @@ import FadeInUp from '../../animations/FadeInUp';
 export default function Feature() {
   const services = [
     { title: "Laravel", desc: "Secure and scalable web applications built with modern Laravel architecture.", img: "/images/logo/Laravel.webp" },
+    { title: "AI Solutions", desc: "AI solutions including chatbots, data analytics, and intelligent automation.", img: "/images/logo/ai.webp" },
     { title: "Angular.js", desc: "Fast, interactive, and dynamic front-end apps powered by Angular.js.", img: "/images/logo/Angular.webp" },
-    { title: "Custom PHP", desc: "Custom PHP solutions tailored to match your exact business needs.", img: "/images/logo/php.webp" },
-    { title: "Magento", desc: "Powerful and feature-rich Magento development for growth-focused eCommerce.", img: "/images/logo/Magneto.webp" },
-    { title: "CodeIgniter", desc: "Lightweight and high-performance web applications using CodeIgniter.", img: "/images/logo/CodeIgniter.webp" },
     { title: "Flutter", desc: "Beautiful, high-speed mobile apps for Android and iOS with Flutter.", img: "/images/logo/Flutter.webp" },
-    { title: "X-Cart", desc: "Flexible and secure X-Cart development for modern online stores.", img: "/images/logo/X-Cart.webp" },
+    { title: "PHP", desc: "PHP solutions tailored to match your exact business needs.", img: "/images/logo/php.webp" },
+    { title: "Magento", desc: "Powerful and feature-rich Magento development for growth-focused eCommerce.", img: "/images/logo/Magneto.webp" },
     { title: "API Integration", desc: "Reliable API integrations that connect systems and automate workflows.", img: "/images/logo/api.webp" },
+    { title: "CodeIgniter", desc: "Lightweight and high-performance web applications using CodeIgniter.", img: "/images/logo/CodeIgniter.webp" },
+    // { title: "X-Cart", desc: "Flexible and secure X-Cart development for modern online stores.", img: "/images/logo/X-Cart.webp" },
   ];
 
   // const isNotWide = window.innerWidth <= 1199;

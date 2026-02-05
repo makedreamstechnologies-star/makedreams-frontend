@@ -5,43 +5,21 @@ import Loader2 from '../../../Loader/Loader2';
 import FilterableTable from '../../../FilterableTable';
 import { useTimedAlert } from '../../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../../hooks/useShowFormAndScroll';
 
 const AdminPortService = ({ serviceList, setServiceList, fetchPortServ, loadingPortServ }) => {
 
     // For Scrolling to Portfolio's Service Form
     const adminPortServForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
 
     const [portServSend, setPortServSend] = useState(false);
     const [portServUpdate, setPortServUpdate] = useState(false);
     const [portServEdit, setPortServEdit] = useState(false);
-    // const [loadingPortServ, setLoadingPortServ] = useState(true);
-    // const [serviceList, setServiceList] = useState(null);
     const [updateData, setUpdateData] = useState({});
     const memoizedUpdateData = useMemo(() => updateData, [updateData?._id]);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
-
-    // Getting the Portfolio's Service Details
-    // const fetchPortServ = useCallback(async()=>{
-    //     try {
-    //         const res = await getPortService();
-    //         setServiceList(res.data);
-    //     } catch (error) {
-    //         console.error("Error while fetching Portfolio's Service details: ", error);
-    //     } finally {
-    //         setLoadingPortServ(false);
-    //     }
-    // }, []);
-
-    // useEffect(() => {
-    //     fetchPortServ();
-    // }, []);
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminPortServForm);
 
     //Posting New Portfolio's Service Details
     const addPortServ = useCallback(async(values)=>{
@@ -65,7 +43,7 @@ const AdminPortService = ({ serviceList, setServiceList, fetchPortServ, loadingP
     const handlePortServModify = useCallback(async(curPS)=>{
         setUpdateData(curPS);
         setPortServEdit(true);
-        scrollToSection(adminPortServForm);
+        openForm();
     }, []);
 
     const updatePortServ = useCallback(async(values)=>{
@@ -166,39 +144,37 @@ const AdminPortService = ({ serviceList, setServiceList, fetchPortServ, loadingP
   return (
     <>
         {loadingPortServ ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {serviceList && serviceList.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Service{ serviceList.length === 1 ? "" : "s" } Details</span></h2>
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Service{ serviceList.length === 1 ? "" : "s" } Details</span></h2>
+                        </div>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                        />
+                        {serviceList.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handlePortServDeleteAll}>Delete All</button>
                             </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                            />
-                            {serviceList.length === 1 ? null
-                              :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handlePortServDeleteAll}>Delete All</button>
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Project's<img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Services Posted</span></h2>
+                            <h2>No Project's<img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Services Added</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }
-        <AdminPortServForm adminPortServForm={adminPortServForm} portServEdit={portServEdit} portServUpdate={portServUpdate} setPortServUpdate={setPortServUpdate} portServSend={portServSend} setPortServSend={setPortServSend} addPortServ={addPortServ} updatePortServ={updatePortServ} updateData={memoizedUpdateData}/>
+        <AdminPortServForm adminPortServForm={adminPortServForm} showForm={showForm} toggleForm={toggleForm} portServEdit={portServEdit} setPortServEdit={setPortServEdit} portServUpdate={portServUpdate} setPortServUpdate={setPortServUpdate} portServSend={portServSend} setPortServSend={setPortServSend} addPortServ={addPortServ} updatePortServ={updatePortServ} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
     </>
   )
 };

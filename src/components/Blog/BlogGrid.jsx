@@ -9,10 +9,12 @@ import { useCallback } from 'react';
 
 export default function BlogGrid() {
 
-    const [blog, setBlog] = useState([]);
+    const blogCount = 4;
+    // const [blog, setBlog] = useState([]);
     const [allBlogs, setAllBlogs] = useState([]);
+    const [visibleCount, setVisibleCount] = useState(blogCount);
     const [blogLoading, setBlogLoading] = useState(true);
-    const [load, setLoad] = useState(false);
+    // const [load, setLoad] = useState(false);
     const navigate = useNavigate();
 
     //Getting the Blog Details
@@ -20,7 +22,7 @@ export default function BlogGrid() {
         try {
             const res = await getBlog();
             setAllBlogs(res.data);
-            setBlog(res.data.slice(0, 6));
+            // setBlog(res.data.slice(0, 6));
         } catch (error) {
             console.error(error);
         } finally {
@@ -32,21 +34,24 @@ export default function BlogGrid() {
         fetchBlog();
     }, []);
 
+    const visibleBlog = allBlogs.slice(0, visibleCount);
+
     // Load more data
-    const loadMoreData = (load)=>{
-        if (load) {
-            setBlog(prev => [...prev, ...allBlogs.slice(6)]);
-        } else {
-            setBlog(allBlogs.slice(0, 6));
-        }
-    };
+    // const loadMoreData = (load)=>{
+    //     if (load) {
+    //         setBlog(prev => [...prev, ...allBlogs.slice(6)]);
+    //     } else {
+    //         setBlog(allBlogs.slice(0, 6));
+    //     }
+    // };
 
-    useEffect(()=>{
-        loadMoreData(load);
-    }, [load]);
+    // useEffect(()=>{
+    //     loadMoreData(load);
+    // }, [load]);
 
-    const handleLoadMore =()=>{
-        setLoad(prev => !prev);
+    const handleLoadMore = ()=>{
+        setVisibleCount(prev => prev + blogCount);
+        // setLoad(prev => !prev);
     }
 
   return (
@@ -54,13 +59,15 @@ export default function BlogGrid() {
         <Breadcrumb title="blogs" sub2="blogs"/>
         { blogLoading ? <Loader2/>
           :
-            // {/* Blog Sidebar Section */}
             <section className="blogGridArea commonSection">
                 <div className="container">
                     <div className="row">
-                        {blog && blog.length !==0 ?
+                        {/* {blog && blog.length !==0 ?
                             <>
-                                { blog && blog.map(({_id, title, full_name, summary, createdDate, createdMonth, blog_image, commentsCount}, index)=>{
+                                { blog && blog.map(({_id, title, full_name, summary, createdDate, createdMonth, blog_image, commentsCount}, index)=>{ */}
+                        {visibleBlog && visibleBlog.length !==0 ?
+                            <>
+                                { visibleBlog && visibleBlog.map(({_id, title, full_name, summary, createdDate, createdMonth, blog_image, commentsCount}, index)=>{
                                     return(
                                         <div className="col-lg-6 col-sm-6 col-xs-12 text-center" key={index}>
                                             <ZoomIn>
@@ -70,6 +77,11 @@ export default function BlogGrid() {
                                                             {blog_image &&
                                                                 <img src={blog_image.url} width="555" height="370" alt={blog_image?.filename || 'Blog image'} loading="lazy"/>
                                                             }
+                                                            {/* {blog_image.url[0] === "h" ?
+                                                                <img src={blog_image.url} width="555" height="370" alt={blog_image?.filename || 'Blog image'} loading="lazy"/>
+                                                                :
+                                                                <img src={`${import.meta.env.VITE_API_KEY}${blog_image.url}`} width="555" height="370" alt={blog_image?.filename || 'Blog image'} loading="lazy"/>
+                                                            } */}
                                                             <div className="postDate">
                                                                 <h1>{createdDate}</h1>
                                                                 <p>{createdMonth}</p>
@@ -90,7 +102,6 @@ export default function BlogGrid() {
                                                     <div className="postContent two">
                                                         <h3><NavLink to={`/blogs/${title.replaceAll(" ", "-")}`}>{title}</NavLink></h3>
                                                         {summary.length > 180 ? <p className="mb-5">{summary.substring(0, 181)}...</p> : <p className="mb-5">{summary}</p>}
-                                                        {/* <div dangerouslySetInnerHTML={{ __html: description.length > 181 ? description.substring(0, 182) + "..." : description }} /> */}
                                                         <div className="postMeta">
                                                             <div className="metaLeft pull-left">
                                                                 <i className="icon-user3"></i>
@@ -109,11 +120,16 @@ export default function BlogGrid() {
                                     )
                                 })}
                                 <div className="clearfix"></div>
-                                {allBlogs.length > 6 &&
+                                {visibleBlog.length < allBlogs.length &&
+                                    <div className="col-lg-12 text-center">
+                                        <button className="defaultButton" onClick={handleLoadMore}>Load More</button>
+                                    </div>
+                                }
+                                {/* {allBlogs.length > 6 &&
                                     <div className="col-lg-12 text-center">
                                         <a className="defaultButton" onClick={handleLoadMore}>{load ? "Load Less" : "Load More"}</a>
                                     </div>
-                                }
+                                } */}
                             </>
                           :
                             <FadeInUp>

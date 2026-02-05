@@ -1,8 +1,8 @@
 import { useFormik } from 'formik';
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { validationContactSchema } from '../../schema';
 import { postContact, sendEmailOfMessage } from '../../api/databaseApi/contactApi';
-import { loadScript } from '../../utils/loadScript';
+// import { loadScript } from '../../utils/loadScript';
 import Breadcrumb from '../Breadcrumb';
 import FadeInUp from '../animations/FadeInUp';
 import ReCAPTCHA from 'react-google-recaptcha';
@@ -21,34 +21,34 @@ export default function Contact() {
         setCaptchaToken(token);
     };
 
-    useEffect(() => {
-        const initMap = async () => {
-            try {
-            // await loadScript('http://maps.google.com/maps/api/js?sensor=true');
-            await loadScript('https://maps.googleapis.com/maps/api/js');
-            await loadScript('/js/gmaps.js');
-                if (window.GMaps && document.getElementById("map")) {
-                    const map = new window.GMaps({
-                    el: '#map',
-                    lat: 19.953881484666518,
-                    lng: 73.76669603803072,
-                    scrollwheel: false,
-                    zoom: 21,
-                    // zoom: 18,
-                    zoomControl: false,
-                    panControl: false,
-                    streetViewControl: false,
-                    mapTypeControl: false,
-                    overviewMapControl: false,
-                    clickable: false
-                    });
-                }
-            } catch (err) {
-            console.error("Error loading map scripts:", err);
-            }
-        };
-        initMap();
-    }, []);
+    // useEffect(() => {
+    //     const initMap = async () => {
+    //         try {
+    //         // await loadScript('http://maps.google.com/maps/api/js?sensor=true');
+    //         await loadScript('https://maps.googleapis.com/maps/api/js');
+    //         await loadScript('/js/gmaps.js');
+    //             if (window.GMaps && document.getElementById("map")) {
+    //                 const map = new window.GMaps({
+    //                 el: '#map',
+    //                 lat: 19.953881484666518,
+    //                 lng: 73.76669603803072,
+    //                 scrollwheel: false,
+    //                 zoom: 21,
+    //                 // zoom: 18,
+    //                 zoomControl: false,
+    //                 panControl: false,
+    //                 streetViewControl: false,
+    //                 mapTypeControl: false,
+    //                 overviewMapControl: false,
+    //                 clickable: false
+    //                 });
+    //             }
+    //         } catch (err) {
+    //         console.error("Error loading map scripts:", err);
+    //         }
+    //     };
+    //     initMap();
+    // }, []);
 
     // const scripts = [
     //     'https://maps.googleapis.com/maps/api/js',
@@ -112,6 +112,18 @@ export default function Contact() {
         {/* Map Section */}
         <section className="mapArea">
             <div id="map">
+                <iframe
+                    width="100%"
+                    height="100%"
+                    // style="border:0"
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                    // src="https://www.google.com/maps?q=19.95388306082012,73.76670643528225&z=20&output=embed">
+                    src={`https://www.google.com/maps?q=${import.meta.env.VITE_LATITUDE_LONGITUDE}&z=20&output=embed`}/>
+                    {/* src="https://www.google.com/maps?q=19.953884697503334,73.76669364723887&z=20&output=embed"> */}
+                    {/* // src="https://www.google.com/maps?q=19.953881484666518,73.76669603803072&z=21&output=embed">
+                    src="https://www.google.com/maps?q=19.953882302537018,73.76669672216849&z=21&output=embed"> */}
             </div>
         </section>
         {/* Contact Section */}
@@ -143,6 +155,10 @@ export default function Contact() {
                                                 />
                                         </div>
                                     </div>
+
+                                    {errors.full_name && touched.full_name && errors.full_name !== "Required" ? <p className="text-danger">{errors.full_name}</p> : ""}
+                                    {errors.email_address && touched.email_address && errors.email_address !== "Required" ? <p className="text-danger">{errors.email_address}</p> : ""}
+                                    {errors.message && touched.message && errors.message !== "Required" ? <p className="text-danger">{errors.message}</p> : ""}
 
                                     <button disabled={isSubmitting} type="submit" id="unConSubmit">{ sending ? "Sending..." : "Send" }</button>
                                 </form>

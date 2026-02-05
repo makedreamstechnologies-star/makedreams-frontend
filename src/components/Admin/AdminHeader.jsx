@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { getAdminUser, postAdminLogout } from '../../api/databaseApi/adminUserInfoApi';
-import { generateColorFromString, generateTextColorFromString } from '../../utils/profileLogo';
+import { generateColorFromString, generateTextColorFromString, getInitials } from '../../utils/profileLogo';
 
 export default function AdminHeader() {
 
@@ -14,7 +14,17 @@ export default function AdminHeader() {
     const [firstLoad, setFirstLoad] = useState(true);
     const [scrolled, setScrolled] = useState(false);
     const [lastScroll, setLastScroll] = useState(0);
-    const isMobile = window.innerWidth <= 991;
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 991);
+    // const isMobile = window.innerWidth <= 991;
+    
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 991);
+        };
+
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     const fetchAdminUser = async()=>{
         try {
@@ -36,10 +46,6 @@ export default function AdminHeader() {
         } catch (error) {
             console.error(error);
         }
-    }
-
-    const getInitials = (name)=>{
-        return name.split(" ").map(word => word[0].toUpperCase()).join("");
     }
 
     useEffect(()=>{
@@ -211,9 +217,12 @@ export default function AdminHeader() {
   return (
     <>
         <header className={`headerArea ${scrolled ? "headerFix animated fadeInUp1" : ""}`}>
+            <div className="container">
             <div className="logo pull-left logo_left">
                 <div className="logoImg">
-                    <NavLink to="/admin"><img src="/images/MAKEDREAMS-logotype.webp" width="180.78" height="40" alt="Makedreams Logo"/></NavLink>
+                    <NavLink to="/admin">
+                        <img src="/images/MAKEDREAMS-logotype.webp" width="180.78" height="40" alt="Makedreams Logo"/>
+                    </NavLink>
                 </div>
             </div>
             <nav className="mainMenu pull-left">
@@ -228,21 +237,22 @@ export default function AdminHeader() {
                             <li className="hasNoChild"><NavLink to="/admin" end>Team</NavLink></li>
                             <li className="hasNoChild"><NavLink to="/admin/events">Events</NavLink></li>
                             <li className="hasNoChild"><NavLink to="/admin/funFacts">Fun Facts</NavLink></li>
+                            {/* <li className="hasNoChild"><NavLink to="/admin/testimonials">Testimonials</NavLink></li> */}
                         </ul>
                     </li>
                     <li className="hasChild"><NavLink to="/admin/portfolio">Portfolio</NavLink>
                         <ul className="dropMenu">
                             <li className="hasNoChild"><NavLink to="/admin/portfolio">Projects</NavLink></li>
-                            <li className="hasNoChild"><NavLink to="/admin/case-studies">Case Study</NavLink></li>
+                            <li className="hasNoChild"><NavLink to="/admin/case-studies">Case Studies</NavLink></li>
                         </ul>
                     </li>
-                    <li className="hasNoChild"><NavLink to="/admin/blog">Blog Post</NavLink></li>
+                    <li className="hasNoChild"><NavLink to="/admin/blogs">Blogs</NavLink></li>
                     <li className="hasNoChild"><NavLink to="/admin/testimonials">Testimonials</NavLink></li>
                     <li className="hasNoChild"><NavLink to="/admin/careers">Careers</NavLink></li>
                     <li className="hasNoChild"><NavLink to="/admin/messages">Messages</NavLink></li>
                 </ul>
             </nav>
-            <div className="topSocial pull-right topSocial_right pt-0">
+            <div className={`pull-right pt-0 ${isMobile ? "topSocial topSocial_right" : "pe-0"}`}>
                 <ul>
                     {user &&
                         <li>
@@ -254,6 +264,7 @@ export default function AdminHeader() {
                 </ul>
             </div>
             <div className="clearfix"></div>
+            </div>
         </header>
         {user &&
             <div className={`customDropDown border ${profile ? "animated fadeInDown1" : `${firstLoad ? "d-none" : "animated fadeOutDown1"}`} ${scrolled ? `${!isMobile ? "customDropDownFix fadeInUp1" : ""}` : ""}`} ref={dropdownRef}>

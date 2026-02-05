@@ -154,22 +154,22 @@ const FilterableTable = ({
               paginatedData.map((row, index) => {
                 return (
                   <React.Fragment key={index}>
-                  <tr>
-                    {expandableRow &&
-                      <td onClick={() => toggleRow(row._id)} style={{ cursor: "pointer" }}>
-                        {expandedRows.includes(row._id) ? "⌄" : ">"}
-                      </td>
-                    }
-                    <td>{(currentPage - 1)* itemsPerPage + index + 1}</td>
-                    {columns.map((col) => {
-                      if (scopedColumns && scopedColumns[col.key]) {
-                        return scopedColumns[col.key](row, index);
+                    <tr>
+                      {expandableRow &&
+                        <td onClick={() => toggleRow(row._id)} style={{ cursor: "pointer" }}>
+                          {expandedRows.includes(row._id) ? "⌄" : ">"}
+                        </td>
                       }
-                      return <td key={col.key} className={col?.className}>{row[col.key]}</td>
-                    })}
-                    {actions.length > 0 && (
-                      <td>
-                        <div className="d-flex justify-content-center">
+                      <td>{(currentPage - 1)* itemsPerPage + index + 1}</td>
+                      {columns.map((col) => {
+                        if (scopedColumns && scopedColumns[col.key]) {
+                          return scopedColumns[col.key](row, index);
+                        }
+                        return <td key={col.key} className={col?.className}>{row[col.key]}</td>
+                      })}
+                      {actions.length > 0 && (
+                        <td>
+                          {/* <div className="d-flex justify-content-center"> */}
                           {actions.map((action, i) => (
                             <button
                               key={i}
@@ -179,19 +179,20 @@ const FilterableTable = ({
                               {action.label}
                             </button>
                           ))}
-                        </div>
-                      </td>
-                    )}
-                  </tr>
-                  {expandedRows.includes(row._id) && expandableRow && (
-                      <tr className="bg-light">
-                        <td colSpan="10">
-                          {expandableRow(row)}
+                          {/* </div> */}
                         </td>
-                      </tr>
-                    )
-                  }
-
+                      )}
+                    </tr>
+                    {expandedRows.includes(row._id) && expandableRow && (
+                        <tr className="bg-light">
+                          <td colSpan="10">
+                            <div className="overflow-auto p-3 border rounded bg-white" style={{ maxHeight: "400px" }}>
+                              {expandableRow(row)}
+                            </div>
+                          </td>
+                        </tr>
+                      )
+                    }
                   </React.Fragment>
                 )
               })

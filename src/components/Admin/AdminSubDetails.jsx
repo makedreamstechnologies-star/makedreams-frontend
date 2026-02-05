@@ -41,21 +41,21 @@ export default function AdminSubDetails() {
   return (
     <>
         {loadingSub ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {subscribers && subscribers.length !== 0 ? 
-                    <section className="blogSidebarArea commonSection">
-                        <div className="singleTesti text-center mb-5">
-                            <h2>{subscribers.length} {subscribers.length === 1 ? "Person" : "People"} Subscribed <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>To The Newsletter</span></h2>
-                        </div>
-                    </section>
+                    // <section className="blogSidebarArea commonSection">
+                    <div className="singleTesti text-center mb-5">
+                        <h2>{subscribers.length} {subscribers.length === 1 ? "Person" : "People"} Subscribed <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>To The Newsletter</span></h2>
+                    </div>
+                    // </section>
                   :
-                    <section className="blogSidebarArea commonSection">
-                        <div className="singleTesti text-center">
-                            <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Subscribers</span></h2>
-                        </div>
-                    </section>
+                    // <section className="blogSidebarArea commonSection">
+                    <div className="singleTesti text-center">
+                        <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Subscribers</span></h2>
+                    </div>
+                    // </section>
                 }
             </>
         }

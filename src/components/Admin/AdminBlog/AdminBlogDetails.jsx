@@ -6,21 +6,27 @@ import AdminBlogComments from './AdminBlogComments';
 import FilterableTable from '../../FilterableTable';
 import { useTimedAlert } from '../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../hooks/useShowFormAndScroll';
 
 export default function AdminBlogDetails() {
 
     // For Scrolling to Blog Form
     const adminBlogForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
+    // const scrollToSection = useCallback((ref)=>{
+    //     // window.scrollTo({
+    //     // top: ref.current.offsetTop,
+    //     // behavior: 'smooth'
+    //     // });
+    //     ref.current?.scrollIntoView({
+    //         behavior: "smooth",
+    //         block: "start",
+    //     });
+    // }, []);
 
     const [blogSending, setBlogSending] = useState(false);
     const [blogUpdating, setBlogUpdating] = useState(false);
     const [blogEdit, setBlogEdit] = useState(false);
+    // const [showForm, setShowForm] = useState(false);
     const [loadingBlog, setLoadingBlog] = useState(true);
     const [blog, setBlog] = useState(null);
     const [updateData, setUpdateData] = useState({});
@@ -28,6 +34,7 @@ export default function AdminBlogDetails() {
     const [areAllDeleted, setAreAllDeleted] = useState(false);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminBlogForm);
 
     //Getting the Blog Details
     const fetchBlog = useCallback(async()=>{
@@ -67,14 +74,22 @@ export default function AdminBlogDetails() {
     const handleBlogEdit = useCallback(async(curBlog)=>{
         setUpdateData(curBlog);
         setBlogEdit(true);
-        scrollToSection(adminBlogForm);
+        openForm();
+        // setShowForm(true);
+        // scrollToSection(adminBlogForm);
     }, []);
+
+    // const handleAddBlogForm = ()=>{
+    //     setShowForm(true);
+    //     scrollToSection(adminBlogForm);
+    // }
 
     const updateBlogData = useCallback(async(values)=>{
         try {
             for (let [key, valuesId] of values.entries()) {
                 if (key === "id"){
-                    const response =  await updateBlog(valuesId, values);
+                    const response = await updateBlog(valuesId, values);
+                    // showAlert("Blog updated", "success");
                     showAlert(response.data.message, "success");
                     setUpdateData({});
                     fetchBlog();
@@ -207,7 +222,7 @@ export default function AdminBlogDetails() {
                 blog_image: {
                     url: blog_image?.url || "",
                     // url: `${import.meta.env.VITE_API_KEY}/api/blog/image/${_id}` || "",
-                    contentType: blog_image?.contentType || "No contentType",
+                    // contentType: blog_image?.contentType || "No contentType",
                     filename: blog_image?.filename || "No filename",
                 },
                 status,
@@ -231,26 +246,43 @@ export default function AdminBlogDetails() {
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
             <p className="mb-1"><strong>Blog By:</strong> {row.full_name}</p>
-            <p className="mb-1"><strong>Posted image:</strong> </p>
-            {row.blog_image.contentType !== "No contentType" && <img src={row.blog_image.url} alt={row.blog_image?.filename || 'Blog image'} className="mb-3 admin-desc-img"/>}
+            {/* <p className="mb-1"><strong>Posted image:</strong> </p> */}
+            {row.blog_image?.url &&
+                <>
+                    <p className="mb-1"><strong>Posted image:</strong> </p>
+                    <img src={row.blog_image.url} alt={row.blog_image?.filename || 'Blog image'} className="mb-3 admin-desc-img"/>
+                </>
+            }
+            {/* {row.blog_image.contentType !== "No contentType" && <img src={row.blog_image.url} alt={row.blog_image?.filename || 'Blog image'} className="mb-3 admin-desc-img"/>} */}
             <p className="mb-1"><strong>Summary:</strong> {row.summary}</p>
             <p className="mb-1"><strong>Description:</strong> </p>
-            {row.description[0] === "<" ? <div dangerouslySetInnerHTML={{ __html: row.description }} /> : <p className="mb-1">{row.description}</p>}
+            <div className="postPage">
+                <div className="blogPostContent">
+                    {row.description[0] === "<" ?
+                        <div dangerouslySetInnerHTML={{ __html: row.description }} />
+                        :
+                        <p className="mb-1">{row.description}</p>
+                    }
+                </div>
+            </div>
         </div>
     ), []);
 
   return (
     <>
+        <AdminBlogForm adminBlogForm={adminBlogForm} showForm={showForm} toggleForm={toggleForm} blogEdit={blogEdit} setBlogEdit={setBlogEdit} blogUpdating={blogUpdating} setBlogUpdating={setBlogUpdating} blogSending={blogSending} setBlogSending={setBlogSending} addBlogData={addBlogData} updateBlogData={updateBlogData}  updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
         {loadingBlog ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {blog && blog.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
+                    // <section className="blogSidebarArea commonSection">
+                        // <div className="container">
+                        <div className="sub-container">
                             <div className="singleTesti text-center mb-5">
                                 <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Blog{ blog.length === 1 ? "" : "s" }</span></h2>
                             </div>
+                            <div className="">
                             <FilterableTable
                                 data={items}
                                 columns={columns}
@@ -262,22 +294,32 @@ export default function AdminBlogDetails() {
                             {blog.length === 1 ? null
                               :
                                 <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handleBlogDeleteAll}>Delete All</button>
+                                    <button className="btn btn-danger mt-3" onClick={handleBlogDeleteAll}>Delete All</button>
                                 </div>
                             }
+                            </div>
                         </div>
-                    </section>
+                        // </div>
+                    // </section>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    // <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Blogs <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Posted</span></h2>
+                            <h2>No Blogs <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Added</span></h2>
                         </div>
-                    </section>
+                    </div>
+                    // </section>
                 }
+                {/* <section className="blogSidebarArea commonSection">
+                    <div className="singleTesti text-center">
+                        <button type="submit" className="add-button" onClick={handleAddBlogForm}>Add Blog</button>
+                    </div>
+                </section> */}
             </>
         }
         <AdminBlogComments areAllDeleted={areAllDeleted}/>
-        <AdminBlogForm adminBlogForm={adminBlogForm} blogEdit={blogEdit} setBlogEdit={setBlogEdit} blogUpdating={blogUpdating} setBlogUpdating={setBlogUpdating} blogSending={blogSending} setBlogSending={setBlogSending} addBlogData={addBlogData} updateBlogData={updateBlogData}  updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
+        {/* {showForm && */}
+        {/* } */}
     </>
   )
 };

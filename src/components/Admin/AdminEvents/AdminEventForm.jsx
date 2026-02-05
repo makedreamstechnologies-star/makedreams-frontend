@@ -1,30 +1,34 @@
 import { useFormik } from 'formik';
-import { memo, useEffect, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { validationAdminEventSchema } from '../../../schema';
+import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useAutoResizeTextarea from '../../../hooks/useAutoResizeTextarea';
+import useScrollToRef from '../../../hooks/useScrollToRef';
 
-const AdminEventForm = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, eveSending, setEveSending, addEveData, updateEveData, updateData, categoryList }) => {
+const AdminEventForm = ({ adminEveForm, showForm, toggleForm, eveEdit, setEveEdit, eveUpdating, setEveUpdating, eveSending, setEveSending, addEveData, updateEveData, updateData, setUpdateData, categoryList }) => {
+
+    const { confirm } = useConfirmAlert();
+    const textareaRef = useRef(null);
+    const formTop = useRef(null);
+    const scrollToTop = useScrollToRef(formTop);
 
     useEffect(()=>{
         updateData && setInitialValues({
             id : updateData._id || "",
             category : updateData.category?.key || "",
-            // category : updateData.category ? updateData.category.map(t => t.key) : "",
             title : updateData.title || "",
             description : updateData.description || "",
             singleImage : updateData.singleImageData && updateData.singleImageData.url ? {
-                name: updateData.singleImageData?.filename || "",
-                url: updateData._id ? updateData.singleImageData.url : ""
-                // url: updateData._id ? `${import.meta.env.VITE_API_KEY}/api/events/image/${updateData._id}` : ""
+                name: updateData.singleImageData.filename,
+                url: updateData.singleImageData.url
             } : "",
             multipleImages: updateData.multipleImagesData ? updateData.multipleImagesData.map((curImg, index)=>({
-                name: curImg?.filename || "",
-                url: updateData._id ? curImg.url : ""
-                // url: updateData._id ? `${import.meta.env.VITE_API_KEY}/api/events/image/${updateData._id}/${index}` : ""
+                name: curImg.filename,
+                url: curImg.url
             })) : [],
             video : updateData.videoData && updateData.videoData.url ? {
-                name: updateData.videoData?.filename || "",
-                url: updateData._id ? updateData.videoData.url : ""
-                // url: updateData._id ? `${import.meta.env.VITE_API_KEY}/api/events/video/${updateData._id}` : ""
+                name: updateData.videoData.filename,
+                url: updateData.videoData.url
             } : "",
         })
     },[updateData]);
@@ -39,6 +43,19 @@ const AdminEventForm = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, ev
         multipleImages: [],
         video: ""
     });
+
+    const resetAll = () => {
+        setEveEdit(false);
+        setUpdateData({});
+    };
+
+    const handleCancelUpdate = async()=>{
+        const confirmed = await confirm("Are you sure you want to cancel your update?");
+        if (confirmed) {
+            resetAll();
+            scrollToTop();
+        }
+    };
 
     const { values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting, setFieldValue } = useFormik({
         initialValues,
@@ -76,20 +93,28 @@ const AdminEventForm = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, ev
                 action.resetForm();
             }
             action.resetForm();
+            scrollToTop();
         }
     });
 
+    useAutoResizeTextarea(textareaRef, values.description);
+
   return (
     <>
-      <section className="contactArea commonSection" ref={adminEveForm}>
-        <div className="container">
-            <div className="row">
-                <div className="col-lg-8 col-lg-offset-2 col-sm-12 col-xs-12 text-center">
+        <div className="sub-container text-center" ref={adminEveForm}>
+            <button type="submit" className="add-button" onClick={toggleForm}>{showForm ? "Remove Form" : "Add Event"}</button>
+        </div>
+        {showForm &&
+            <div className="sub-container">
+                <div className="row">
+                    <div className="col-lg-8 col-lg-offset-2 col-sm-12 col-xs-12 text-center">
                         <div className="contactForm">
-                            <h1>Post <span>Event's Details</span></h1>
+                            <h1 ref={formTop}>{eveEdit ? "Update" : "Add"} <span>Event's Details</span></h1>
                             <form onSubmit={handleSubmit} id="" autoComplete="off">
-                                <input className={`required ${errors.title && touched.title ? "border-danger": ""} w-100 mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
-                                {/* <div className="adminContactDiv"> */}
+                                <div className="adminContactDiv">
+                                    <input className={`required ${errors.title && touched.title ? "border-danger": ""} w-100 mb-3 me-0`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
+                                </div>
+                                <div className="adminContactDiv">
                                     <select className={`required ${errors.category && touched.category ? "border-danger": ""} mb-3 select_form`} type="text" id="category" name="category" value={values.category} onChange={handleChange} onBlur={handleBlur}>
                                         <option value="" disabled>-- Select Category--</option>
                                         { categoryList && categoryList.map((curCItem, index)=>{
@@ -104,12 +129,13 @@ const AdminEventForm = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, ev
                                         <input className={`required ${errors.singleImage && touched.singleImage ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" id="singleImage" name="singleImage" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("singleImage", event.currentTarget.files[0])}} onBlur={handleBlur} hidden/>
                                         { values.singleImage ? values.singleImage.name : "Upload Image" }
                                     </label>
-                                {/* </div> */}
+                                </div>
                                 <div className="adminContactDiv">
                                     {/* <div className="img-video-form"> */}
                                         <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload mb-3`}>
-                                            <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{const files = Array.from(event.currentTarget.files);
-                                                                            setFieldValue("multipleImages", files);}} onBlur={handleBlur} hidden/>
+                                            <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} 
+                                            onChange={(event)=>{const files = Array.from(event.currentTarget.files);
+                                                setFieldValue("multipleImages", files);}} onBlur={handleBlur} hidden/>
                                             {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
                                         </label>
 
@@ -120,18 +146,23 @@ const AdminEventForm = ({ adminEveForm, eveEdit, eveUpdating, setEveUpdating, ev
                                     {/* </div> */}
                                 </div>
 
-                                <textarea className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
+                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description. Use html tags h5, p, ul, li for better styling." name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
+
+                                {errors.title && touched.title && errors.title !== "Required" ? <p className="text-danger">{errors.title}</p> : ""}
                                 {errors.singleImage && touched.singleImage && errors.singleImage !== "Required" ? <p className="text-danger">{errors.singleImage}</p> : ""}
                                 {errors.multipleImages && touched.multipleImages && errors.multipleImages !== "Required" ? <p className=" text-danger">{errors.multipleImages}</p> : ""}
                                 {errors.video && touched.video && errors.video !== "Required" ? <p className="text-danger">{errors.video}</p> : ""}
 
-                                <button disabled={isSubmitting} type="submit">{eveEdit ? `${eveUpdating ? "Updating..." : "Update"}` : `${eveSending ? "Posting..." : "Post"}`}</button>
+                                <div className="submitButton">
+                                    <button disabled={isSubmitting} type="submit">{eveEdit ? `${eveUpdating ? "Updating..." : "Update"}` : `${eveSending ? "Submitting..." : "Submit"}`}</button>
+                                    {eveEdit && <button type="button" onClick={handleCancelUpdate}>Cancel</button>}
+                                </div>
                             </form>
                         </div>
+                    </div>
                 </div>
             </div>
-        </div>
-      </section>
+        }
     </>
   )
 }

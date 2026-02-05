@@ -5,17 +5,12 @@ import Loader2 from '../../../Loader/Loader2';
 import FilterableTable from '../../../FilterableTable';
 import { useTimedAlert } from '../../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../../hooks/useShowFormAndScroll';
 
 const AdminEveCategory = ({ categoryList, setCategoryList, fetchCategories, loadingEveCate }) => {
 
     // For Scrolling to Event Form
     const adminEveCateForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop, 
-        behavior: 'smooth'
-        })
-    }, []);
 
     const [eveCateSend, setEveCateSend] = useState(false);
     const [eveCateUpdate, setEveCateUpdate] = useState(false);
@@ -26,6 +21,7 @@ const AdminEveCategory = ({ categoryList, setCategoryList, fetchCategories, load
     const memoizedUpdateData = useMemo(() => updateData, [updateData?._id]);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminEveCateForm);
 
     // Getting the Event's Categories Details
     // const fetchCategories = useCallback(async()=>{
@@ -64,7 +60,7 @@ const AdminEveCategory = ({ categoryList, setCategoryList, fetchCategories, load
     const handleEveCateModify = useCallback(async(curEve)=>{
         setUpdateData(curEve);
         setEveCateEdit(true);
-        scrollToSection(adminEveCateForm);
+        openForm();
     }, []);
 
     const updateEveCate = useCallback(async(values)=>{
@@ -166,39 +162,37 @@ const AdminEveCategory = ({ categoryList, setCategoryList, fetchCategories, load
   return (
     <>
         {loadingEveCate ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {categoryList && categoryList.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>{ categoryList.length === 1 ? "Category" : "Categories" }</span></h2>
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Event { categoryList.length === 1 ? "Category" : "Categories" }</span></h2>
+                        </div>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                        />
+                        {categoryList.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handleEveCateDeleteAll}>Delete All</button>
                             </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                            />
-                            {categoryList.length === 1 ? null
-                                :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handleEveCateDeleteAll}>Delete All</button>
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Event's <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Categories Posted</span></h2>
+                            <h2>No Event's <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Categories Added</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }
-        <AdminEveCateForm adminEveCateForm={adminEveCateForm} eveCateEdit={eveCateEdit} eveCateUpdate={eveCateUpdate} setEveCateUpdate={setEveCateUpdate} eveCateSend={eveCateSend} setEveCateSend={setEveCateSend} addEveCate={addEveCate} updateEveCate={updateEveCate} updateData={memoizedUpdateData}/>
+        <AdminEveCateForm adminEveCateForm={adminEveCateForm} showForm={showForm} toggleForm={toggleForm} eveCateEdit={eveCateEdit} setEveCateEdit={setEveCateEdit} eveCateUpdate={eveCateUpdate} setEveCateUpdate={setEveCateUpdate} eveCateSend={eveCateSend} setEveCateSend={setEveCateSend} addEveCate={addEveCate} updateEveCate={updateEveCate} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
     </>
   )
 };

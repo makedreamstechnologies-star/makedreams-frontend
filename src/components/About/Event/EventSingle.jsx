@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useParams } from 'react-router-dom'
 import Breadcrumb from '../../Breadcrumb'
-import { getSingleEvent, updateEventViews } from '../../../api/databaseApi/eventApi';
+import { getComEvent, getSingleEvent, updateEventViews } from '../../../api/databaseApi/eventApi';
 import ComEveForm from './Form/ComEveForm';
 import RepEveForm from './Form/RepEveForm';
 import FadeInUp from '../../animations/FadeInUp';
-import { generateColorFromString, generateTextColorFromString } from '../../../utils/profileLogo';
 import EventCarousel from './EventCarousel';
 import Loader2 from '../../Loader/Loader2';
+import CommentEveList from './CommentEveList';
 
 export default function EventSingle() {
 
@@ -46,6 +46,22 @@ export default function EventSingle() {
             setEventLoading(false);
         }
     };
+
+    //Getting the Comments
+    const fetchComments = async()=>{
+        try {
+            const res = await getComEvent(event._id);
+            setComments(res.data);
+        } catch (error) {
+            console.error("Error while fetching Event data: ", error);
+        }
+    }
+
+    useEffect(() => {
+        if (event?._id) {
+            fetchComments();
+        }
+    }, [event?._id]);
 
     useEffect(() => {
         fetchEvent();
@@ -92,13 +108,9 @@ export default function EventSingle() {
         scrollToSection(reply);
     }
 
-    const getInitials = (name)=>{
-        return name.split(" ").map(word => word[0].toUpperCase()).join("");
-    }
-
   return (
     <>
-        <Breadcrumb title="Event's Details" subWithNav="events" sub2="Event's Details"/>
+        <Breadcrumb title="Event Details" subWithNav="events" sub2="Event Details"/>
         {eventLoading ?
             <Loader2/>
           :
@@ -172,62 +184,65 @@ export default function EventSingle() {
                                     <div className="commentsSection" ref={comment}>
                                         <h1>Comments</h1>
                                         { comments && comments.length !== 0 ?
-                                            <ol>
-                                                { comments && comments.map((curComment, index)=>{
-                                                    const name = getInitials(curComment.commenterName);
-                                                    const uniqueKey = `${curComment.commenterName}${curComment.commentEmail}`;
-                                                    const bgColor = generateColorFromString(uniqueKey);
-                                                    const textColor = generateTextColorFromString(uniqueKey);
-                                                    return(
-                                                        <li key={index}>
-                                                            <div className="commentWrap">
-                                                                <div className="commenterImg" style={{backgroundColor: bgColor, color: textColor}}>
-                                                                    <div className="d-flex justify-content-center align-items-center">{name}</div>
-                                                                </div>
-                                                                <div className="fullComment">
-                                                                    <div className="commentMeta">
-                                                                        <p className="pull-left">{curComment.commenterName}, {curComment.createdOn}</p>
-                                                                        <NavLink className="pull-right" onClick={()=>handleReply(curComment._id, curComment.commenterName)}>reply</NavLink>
-                                                                        <div className="clearfix"></div>
-                                                                    </div>
-                                                                    <p>{curComment.commentText}</p>
-                                                                </div>
-                                                                <div className="clearfix"></div>
-                                                            </div>
-                                                            <ul>
-                                                                {curComment.replies.length !== 0 ? curComment.replies.map((curReply, index)=>{
-                                                                    const name = getInitials(curReply.replyBy);
-                                                                    const uniqueKey = `${curReply.replyBy}${curReply.replierEmail}`;
-                                                                    const bgColor = generateColorFromString(uniqueKey);
-                                                                    const textColor = generateTextColorFromString(uniqueKey);
-                                                                    return (
-                                                                        <li key={index}>
-                                                                            {/* <div className="commentWrap"> */}
-                                                                            <div className="replyWrap">
-                                                                                {/* <div className="replierSection"> */}
-                                                                                    <div className="commenterImg" style={{backgroundColor: bgColor, color: textColor}}>
-                                                                                        <div className="d-flex justify-content-center align-items-center">{name}</div>
-                                                                                    </div>
-                                                                                    <div className="fullComment">
-                                                                                        <div className="commentMeta">
-                                                                                            <p className="pull-left">{curReply.replyBy}, {curReply.createdOn}</p>
-                                                                                            <NavLink className="pull-right" onClick={()=>handleSecondReply(curComment._id, curReply.replyBy)}>reply</NavLink>
-                                                                                            <div className="clearfix"></div>
-                                                                                        </div>
-                                                                                        <p>{curReply.replyText}</p>
-                                                                                    </div>
-                                                                                    <div className="clearfix"></div>
-                                                                                {/* </div> */}
-                                                                            </div>
-                                                                        </li>
-                                                                    )})
-                                                                : null
-                                                                }
-                                                            </ul>
-                                                        </li>
-                                                    )
-                                                })}
-                                            </ol>
+                                            <CommentEveList comments={comments} handleReply={handleReply} handleSecondReply={handleSecondReply}/>
+                                            // <ol>
+                                            //     { comments && comments.map((curComment, index)=>{
+                                            //         const name = getInitials(curComment.commenterName);
+                                            //         const uniqueKey = `${curComment.commenterName}${curComment.commentEmail}`;
+                                            //         const bgColor = generateColorFromString(uniqueKey);
+                                            //         const textColor = generateTextColorFromString(uniqueKey);
+                                            //         return(
+                                            //             <li key={index}>
+                                            //                 <div className="commentWrap">
+                                            //                     <div className="commenterImg" style={{backgroundColor: bgColor, color: textColor}}>
+                                            //                         <div className="d-flex justify-content-center align-items-center">{name}</div>
+                                            //                     </div>
+                                            //                     <div className="fullComment">
+                                            //                         <div className="commentMeta">
+                                            //                             <p className="pull-left">{curComment.commenterName}, {curComment.createdOn}</p>
+                                            //                             <NavLink className="pull-right" onClick={()=>handleReply(curComment._id, curComment.commenterName)}>reply</NavLink>
+                                            //                             <div className="clearfix"></div>
+                                            //                         </div>
+                                            //                         <p>{curComment.commentText}</p>
+                                            //                     </div>
+                                            //                     <div className="clearfix"></div>
+                                            //                 </div>
+                                            //                 {curComment.replies.length !== 0 ?
+                                            //                     <ul>
+                                            //                         {curComment.replies.map((curReply, index)=>{
+                                            //                             const name = getInitials(curReply.replyBy);
+                                            //                             const uniqueKey = `${curReply.replyBy}${curReply.replierEmail}`;
+                                            //                             const bgColor = generateColorFromString(uniqueKey);
+                                            //                             const textColor = generateTextColorFromString(uniqueKey);
+                                            //                             return (
+                                            //                                 <li key={index}>
+                                            //                                     {/* <div className="commentWrap"> */}
+                                            //                                     <div className="replyWrap">
+                                            //                                         {/* <div className="replierSection"> */}
+                                            //                                             <div className="commenterImg" style={{backgroundColor: bgColor, color: textColor}}>
+                                            //                                                 <div className="d-flex justify-content-center align-items-center">{name}</div>
+                                            //                                             </div>
+                                            //                                             <div className="fullComment">
+                                            //                                                 <div className="commentMeta">
+                                            //                                                     <p className="pull-left">{curReply.replyBy}, {curReply.createdOn}</p>
+                                            //                                                     <NavLink className="pull-right" onClick={()=>handleSecondReply(curComment._id, curReply.replyBy)}>reply</NavLink>
+                                            //                                                     <div className="clearfix"></div>
+                                            //                                                 </div>
+                                            //                                                 <p>{curReply.replyText}</p>
+                                            //                                             </div>
+                                            //                                             <div className="clearfix"></div>
+                                            //                                         {/* </div> */}
+                                            //                                     </div>
+                                            //                                 </li>
+                                            //                             )})
+                                            //                         }
+                                            //                     </ul>
+                                            //                     : null
+                                            //                 }
+                                            //             </li>
+                                            //         )
+                                            //     })}
+                                            // </ol>
                                         :
                                             <div className="commentWrap">
                                                 <div className="fullComment">
@@ -245,9 +260,9 @@ export default function EventSingle() {
                                 <FadeInUp>
                                     <div className="commentForm">
                                         {isReplying ? 
-                                            <RepEveForm eventId={event._id} commentId={commentId} fetchEvent={fetchEvent} setIsReplying={setIsReplying} replyTo={replyTo} reply={reply} setComments={setComments}/>
+                                            <RepEveForm eventId={event._id} fetchComments={fetchComments} commentId={commentId} setIsReplying={setIsReplying} replyTo={replyTo} reply={reply}/>
                                         :
-                                            <ComEveForm eventId={event._id} fetchEvent={fetchEvent} reply={reply} setComments={setComments}/>
+                                            <ComEveForm eventId={event._id} fetchComments={fetchComments} reply={reply}/>
                                         }
                                     </div>
                                 </FadeInUp>

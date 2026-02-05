@@ -196,57 +196,55 @@ const AdminEventComments = ({ areAllDeleted }) => {
   return (
     <>
         {loadingComm ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {items && items.length !== 0 && !areAllDeleted ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Comments</h2>
-                            </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                                expandableRow={expandableRow}
-                            />
-                            {/* { items.length === 1 ? null
-                              :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={()=>handleDeleteAllComment(items.eventId)}>Delete All</button>
-                                </div>
-                            } */}
-                            { items.length === 1 ? null
-                              :
-                                <details className="details mt-5 mb-3">
-                                    <summary className="btn btn-danger btn-sm fw-semibold cursor-pointer mb-4">Bulk comment actions</summary>
-                                    {events.map((curEve, index) =>
-                                        curEve.comments.length > 0 && (
-                                            <div className="bulk-action-bar d-flex justify-content-between align-items-center mt-3 mb-3" key={index}>
-                                                <span className="text-danger fw-semibold">
-                                                    Delete comments from "{curEve.title}" event.
-                                                </span>
-                                                <button
-                                                    className="btn btn-danger btn-sm"
-                                                    onClick={() => handleDeleteAllComment(curEve._id)}
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        )
-                                    )}
-                                </details>
-                            }
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Comments</h2>
                         </div>
-                    </section>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                            expandableRow={expandableRow}
+                        />
+                        {/* { items.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-5" onClick={()=>handleDeleteAllComment(items.eventId)}>Delete All</button>
+                            </div>
+                        } */}
+                        { items.length === 1 ? null
+                          :
+                            <details className="details mt-3">
+                                <summary className="btn btn-danger btn-sm fw-semibold cursor-pointer">Bulk comment actions</summary>
+                                {events.map((curEve, index) =>
+                                    curEve.comments.length > 0 && (
+                                        <div className="bulk-action-bar d-flex justify-content-between align-items-center mt-3 mb-3" key={index}>
+                                            <span className="text-danger fw-semibold">
+                                                Delete all comments from "{curEve.title}" event.
+                                            </span>
+                                            <button
+                                                className="btn btn-danger btn-sm"
+                                                onClick={() => handleDeleteAllComment(curEve._id)}
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    )
+                                )}
+                            </details>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
                             <h2>No New Comments <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span> on Event Posts</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }

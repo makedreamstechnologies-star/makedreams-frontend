@@ -4,6 +4,7 @@ import { postRepBlog, postSGBlogReply } from '../../../api/databaseApi/blogApi';
 import { validationReplySchema } from '../../../schema';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTimedAlert } from '../../../context/AlertProvider';
+import { useConfirmAlert } from '../../../context/ConfirmProvider';
 
 export default function RepBlogForm({ blogId, fetchComments, commentId, setIsReplying, replyTo, reply }) {
 
@@ -12,6 +13,7 @@ export default function RepBlogForm({ blogId, fetchComments, commentId, setIsRep
     const [captchaStatus, setCaptchaStatus] = useState(false);
     const [captchaToken, setCaptchaToken] = useState("");
     const { showAlert } = useTimedAlert();
+    const { confirm } = useConfirmAlert();
 
     //Getting the Blog Details
     // const fetchComments = async()=>{
@@ -59,6 +61,17 @@ export default function RepBlogForm({ blogId, fetchComments, commentId, setIsRep
             });
         }
     }, [replyTo]);
+
+    const handleCancel = async()=>{
+        if (!values.replyText?.trim()) {
+            setIsReplying(false);
+            return
+        }
+        const confirmed = await confirm("Are you sure you want to cancel your reply?");
+        if (confirmed) {
+            setIsReplying(false)
+        }
+    }
 
     const { values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting } = useFormik({
         initialValues,
@@ -127,7 +140,12 @@ export default function RepBlogForm({ blogId, fetchComments, commentId, setIsRep
                 />
             </div>
 
-            <button disabled={isSubmitting} type="submit">{ sending ? "Posting..." : "Leave a reply" }</button>
+            {errors.replyBy && touched.replyBy && errors.replyBy !== "Required" ? <p className="text-danger">{errors.replyBy}</p> : ""}
+            {errors.replierEmail && touched.replierEmail && errors.replierEmail !== "Required" ? <p className="text-danger">{errors.replierEmail}</p> : ""}
+            {errors.replyText && touched.replyText && errors.replyText !== "Required" ? <p className="text-danger">{errors.replyText}</p> : ""}
+
+            <button disabled={isSubmitting} type="submit" className="me-4">{ sending ? "Posting..." : "Leave a reply" }</button>
+            <button type="button" onClick={handleCancel}>Cancel</button>
         </form>
     </>
   )

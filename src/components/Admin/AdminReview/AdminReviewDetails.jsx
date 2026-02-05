@@ -5,17 +5,12 @@ import { deleteAllReview, deleteReview, getReview, postReview, updateReview } fr
 import FilterableTable from '../../FilterableTable';
 import { useTimedAlert } from '../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../hooks/useShowFormAndScroll';
 
 export default function AdminReviewDetails() {
 
   // For Scrolling to Review Form
     const adminReviewForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
 
     const [reviewSending, setReviewSending] = useState(false);
     const [reviewUpdating, setReviewUpdating] = useState(false);
@@ -26,6 +21,7 @@ export default function AdminReviewDetails() {
     const memoizedUpdateData = useMemo(() => updateData, [updateData?._id]);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminReviewForm);
 
     //Getting the Review Details
     const fetchReview = useCallback(async()=>{
@@ -64,7 +60,7 @@ export default function AdminReviewDetails() {
     const handleReviewModify = useCallback(async(curReview)=>{
         setUpdateData(curReview);
         setReviewEdit(true);
-        scrollToSection(adminReviewForm);
+        openForm();
     }, []);
 
     const updateReviewData = useCallback(async(values)=>{
@@ -169,7 +165,6 @@ export default function AdminReviewDetails() {
                 profileImage: <div className="clientTestiImg2"><img src={profileImage.url} alt={profileImage?.filename || 'Blog image'} className="mb-3"/></div>,
                 profileImageData: {
                     url: profileImage.url || "",
-                    contentType: profileImage?.contentType || "No contentType",
                     filename: profileImage?.filename || "No image",
                 },
             }));
@@ -179,40 +174,38 @@ export default function AdminReviewDetails() {
 
   return (
     <>
+        <AdminReviewForm adminReviewForm={adminReviewForm} showForm={showForm} toggleForm={toggleForm} reviewEdit={reviewEdit} setReviewEdit={setReviewEdit} reviewUpdating={reviewUpdating} setReviewUpdating={setReviewUpdating} reviewSending={reviewSending} setReviewSending={setReviewSending} addReview={addReview} updateReviewData={updateReviewData} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/>
         {loadingReview ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {review && review.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Testimonial{ review.length === 1 ? "" : "s" }</span></h2>
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Testimonial{ review.length === 1 ? "" : "s" }</span></h2>
+                        </div>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                        />
+                        {review.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handleReviewDeleteAll}>Delete All</button>
                             </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                            />
-                            {review.length === 1 ? null
-                              :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handleReviewDeleteAll}>Delete All</button>
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Review <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Posted</span></h2>
+                            <h2>No Review <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Added</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }
-        <AdminReviewForm adminReviewForm={adminReviewForm} reviewEdit={reviewEdit} reviewUpdating={reviewUpdating} setReviewUpdating={setReviewUpdating} reviewSending={reviewSending} setReviewSending={setReviewSending} addReview={addReview} updateReviewData={updateReviewData} updateData={memoizedUpdateData}/>
     </>
   )
 };

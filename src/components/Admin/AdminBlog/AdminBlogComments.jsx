@@ -17,7 +17,6 @@ const AdminBlogComments = ({ areAllDeleted }) => {
         try {
             const res = await getAdminComBlog();
             setBlogs(res.data);
-            console.log(res);
         } catch (error) {
             console.error("Error in fetching Blogs details", error);
         } finally {
@@ -198,12 +197,13 @@ const AdminBlogComments = ({ areAllDeleted }) => {
   return (
     <>
         {loadingComm ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {items && items.length !== 0 && !areAllDeleted ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
+                    // <section className="blogSidebarArea commonSection">
+                        // <div className="container">
+                        <div className="sub-container">
                             <div className="singleTesti text-center mb-5">
                                 <h2>Comments</h2>
                             </div>
@@ -216,13 +216,13 @@ const AdminBlogComments = ({ areAllDeleted }) => {
                             />
                             { items.length === 1 ? null
                               :
-                                <details className="details mt-5 mb-3">
-                                    <summary className="btn btn-danger fw-semibold cursor-pointer mb-4">Bulk comment actions</summary>
+                                <details className="details mt-3">
+                                    <summary className="btn btn-danger fw-semibold cursor-pointer">Bulk comment actions</summary>
                                     {blogs.map((curBlog, index) =>
                                         curBlog.comments.length > 0 && (
                                             <div className="bulk-action-bar d-flex justify-content-between align-items-center mt-3 mb-3" key={index}>
                                                 <span className="text-danger fw-semibold">
-                                                    Delete comments from "{curBlog.title}" blog.
+                                                    Delete all comments from "{curBlog.title}" blog.
                                                 </span>
                                                 <button
                                                     className="btn btn-danger btn-sm"
@@ -236,13 +236,14 @@ const AdminBlogComments = ({ areAllDeleted }) => {
                                 </details>
                             }
                         </div>
-                    </section>
+                        // </div>
+                    // </section>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    // <section className="blogSidebarArea commonSection">
                         <div className="singleTesti text-center">
                             <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Comments on Blogs</span></h2>
                         </div>
-                    </section>
+                    // </section>
                 }
             </>
         }

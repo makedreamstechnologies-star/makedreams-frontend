@@ -1,32 +1,17 @@
 import { useFormik } from 'formik';
-import { useEffect, useRef, useState } from 'react'
-import { getComEvent, postComEvent } from '../../../../api/databaseApi/eventApi';
+import { useRef, useState } from 'react'
+import { postComEvent } from '../../../../api/databaseApi/eventApi';
 import { validationCommentSchema } from '../../../../schema';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTimedAlert } from '../../../../context/AlertProvider';
 
-export default function ComEventForm({ eventId, reply, setComments }) {
+export default function ComEventForm({ eventId, fetchComments, reply }) {
 
     const [sending, setSending] = useState(false);
     const recaptchaRef = useRef(null);
     const [captchaStatus, setCaptchaStatus] = useState(false);
     const [captchaToken, setCaptchaToken] = useState("");
     const { showAlert } = useTimedAlert();
-
-    //Getting the Comments
-    const fetchComments = async()=>{
-        if (eventId) {
-            try {
-                const res = await getComEvent(eventId);
-                setComments(res.data);
-            } catch (error) {
-                console.error("Error while fetching Event data: ", error);
-            }
-        }
-    }
-    useEffect(() => {
-        fetchComments();
-    }, [eventId]);
 
     const handleOnChange = (token)=>{
         setCaptchaStatus(true);
@@ -97,6 +82,10 @@ export default function ComEventForm({ eventId, reply, setComments }) {
                     className="reCaptcha"
                 />
             </div>
+
+            {errors.commenterName && touched.commenterName && errors.commenterName !== "Required" ? <p className="text-danger">{errors.commenterName}</p> : ""}
+            {errors.commentEmail && touched.commentEmail && errors.commentEmail !== "Required" ? <p className="text-danger">{errors.commentEmail}</p> : ""}
+            {errors.commentText && touched.commentText && errors.commentText !== "Required" ? <p className="text-danger">{errors.commentText}</p> : ""}
 
             <button disabled={isSubmitting} type="submit">{ sending ? "Posting..." : "Leave a comment" }</button>
         </form>

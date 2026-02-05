@@ -1,30 +1,19 @@
 import { useFormik } from 'formik';
 import { useEffect, useRef, useState } from 'react'
-import { getComEvent, postRepEvent, postSGEventReply } from '../../../../api/databaseApi/eventApi';
+import { postRepEvent, postSGEventReply } from '../../../../api/databaseApi/eventApi';
 import { validationReplySchema } from '../../../../schema';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTimedAlert } from '../../../../context/AlertProvider';
+import { useConfirmAlert } from '../../../../context/ConfirmProvider';
 
-export default function RepEveForm({ eventId, commentId, setIsReplying, replyTo, reply, setComments }) {
+export default function RepEveForm({ eventId, fetchComments, commentId, setIsReplying, replyTo, reply }) {
 
     const [sending, setSending] = useState(false);
     const recaptchaRef = useRef(null);
     const [captchaStatus, setCaptchaStatus] = useState(false);
     const [captchaToken, setCaptchaToken] = useState("");
     const { showAlert } = useTimedAlert();
-
-    //Getting the Event Details
-    const fetchComments = async()=>{
-        try {
-            const res = await getComEvent(eventId);
-            setComments(res.data);
-        } catch (error) {
-            console.error("Error while fetching Event's data: ", error);
-        }
-    };
-    useEffect(() => {
-        fetchComments();
-    }, [eventId]);
+    const { confirm } = useConfirmAlert();
 
     const handleOnChange = (token)=>{
         setCaptchaStatus(true);
@@ -59,6 +48,17 @@ export default function RepEveForm({ eventId, commentId, setIsReplying, replyTo,
             });
         }
     }, [replyTo]);
+
+    const handleCancel = async()=>{
+        if (!values.replyText?.trim()) {
+            setIsReplying(false);
+            return
+        }
+        const confirmed = await confirm("Are you sure you want to cancel your reply?");
+        if (confirmed) {
+            setIsReplying(false);
+        }
+    }
 
     const { values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting } = useFormik({
         initialValues,
@@ -125,7 +125,12 @@ export default function RepEveForm({ eventId, commentId, setIsReplying, replyTo,
                 />
             </div>
 
-            <button disabled={isSubmitting} type="submit">{ sending ? "Posting..." : "Leave a reply" }</button>
+            {errors.replyBy && touched.replyBy && errors.replyBy !== "Required" ? <p className="text-danger">{errors.replyBy}</p> : ""}
+            {errors.replierEmail && touched.replierEmail && errors.replierEmail !== "Required" ? <p className="text-danger">{errors.replierEmail}</p> : ""}
+            {errors.replyText && touched.replyText && errors.replyText !== "Required" ? <p className="text-danger">{errors.replyText}</p> : ""}
+
+            <button disabled={isSubmitting} type="submit" className="me-4">{ sending ? "Posting..." : "Leave a reply" }</button>
+            <button type="button" onClick={handleCancel}>Cancel</button>
         </form>
     </>
   )

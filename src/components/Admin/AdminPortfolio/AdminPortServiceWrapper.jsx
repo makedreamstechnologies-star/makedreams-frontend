@@ -3,7 +3,7 @@ import { getPortService } from '../../../api/databaseApi/portServicesApi';
 import AdminPortfolioForm from './AdminPortfolioForm';
 import AdminPortService from './AdminPortService/AdminPortService';
 
-const AdminPortServiceWrapper = ({ adminPortForm, portEdit, portUpdating, setPortUpdating, portSending, setPortSending, addPortData, updatePortData, updateData }) => {
+const AdminPortServiceWrapper = ({ adminPortForm, showForm, toggleForm, portEdit, setPortEdit, portUpdating, setPortUpdating, portSending, setPortSending, addPortData, updatePortData, updateData, setUpdateData }) => {
 
     const [serviceList, setServiceList] = useState([]);
     const [loadingPortServ, setLoadingPortServ] = useState(true);
@@ -24,7 +24,7 @@ const AdminPortServiceWrapper = ({ adminPortForm, portEdit, portUpdating, setPor
 
   return (
     <>
-        <AdminPortfolioForm adminPortForm={adminPortForm} portEdit={portEdit} portUpdating={portUpdating} setPortUpdating={setPortUpdating} portSending={portSending} setPortSending={setPortSending} addPortData={addPortData} updatePortData={updatePortData} updateData={updateData} serviceList={serviceList}/>
+        <AdminPortfolioForm adminPortForm={adminPortForm} showForm={showForm} toggleForm={toggleForm} portEdit={portEdit} setPortEdit={setPortEdit} portUpdating={portUpdating} setPortUpdating={setPortUpdating} portSending={portSending} setPortSending={setPortSending} addPortData={addPortData} updatePortData={updatePortData} updateData={updateData} setUpdateData={setUpdateData} serviceList={serviceList}/>
         <AdminPortService serviceList={serviceList} setServiceList={setServiceList} fetchPortServ={fetchPortServ} loadingPortServ={loadingPortServ}/>
     </>
   )

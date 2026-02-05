@@ -6,17 +6,12 @@ import AdminApplDetails from '../AdminApplDetails';
 import FilterableTable from '../../FilterableTable';
 import { useTimedAlert } from '../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../hooks/useShowFormAndScroll';
 
 export default function AdminJobDetails() {
 
     // For Scrolling to Job Form
     const adminJobForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
 
     const [jobSending, setJobSending] = useState(false);
     const [jobUpdating, setJobUpdating] = useState(false);
@@ -26,6 +21,7 @@ export default function AdminJobDetails() {
     const [updateData, setUpdateData] = useState({});
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminJobForm);
 
     //Getting the Job Details
     const fetchJob = useCallback(async()=>{
@@ -64,7 +60,7 @@ export default function AdminJobDetails() {
     const handleJobModify = useCallback(async(curJob)=>{
         setUpdateData(curJob);
         setJobEdit(true);
-        scrollToSection(adminJobForm);
+        openForm();
     }, []);
 
     const updateJobData = useCallback(async(values)=>{
@@ -168,57 +164,39 @@ export default function AdminJobDetails() {
 
   return (
     <>
+        <AdminJobForm adminJobForm={adminJobForm} showForm={showForm} toggleForm={toggleForm} jobEdit={jobEdit} setJobEdit={setJobEdit} jobUpdating={jobUpdating} setJobUpdating={setJobUpdating} jobSending={jobSending} setJobSending={setJobSending} addJobData={addJobData} updateJobData={updateJobData} updateData={updateData} setUpdateData={setUpdateData}/>
         {loadingJob ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {job && job.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Job{ job.length === 1 ? "" : "s" }</span></h2>
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Posted <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Job{ job.length === 1 ? "" : "s" }</span></h2>
+                        </div>
+                        <FilterableTable
+                            data={job}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                            expandableRow={expandableRow}
+                        />
+                        {job.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handleJobDeleteAll}>Delete All</button>
                             </div>
-                            <FilterableTable
-                                data={job}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                                expandableRow={expandableRow}
-                            />
-                            {/* <div className="row">
-                                <div className="col"></div>
-                                <div className="col-auto ms-auto">
-                                    <div className="row">
-                                        <label className="form-label col-auto col-form-label" htmlFor="">Items per page</label>
-                                        <div className="col-auto">
-                                            <select className="form-select">
-                                                <option value="5">5</option>
-                                                <option value="10">10</option>
-                                                <option value="20">20</option>
-                                                <option value="50">50</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {job.length === 1 ? null
-                              :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handleJobDeleteAll}>Delete All</button>
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Job <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Posted</span></h2>
+                            <h2>No Job <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Added</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }
-        <AdminJobForm adminJobForm={adminJobForm} jobEdit={jobEdit} jobUpdating={jobUpdating} setJobUpdating={setJobUpdating} jobSending={jobSending} setJobSending={setJobSending} addJobData={addJobData} updateJobData={updateJobData} updateData={updateData}/>
         <AdminApplDetails/>
     </>
   )

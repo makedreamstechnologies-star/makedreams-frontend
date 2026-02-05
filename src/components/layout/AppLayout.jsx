@@ -1,12 +1,17 @@
-import { Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import ScrollToTop from '../ScrollToTop'
 import Header from './Header'
 import { Outlet } from 'react-router-dom'
-import Subscribe from '../Subscribe'
-import Footer from './Footer'
-import Loader from '../Loader/Loader'
+// import Subscribe from '../Subscribe'
+// import Footer from './Footer'
+// import Loader from '../Loader/Loader'
 import BactToTop from '../BactToTop'
 import { updatedTitle } from '../TitleFunction'
+import Footer from './Footer'
+// import Footer4 from './Footer4'
+// import Footer3 from './Footer3'
+// import BreadcrumLoader from '../Loader/BreadcrumLoader'
+// import Loader2 from '../Loader/Loader2'
 // import { usePageLoader } from '../../hooks/usePageLoader'
 
 export default function AppLayout() {
@@ -84,14 +89,13 @@ export default function AppLayout() {
 
   return (
     <>
-      <Loader/>
+      {/* <Loader/> */}
       <div className="boxWrapper">
         <ScrollToTop/>
         <Header/>
-        <Suspense fallback={<Loader/>}>
+        {/* <Suspense fallback={<Loader2/>}> */}
           <Outlet/>
-        </Suspense>
-        <Subscribe/>
+        {/* </Suspense> */}
         <Footer/>
         <BactToTop/>
       </div>

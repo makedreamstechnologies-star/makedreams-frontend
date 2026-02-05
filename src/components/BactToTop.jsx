@@ -13,6 +13,7 @@ export default function BactToTop() {
   };
 
   return (
-    <div id="backto" onClick={scrollToSection}><img src="/images/backto.png" width="10" height="5" alt="Top"/></div>
+    <div id="backto" onClick={scrollToSection}><img src="/images/backto.png" width="15" height="8" alt="Top"/></div>
+    // <div id="backto" onClick={scrollToSection}><img src="/images/backto.png" width="10" height="5" alt="Top"/></div>
   )
 }

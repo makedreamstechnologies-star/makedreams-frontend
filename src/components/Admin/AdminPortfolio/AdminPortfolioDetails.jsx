@@ -5,29 +5,30 @@ import FilterableTable from '../../FilterableTable';
 import AdminPortServiceWrapper from './AdminPortServiceWrapper';
 import { useTimedAlert } from '../../../context/AlertProvider';
 import { useConfirmAlert } from '../../../context/ConfirmProvider';
+import useShowFormAndScroll from '../../../hooks/useShowFormAndScroll';
+import AdminPortService from './AdminPortService/AdminPortService';
+import AdminPortfolioForm from './AdminPortfolioForm';
+import { getPortService } from '../../../api/databaseApi/portServicesApi';
 
 export default function AdminPortfolioDetails() {
 
     // For Scrolling to Portfolio Form
     const adminPortForm = useRef(null);
-    const scrollToSection = useCallback((ref)=>{
-        window.scrollTo({
-        top: ref.current.offsetTop,
-        behavior: 'smooth'
-        })
-    }, []);
 
     const [portSending, setPortSending] = useState(false);
     const [portUpdating, setPortUpdating] = useState(false);
     const [portEdit, setPortEdit] = useState(false);
     const [loadingPort, setLoadingPort] = useState(true);
     const [port, setPort] = useState(null);
+    const [loadingPortServ, setLoadingPortServ] = useState(true);
+    const [serviceList, setServiceList] = useState([]);
     const [updateData, setUpdateData] = useState({});
     const memoizedUpdateData = useMemo(() => updateData, [updateData?._id]);
     const { showAlert } = useTimedAlert();
     const { confirm } = useConfirmAlert();
+    const {showForm, openForm, toggleForm} = useShowFormAndScroll(adminPortForm);    
 
-    // Getting the Image Details
+    // Getting the Portfolio Details
     const fetchPort = useCallback(async()=>{
         try {
             const res = await getAdminProject();
@@ -41,6 +42,22 @@ export default function AdminPortfolioDetails() {
 
     useEffect(() => {
         fetchPort();
+    }, []);
+
+    // Getting the Portfolio's Services Details
+    const fetchPortServ = useCallback(async()=>{
+        try {
+            const res = await getPortService();
+            setServiceList(res.data);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoadingPortServ(false);
+        }
+    }, []);
+
+    useEffect(()=>{
+        fetchPortServ();
     }, []);
 
     //Posting New Image
@@ -65,7 +82,7 @@ export default function AdminPortfolioDetails() {
     const handlePortModify = useCallback(async(curPort)=>{
         setUpdateData(curPort);
         setPortEdit(true);
-        scrollToSection(adminPortForm);
+        openForm();
     }, []);
 
     const updatePortData = useCallback(async(values)=>{
@@ -186,17 +203,14 @@ export default function AdminPortfolioDetails() {
                 logo: <div className="clientTestiImg3"><img src={logo?.url} alt={logo?.filename || 'Project logo'} className="mb-3"/></div>,
                 logoData: {
                     url: logo?.url || "",
-                    contentType: logo?.contentType || "No contentType",
                     filename: logo?.filename || "No logo",
                 },
                 singleImageData: {
                     url: singleImage?.url || "",
-                    contentType: singleImage?.contentType || "No contentType",
                     filename: singleImage?.filename || "No image",
                 },
                 multipleImagesData: multipleImages.map((curImg, index)=>({
-                    url: curImg.url || "",
-                    contentType: curImg?.contentType || "No contentType",
+                    url: curImg?.url || "",
                     filename: curImg?.filename || "No image",
                 }))
             }));
@@ -207,8 +221,12 @@ export default function AdminPortfolioDetails() {
     const expandableRow = useCallback((row)=>(
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
-            <p className="mb-1"><strong>Cover Image:</strong> </p>
-            {row.singleImageData.contentType !== "No contentType" && <img src={row.singleImageData.url} alt={row.singleImageData?.filename || 'Portfolio image'} className="admin-desc-img mb-3"/>}
+            {row.singleImageData?.url &&
+                <>
+                    <p className="mb-1"><strong>Cover Image:</strong> </p>
+                    <img src={row.singleImageData.url} alt={row.singleImageData?.filename || 'Portfolio image'} className="admin-desc-img mb-3"/>
+                </>
+            }
             <p className="mb-1"><strong>Services Used:</strong> {row.service.map((curService, index) => (
                     <React.Fragment key={index}>
                         {index > 0 && <>, </>}
@@ -216,60 +234,68 @@ export default function AdminPortfolioDetails() {
                     </React.Fragment>
                 ))}
             </p>
-            <div className="mb-3">
-                <p className="mb-1"><strong>Uploaded Images:</strong> </p>
-                {row.multipleImagesData && row.multipleImagesData.map((curImg, index)=>{
-                    return (
-                        <React.Fragment key={index}>
-                            {index > 0 && <> , </>}
-                            <img src={curImg.url} alt={curImg?.filename || `Portfolio image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
-                        </React.Fragment>
-                    )
-                })}
-            </div>
-            <p className="mb-1"><strong>Description:</strong> </p>
-            {row.description[0] === "<" ? <div dangerouslySetInnerHTML={{ __html: row.description }} /> : <p className="mb-3">{row.description}</p>}
+            {row.multipleImagesData.length !== 0 &&
+                <div className="mb-3">
+                    <p className="mb-1"><strong>Uploaded Images:</strong> </p>
+                    {row.multipleImagesData.map((curImg, index)=>{
+                        return (
+                            <React.Fragment key={index}>
+                                {index > 0 && <> , </>}
+                                <img src={curImg.url} alt={curImg?.filename || `Portfolio image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                            </React.Fragment>
+                        )
+                    })}
+                </div>
+            }
             <a href={row.url} target="_blank" className="mb-3">View Project</a>
+            <p><strong>Description:</strong> </p>
+            {row.description[0] === "<" ?
+                <div className="folioItemDesc">
+                    <div dangerouslySetInnerHTML={{ __html: row.description }} />
+                </div>
+              :
+                <p className="mb-3">{row.description}</p>
+            }
         </div>
     ), []);
 
   return (
     <>
+        <AdminPortfolioForm adminPortForm={adminPortForm} showForm={showForm} toggleForm={toggleForm} portEdit={portEdit} setPortEdit={setPortEdit} portUpdating={portUpdating} setPortUpdating={setPortUpdating} portSending={portSending} setPortSending={setPortSending} addPortData={addPortData} updatePortData={updatePortData} updateData={updateData} setUpdateData={setUpdateData} serviceList={serviceList}/>
         {loadingPort ?
-            <Loader2/>
+            <Loader2 background="transparent" after={false}/>
           :
             <>
                 {port && port.length !== 0 ?
-                    <section className="blogSidebarArea commonSection">
-                        <div className="container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Posted <span>Project{ port.length === 1 ? "" : "s" }</span></h2>
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Posted <span>Project{ port.length === 1 ? "" : "s" }</span></h2>
+                        </div>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                            expandableRow={expandableRow}
+                        />
+                        {port.length === 1 ? null
+                            :
+                            <div className="clearAll">
+                                <button className="btn btn-danger mt-3" onClick={handlePortDeleteAll}>Delete All</button>
                             </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                                expandableRow={expandableRow}
-                            />
-                            {port.length === 1 ? null
-                                :
-                                <div className="clearAll">
-                                    <button className="btn btn-danger mt-5" onClick={handlePortDeleteAll}>Delete All</button>
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        }
+                    </div>
                   :
-                    <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
-                            <h2>No Projects <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Posted</span></h2>
+                            <h2>No Projects <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Added</span></h2>
                         </div>
-                    </section>
+                    </div>
                 }
             </>
         }
-        <AdminPortServiceWrapper adminPortForm={adminPortForm} portEdit={portEdit} portUpdating={portUpdating} setPortUpdating={setPortUpdating} portSending={portSending} setPortSending={setPortSending} addPortData={addPortData} updatePortData={updatePortData} updateData={memoizedUpdateData}/>
+        <AdminPortService serviceList={serviceList} setServiceList={setServiceList} fetchPortServ={fetchPortServ} loadingPortServ={loadingPortServ}/>
+        {/* <AdminPortServiceWrapper adminPortForm={adminPortForm} showForm={showForm} toggleForm={toggleForm} portEdit={portEdit} setPortEdit={setPortEdit} portUpdating={portUpdating} setPortUpdating={setPortUpdating} portSending={portSending} setPortSending={setPortSending} addPortData={addPortData} updatePortData={updatePortData} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/> */}
     </>
   )
 };

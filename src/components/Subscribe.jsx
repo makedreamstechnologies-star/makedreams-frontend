@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { validationSubscribeSchema } from '../schema';
 import { postSendGridAddSubs, postSendGridSubs } from '../api/databaseApi/subscribeApi';
 import { useTimedAlert } from '../context/AlertProvider';
-import FadeInUp from './animations/FadeInUp';
 
 export default function Subscribe() {
 
@@ -11,6 +10,16 @@ export default function Subscribe() {
     const [sending, setSending] = useState(false);
     const [alreadySub, setAlreadySub] = useState(false);
     const { showAlert } = useTimedAlert();
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 767);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 767);
+        };
+
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     const initialValues = {
         sub_email: ""
@@ -55,23 +64,23 @@ export default function Subscribe() {
     });
 
   return (
-    <section className="subscribeArea">
-        <div className="container">
-            <FadeInUp>
-                <div className="row">
-                    <div className="col-lg-12 col-sm-12 col-xs-12 text-center">
-                        <div className="subsForm">
-                            <h1>Sign up to <span>our newsletter</span></h1>
-                            <form onSubmit={handleSubmit} id="">
-                                <input type="email" name="sub_email" id="subs_email" aria-label="Enter Email" className={`${errors.sub_email && touched.sub_email && errors.sub_email !== "Required" ? "border-danger" : ""}`} placeholder={`${submitted ? "Successfully Done!" : alreadySub ? "Already Subscribed to the Newsletter" : ""}`} value={values.sub_email} onChange={handleChange} onBlur={handleBlur}/>
-                                {errors.sub_email && touched.sub_email && errors.sub_email !== "Required" ? <p className="text-danger">{errors.sub_email}</p> : ""}
-                                <button disabled={isSubmitting} type="submit" aria-label="Submit button"><i className={sending ? "fa fa-spinner fa-spin" : "icon-pen2"}></i></button>
-                            </form>
-                        </div>
-                    </div>
+    // <section className="subscribeArea">
+    //     <div className="container">
+    <div className="row">
+        <div className="col-lg-12 col-sm-12 col-xs-12">
+            <div className="subsForm">
+                <h1>Sign up to <span>our newsletter</span></h1>
+                <div className={isMobile ? "d-flex justify-content-center" : ""}>
+                    <form onSubmit={handleSubmit}>
+                        <input type="email" name="sub_email" id="subs_email" aria-label="Enter Email" className={`${errors.sub_email && touched.sub_email && errors.sub_email !== "Required" ? "border-danger" : ""}`} placeholder={submitted ? "Successfully Done!" : alreadySub ? "Already Subscribed to the Newsletter" : ""} value={values.sub_email} onChange={handleChange} onBlur={handleBlur}/>
+                        <button disabled={isSubmitting} type="submit" aria-label="Submit button"><i className={sending ? "fa fa-spinner fa-spin" : "icon-pen2"}></i></button>
+                    </form>
                 </div>
-            </FadeInUp>
+                {errors.sub_email && touched.sub_email && errors.sub_email !== "Required" ? <p className="text-danger">{errors.sub_email}</p> : ""}
+            </div>
         </div>
-    </section>
+    </div>
+    //     </div>
+    // </section>
   )
 }

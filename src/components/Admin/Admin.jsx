@@ -1,12 +1,10 @@
 import { Outlet } from 'react-router-dom';
 import ScrollToTop from '../ScrollToTop';
-import AdminFooter from './AdminFooter';
 import AdminSubDetails from './AdminSubDetails';
 import BactToTop from '../BactToTop';
 import { updatedTitle } from '../TitleFunction';
 import AdminHeader from './AdminHeader';
-import { usePageLoader } from '../../hooks/usePageLoader';
-import Loader2 from '../Loader/Loader';
+import AdminFooter from './AdminFooter';
 
 export default function Admin() {
 

@@ -814,7 +814,7 @@ body.hasAdminFixedHeader {
     background: url(/images/diagonal.png) repeat scroll center center;
     position: relative;
 }
-.featureArea:after {
+/* .featureArea:after {
     content: "";
     background: url(/images/rectangle/feature.png) no-repeat scroll center center;
     width: 80px;
@@ -826,7 +826,7 @@ body.hasAdminFixedHeader {
     top: auto;
     bottom: -40px;
     z-index: 1;
-}
+} */
 .featureImg{
     width: 108px;
     margin: 0 auto 17px;

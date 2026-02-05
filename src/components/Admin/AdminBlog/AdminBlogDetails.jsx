@@ -221,6 +221,7 @@ export default function AdminBlogDetails() {
                 description,
                 blog_image: {
                     url: blog_image?.url || "",
+                    path: blog_image?.path || "",
                     // url: `${import.meta.env.VITE_API_KEY}/api/blog/image/${_id}` || "",
                     // contentType: blog_image?.contentType || "No contentType",
                     filename: blog_image?.filename || "No filename",

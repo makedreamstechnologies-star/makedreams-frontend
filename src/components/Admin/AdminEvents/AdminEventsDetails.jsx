@@ -199,17 +199,20 @@ export default function AdminEventsDetails() {
                 },
                 title,
                 description,
-                singleImage: <img src={singleImage?.url} alt={singleImage?.filename || `Event's image`} className="" style={{height: "100px", width: "150px"}}/>,
+                singleImage: <img src={singleImage?.url} alt={singleImage?.filename || `Event's image`} style={{height: "100px", width: "150px"}}/>,
                 singleImageData: {
                     url: singleImage?.url || "",
+                    path: singleImage?.path || "",
                     filename: singleImage?.filename || "No image",
                 },
                 multipleImagesData: multipleImages.map((curImg, index)=>({
-                    url: curImg.url || "",
+                    url: curImg?.url || "",
+                    path: curImg?.path || "",
                     filename: curImg?.filename || "No image",
                 })),
                 videoData: {
-                    url: video ? video.url : null,
+                    url: video ? video?.url : null,
+                    path: video ? video?.path : null,
                     filename: video?.filename || "No video",
                 },
             }));

@@ -20,9 +20,10 @@ const AdminBlogForm = ({ adminBlogForm, showForm, toggleForm, blogEdit, setBlogE
             full_name: updateData.full_name || "",
             summary: updateData.summary || "",
             description : updateData.description || "",
-            blog_image : updateData.blog_image && updateData.blog_image.url ? {
+            blog_image : updateData.blog_image ? {
                 name: updateData.blog_image.filename,
-                url: updateData.blog_image.url
+                path: updateData.blog_image.path,
+                url: updateData.blog_image.url,
             } : "",
             status : 0,
         })
@@ -37,6 +38,8 @@ const AdminBlogForm = ({ adminBlogForm, showForm, toggleForm, blogEdit, setBlogE
         blog_image: "",
         status: 0
     });
+
+    console.log(initialValues);
 
     // const handleShowForm = ()=>{
     //     setShowForm(prev => !prev);

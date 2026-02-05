@@ -38,15 +38,18 @@ const AdminPortfolioForm = ({ adminPortForm, showForm, toggleForm, portEdit, set
             description : updateData.description || "",
             logo : updateData.logoData && updateData.logoData.url ? {
                 name: updateData.logoData.filename, 
-                url: updateData.logoData.url
+                path: updateData.logoData.path,
+                url: updateData.logoData.url,
             } : "",
             singleImage : updateData.singleImageData && updateData.singleImageData.url ? {
                 name: updateData.singleImageData.filename, 
-                url: updateData.singleImageData.url
+                path: updateData.singleImageData.path,
+                url: updateData.singleImageData.url,
             } : "",
             multipleImages : updateData.multipleImagesData ? updateData.multipleImagesData.map((curImg, index)=>({
                 name: curImg.filename,
-                url: curImg.url
+                path: curImg.path,
+                url: curImg.url,
             })) : []
         })
     },[updateData]);

@@ -164,7 +164,8 @@ export default function AdminReviewDetails() {
                 reviewText,
                 profileImage: <div className="clientTestiImg2"><img src={profileImage.url} alt={profileImage?.filename || 'Blog image'} className="mb-3"/></div>,
                 profileImageData: {
-                    url: profileImage.url || "",
+                    url: profileImage?.url || "",
+                    path: profileImage?.path || "",
                     filename: profileImage?.filename || "No image",
                 },
             }));

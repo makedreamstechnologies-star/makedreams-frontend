@@ -14,7 +14,8 @@ const AdminReviewForm = ({ adminReviewForm, showForm, toggleForm, reviewEdit, se
             reviewText : updateData.reviewText || "",
             profileImage : updateData.profileImageData && updateData.profileImageData.url ? {
                 name: updateData.profileImageData?.filename || "",
-                url: updateData.profileImageData?.url || ""
+                path: updateData.profileImageData?.path || "",
+                url: updateData.profileImageData?.url || "",
             } : "",
         })
     },[updateData]);

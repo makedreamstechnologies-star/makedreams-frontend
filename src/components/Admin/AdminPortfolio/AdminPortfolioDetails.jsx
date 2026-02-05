@@ -203,14 +203,17 @@ export default function AdminPortfolioDetails() {
                 logo: <div className="clientTestiImg3"><img src={logo?.url} alt={logo?.filename || 'Project logo'} className="mb-3"/></div>,
                 logoData: {
                     url: logo?.url || "",
+                    path: logo?.path || "",
                     filename: logo?.filename || "No logo",
                 },
                 singleImageData: {
                     url: singleImage?.url || "",
+                    path: singleImage?.path || "",
                     filename: singleImage?.filename || "No image",
                 },
                 multipleImagesData: multipleImages.map((curImg, index)=>({
                     url: curImg?.url || "",
+                    path: curImg?.path || "",
                     filename: curImg?.filename || "No image",
                 }))
             }));

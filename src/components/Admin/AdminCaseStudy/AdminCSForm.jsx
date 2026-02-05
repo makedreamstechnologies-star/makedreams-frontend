@@ -18,9 +18,10 @@ const AdminCSForm = ({ adminCsForm, showForm, toggleForm, csEdit, setCsEdit, csU
             title : updateData.title || "",
             summary: updateData.summary || "",
             description : updateData.description || "",
-            csImage : updateData.csImageData && updateData.csImageData.url ? {
+            csImage : updateData.csImageData ? {
                 name: updateData.csImageData.filename,
-                url: updateData.csImageData.url
+                path: updateData.csImageData.path,
+                url: updateData.csImageData.url,
             } : "",
         })
     },[updateData]);

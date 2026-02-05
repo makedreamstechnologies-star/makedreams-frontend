@@ -20,15 +20,18 @@ const AdminEventForm = ({ adminEveForm, showForm, toggleForm, eveEdit, setEveEdi
             description : updateData.description || "",
             singleImage : updateData.singleImageData && updateData.singleImageData.url ? {
                 name: updateData.singleImageData.filename,
-                url: updateData.singleImageData.url
+                path: updateData.singleImageData?.path,
+                url: updateData.singleImageData?.url,
             } : "",
             multipleImages: updateData.multipleImagesData ? updateData.multipleImagesData.map((curImg, index)=>({
                 name: curImg.filename,
-                url: curImg.url
+                path: curImg.path,
+                url: curImg.url,
             })) : [],
             video : updateData.videoData && updateData.videoData.url ? {
                 name: updateData.videoData.filename,
-                url: updateData.videoData.url
+                path: updateData.videoData.path,
+                url: updateData.videoData.url,
             } : "",
         })
     },[updateData]);

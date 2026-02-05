@@ -180,7 +180,8 @@ export default function AdminCSDetails() {
                 summary,
                 description,
                 csImageData: {
-                    url: csImage.url || "",
+                    url: csImage?.url || "",
+                    path: csImage?.path || "",
                     filename: csImage?.filename || "No image",
                 },
             }));

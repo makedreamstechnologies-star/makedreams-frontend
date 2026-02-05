@@ -165,6 +165,7 @@ export default function AdminMemberDetails() {
                 profileImage: <div className="clientTestiImg2"><img src={profileImage?.url} alt={profileImage?.filename || `Member's image`} className="mb-3"/></div>,
                 profileImageData: {
                     url: profileImage?.url || "",
+                    path: profileImage?.path || "",
                     filename: profileImage?.filename || "No image",
                 },
             }));

@@ -35,15 +35,16 @@
 
 @media (min-width:1368px) and (max-width:1439px){
     /**************** Header ***************/
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /**************** Slider ***************/
     .headCaption {
         font-size: 60px;
     }
     .capItalic{
-        margin-top: 20px;
+        margin-top: 30px;
+        /* margin-top: 20px; */
     }
     .sliderImg{
         /* width: 996px; */
@@ -68,9 +69,9 @@
 }
 @media (min-width:1440px) and (max-width:2565px){
     /**************** Header ***************/
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /**************** Preset ***************/
     .presetArea {
         top: 220px;
@@ -88,7 +89,8 @@
         gap: 10px; */
     }
     .capItalic{
-        margin-top: 20px;
+        margin-top: 30px;
+        /* margin-top: 20px; */
     }
     .sliderImg{
         width: 975px;
@@ -125,9 +127,9 @@
 }
 @media (min-width: 1280px) and (max-width: 1400px){
     /**************** Header ***************/
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /**************** Preset ***************/
     .presetArea {
         top: 150px;
@@ -150,9 +152,9 @@
 }
 @media (min-width: 1200px) and (max-width: 1399px){
     /**************** Header ***************/
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /* Added tabNavs */
     .tabNavs li a {
         padding: 0 72px 10px;
@@ -177,11 +179,14 @@
         display: flex;
     }
     /* This */
-    /**************** Member Page ***************/
-    .teamDetails {
-        height: 213px;
-        /* height: 263px; */
+    .capItalic{
+        /* margin-top: 30px; */
+        margin-top: 20px;
     }
+    /**************** Member Page ***************/
+    /* .teamDetails {
+        height: 213px;
+    } */
     .teamDetails h3 {
         font-size: 23px;
     }
@@ -193,9 +198,27 @@
         width: 100% !important;
         height: 100% !important;
     }
+    .memberImg{
+        width: 555px;
+        height: 555px;
+    }
+    .memberDetails {
+        width: 555px;
+        height: 555px;
+    }
     /**************** Event Page ***************/
     .singleCaros img{
         height: 295px !important;
+    }
+    .commentsSection ol{
+        width: 750px;
+    }
+    /**************** Subscribe ***************/
+    .subsForm form input{
+        width: 213px;
+    }
+    .subsForm form button {
+        left: 213px;
     }
 }
 @media (min-width: 320px) and (max-width: 1199px){
@@ -206,23 +229,23 @@
 }
 @media (min-width: 992px) and (max-width: 1199px){
     /**************** Header ***************/
-    .mainMenu {
+    /* .mainMenu {
         width: 50%;
-    }
-    .logo {
+    } */
+    /* .logo {
         padding-left: 90px;
         width: 25%;
-    }
+    } */
     .topSocial {
         padding-right: 90px;
         width: 25%;
     }
     .mainMenu > ul > li > a {
-        padding: 3px 15px;
+        padding: 3px 20px;
     }
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /**************** Slider Area ***************/
     .sliderArea{
         height: 650px !important;
@@ -251,10 +274,9 @@
     .headCaption {
         font-size: 55px;
     }
-    .capItalic{
-        margin-top: 20px;
-    }
     .capItalic {
+        margin-top: 50px;
+        /* margin-top: 20px; */
         width: 510px;
     }
     .sliderImg{
@@ -345,6 +367,9 @@
     .blogArea:after {
         left: 5px;
     }
+    .postContent {
+        height: 274px;
+    }
     .postContent.two {
         height: 347px;
     }
@@ -355,11 +380,11 @@
         height: auto;
     }
     .postThumb {
+        height: 300px;
+    }
+    /* .postThumb {
         height: 175px;
-    }
-    .postThumb img {
-        height: 100%;
-    }
+    } */
     /**************** Hompage Three ***************/
     .portfolioDetails {
         padding: 40px 0 40px;
@@ -404,6 +429,9 @@
     }
 
     /* Added */
+    .commentsSection ol{
+        width: 610px;
+    }
     .commentsSection ol > li{
         width: 610px;
     }
@@ -421,7 +449,8 @@
         margin-left: 80px;
     } */
     .commentsSection ol > li > ul > li .fullComment {
-        width: 78%;
+        width: 83%;
+        /* width: 78%; */
         /* width: 70%; */
     }
     .commentsSection ol > li > ul > li > ul > li .commenterImg {
@@ -455,10 +484,10 @@
         padding: 30px;
     }
     /* Member Page */
-    .teamDetails {
+    /* .teamDetails {
+        height: 126px;
         height: 203px;
-        /* height: 263px; */
-    }
+    } */
     .memberDetails {
         border-width: 1px;
         float: none;
@@ -506,6 +535,17 @@
     .footerContent a {
         font-size: 60px;
     }
+    /**************** Subscribe ***************/
+    .subsForm form{
+        /* position: relative; */
+        width: 290px;
+    }
+    .subsForm form input{
+        width: 250px;
+    }
+    .subsForm form button {
+        left: 250px;
+    }
 }
 
 @media (min-width: 768px) and (max-width: 991px){
@@ -528,7 +568,7 @@
         width: auto;
         margin-top: 5px;
         margin-right: 5px;
-        margin-left: 20px;
+        /* margin-left: 20px; */
     }
     .logo h2 {
         display: inline-block;
@@ -562,6 +602,19 @@
     .mainMenu > ul > li.hasChild > a{
         padding-bottom: 0px;
     }
+    /* .hasChild:after {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        display: block;
+        -webkit-transition: all 700ms ease;
+        -moz-transition: all 700ms ease;
+        -ms-transition: all 700ms ease;
+        -o-transition: all 700ms ease;
+        transition: all 700ms ease;
+    } */
     .dropMenu {
         opacity: 1;
         position: relative;
@@ -781,10 +834,17 @@
         height: inherit;
     }
     .postThumb {
-        height: 175px;
+        height: 220px;
     }
-    .postThumb img{
-        height: 100%;
+    /* .postThumb {
+        height: 175px;
+    } */
+    .postDate {
+        transform: scale(0.8);
+        transform-origin: left bottom;
+    }
+    .postContent {
+        height: 360px;
     }
     .postContent.two {
         height: 432px;
@@ -821,9 +881,9 @@
     .fourZeroArea {
         padding: 115px 0;
     }
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /*************** About Page ************/
     .sinlgeTeam {
         margin-bottom: 30px;
@@ -868,10 +928,14 @@
         width: 100%;
     }
     .fullComment {
-        width: 78%;
+        width: 83%;
+        /* width: 78%; */
     }
 
     /* Added */
+    .commentsSection ol{
+        width: 633.13px;
+    }
     .commentsSection ol > li{
         width: 633.13px;
     }
@@ -889,7 +953,8 @@
         margin-left: 50px;
     } */
     .commentsSection ol > li > ul > li .fullComment {
-        width: 80%;
+        width: 85%;
+        /* width: 80%; */
         /* width: 68%; */
     }
     .commentsSection ol > li > ul > li > ul > li .commenterImg {
@@ -899,6 +964,9 @@
         width: 60%;
     }
     /************ Member Page **************/
+    /* .teamDetails {
+        height: 128px;
+    } */
     .teamDetails h3 {
         font-size: 26px;
     }
@@ -915,9 +983,10 @@
     }
     .singleEvents {
         background: transparent none repeat scroll 0 0;
-        margin: 0 auto 30px;
+        margin: 0 0 30px;
         padding-left: 0;
-        width: 270px;
+        width: 100%;
+        /* width: 270px; */
     }
     .evMeta p {
         margin-bottom: 12px;
@@ -977,13 +1046,23 @@
     .headerFix.headerArea{
         padding-top: 20px;
     }
-    .headerFix .menuButton {
+    .headerFix .container{
+        position: relative;
+    }
+    .headerFix .container .menuButton {
+        margin: 0;
+        padding: 0 4px;
+        position: absolute;
+        right: 13px;
+        top: 8px;
+    }
+    /* .headerFix .menuButton {
         margin: 0;
         padding: 0 4px;
         position: absolute;
         right: 20px;
         top: 28px;
-    }
+    } */
     .mainMenu > ul > li:last-child{
         padding-bottom: 5px;
     }
@@ -1002,6 +1081,17 @@
     }
     .allFeatureBtn {
         bottom: 0;
+    }
+    /**************** Subscribe ***************/
+    .subsForm form{
+        /* position: relative; */
+        width: 290px;
+    }
+    .subsForm form input{
+        width: 250px;
+    }
+    .subsForm form button {
+        left: 250px;
     }
 }
 
@@ -1026,7 +1116,7 @@
         width: auto;
         margin-top: 5px;
         margin-right: 5px;
-        margin-left: 20px;
+        /* margin-left: 20px; */
     }
     .logo h2 {
         display: inline-block;
@@ -1160,6 +1250,9 @@
     }
     .sliderBtn span{
         padding-top: 24px;
+    }
+    .sliderArea ul li img::before {
+        background: rgba(0, 0, 0, 0.6);
     }
     /**************** Testimonial ***************/
     .commonSection {
@@ -1327,20 +1420,23 @@
     .postThumb.first .postDate {
         height: 174px;
     }
-    .postDate {
+    /* .postDate {
         height: 175px;
-    }
-    .postThumb {
+    } */
+    /* .postThumb {
+        height: 300px;
+    } */
+    /* .postThumb {
         height: 175px;
-    }
-    .postThumb img{
-        height: 100%;
-    }
+    } */
     .postThumb.first{
         height: inherit;
     }
     .postThumb.first + .postContent{
         margin-bottom: 30px;  
+    }
+    .postContent {
+        height: auto;
     }
     .postContent.two {
         height: auto;
@@ -1349,11 +1445,15 @@
         left: 9px;
     }
     /**************** Subscribe ***************/
-    .subsForm form {
-        width: 100%;
+    .subsForm form{
+        /* position: relative; */
+        width: 290px;
     }
-    .subsForm form input {
-        width: 100%;
+    .subsForm form input{
+        width: 250px;
+    }
+    .subsForm form button {
+        left: 270px;
     }
     /**************** Footer area ***************/
     .footerContent a {
@@ -1417,9 +1517,9 @@
     .fourZeroArea p {
         width: 70%;
     }
-    .hasChild:after {
+    /* .hasChild:after {
         display: block;
-    }
+    } */
     /**************** About Page ***************/
     .featuresList {
         margin-bottom: 40px;
@@ -1581,7 +1681,8 @@
         background: transparent none repeat scroll 0 0;
     }
     .eventDet {
-        padding: 25px 25px 10px;
+        /* padding: 25px 25px 10px 0; */
+        padding: 25px 0 10px;
         height: auto;
     }
     .evMeta p {
@@ -1641,7 +1742,7 @@
         border-width: 1px;
     }
     .teamDetails {
-        height: auto;
+        /* height: auto; */
         padding: 30px;
     }
     .headerFix .topSocial{
@@ -1653,13 +1754,23 @@
     .headerFix.headerArea{
         padding-top: 20px;
     }
-    .headerFix .menuButton {
+    .headerFix .container{
+        position: relative;
+    }
+    .headerFix .container .menuButton {
+        margin: 0;
+        padding: 0 4px;
+        position: absolute;
+        right: 13px;
+        top: 8px;
+    }
+    /* .headerFix .menuButton {
         margin: 0;
         padding: 0 4px;
         position: absolute;
         right: 20px;
         top: 28px;
-    }
+    } */
     .mainMenu > ul > li:last-child{
         padding-bottom: 5px;
     }
@@ -1766,6 +1877,16 @@
         margin: 0 auto 30px;
         width: 450px;
     }
+    /* .postDate {
+        height: auto;
+    } */
+    .postThumb {
+        height: 300px;
+    }
+    .postDate {
+        transform: scale(0.8);
+        transform-origin: left bottom;
+    }
     /* Blog Sidebar */
     .postVideo iframe {
         height: 390px;
@@ -1835,5 +1956,17 @@
     /**************** Event Page ***************/
     .singleCaros img{
         height: 170px !important;
+    }
+    .eventThumb {
+        width: 287px;
+        height: 193px;
+    }
+    /**************** Blog Grid ***************/
+    .postThumb {
+        height: 248px;
+    }
+    .postDate {
+        transform: scale(0.7);
+        transform-origin: left bottom;
     }
 }

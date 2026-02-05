@@ -63,6 +63,13 @@ a{
     -o-transition: all 700ms ease;
     transition: all 700ms ease;
 }
+button{
+    -webkit-transition: all 700ms ease;
+    -moz-transition: all 700ms ease;
+    -ms-transition: all 700ms ease;
+    -o-transition: all 700ms ease;
+    transition: all 700ms ease;
+}
 /************** Commmon Content Style ********************/
 .commonSection{
     padding: 90px 0 50px;

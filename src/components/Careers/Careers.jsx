@@ -227,9 +227,10 @@ export default function Careers() {
                                                 <input className={`required ${errors.resume && touched.resume ? "border-danger": ""}`} type= "file" accept=".pdf" id="resume" name="resume" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("resume", event.currentTarget.files[0]);}} onBlur={handleBlur} hidden/>
                                                 { values.resume ? values.resume.name : "Upload Resume" }
                                             </label>
-                                            <p className="text-dark" style={{maxWidth: "340px"}}>Instructions:- Size of the resume must be under 200KB</p>
 
                                             {errors.resume && touched.resume && errors.resume !== "Required" ? <p className="text-danger admin-form-error">{errors.resume}</p> : ""}
+
+                                            <p className="text-dark" style={{maxWidth: "340px"}}>Instructions:- Size of the resume must be under 200KB</p>
 
                                             <button disabled={isSubmitting} type="submit">{ sending ? "Submitting..." : "Submit" }</button>
                                         </form>

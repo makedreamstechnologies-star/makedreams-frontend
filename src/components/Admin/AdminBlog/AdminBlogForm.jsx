@@ -39,8 +39,6 @@ const AdminBlogForm = ({ adminBlogForm, showForm, toggleForm, blogEdit, setBlogE
         status: 0
     });
 
-    console.log(initialValues);
-
     // const handleShowForm = ()=>{
     //     setShowForm(prev => !prev);
     // };

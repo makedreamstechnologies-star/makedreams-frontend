@@ -81,7 +81,7 @@ export default function Footer() {
   return (
     <footer className="footerArea">
         <section className="footerTop commonSection">
-            <div className="overlay"></div>
+            {/* <div className="overlay"></div> */}
             <div className="container">
                 <div className="row">
                     <div className={`col-lg-3 col-sm-6 col-xs-12 ${isMediumScreen ? "mb-5" : ""} ${isMobile ? "text-center" : ""}`}>

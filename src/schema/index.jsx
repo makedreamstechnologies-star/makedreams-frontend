@@ -18,7 +18,7 @@ const singleImg = Yup.mixed().test("fileSize", "Image for multiple images sectio
     if (value instanceof File) {
     return value.size <= IMAGE_SIZE;
     }
-    if (value.url) return true;
+    if (value?.path || value?.url) return true;
 
     return false;
     })
@@ -29,7 +29,7 @@ const singleImg = Yup.mixed().test("fileSize", "Image for multiple images sectio
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         })
     })
@@ -74,7 +74,7 @@ export const validationAdminBlogSchema = Yup.object({
                 if (value instanceof File) {
                     return value.size <= IMAGE_SIZE;
                 }
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
                 return false;
             })
         .test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG, WEBP.", (value) => {
@@ -82,7 +82,7 @@ export const validationAdminBlogSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }).required("Required"),
     // blog_image: Yup.mixed().test("fileSize", "Image size is too large.", (value) => {if(value === null) return true; return (value => value.size <= IMAGE_SIZE)}).test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG.", (value) => {if(value === null) return true; return (value => SUPPORTED_FORMATS_IMAGE.includes(value.type))}).required("Required"),
@@ -109,7 +109,7 @@ export const validationAdminReviewSchema = Yup.object({
                 if (value instanceof File) {
                     return value.size <= IMAGE_SIZE;
                 }
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
                 return false;
             })
         .test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG, WEBP.", (value) => {
@@ -117,7 +117,7 @@ export const validationAdminReviewSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }).required("Required"),
     // profileImage: Yup.mixed().required("Required").test("fileSize", "File size is too large. Max 300KB.",(value) => {if(value === null) return true; return (value => value && value.size <= IMAGE_SIZE)}).test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG.", value => value && SUPPORTED_FORMATS_IMAGE.includes(value.type)),
@@ -135,7 +135,7 @@ export const validationAdminPortSchema = Yup.object({
                 if (value instanceof File) {
                     return value.size <= IMAGE_SIZE;
                 }
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
 
                 return false;
             })
@@ -144,7 +144,7 @@ export const validationAdminPortSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }),
     singleImage: Yup.mixed().test("fileSize", "Image for single image section is too large. Max 300KB.",
@@ -153,7 +153,7 @@ export const validationAdminPortSchema = Yup.object({
                 if (value instanceof File) {
                     return value.size <= IMAGE_SIZE;
                 }
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
                 return false;
             })
         .test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG, WEBP.", (value) => {
@@ -161,7 +161,7 @@ export const validationAdminPortSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }),
     multipleImages: Yup.array().of(singleImg).min(0, "At least one image is required").max(5, "Maximum of 5 images allowed in multiple images section"),
@@ -192,7 +192,7 @@ export const validationAdminMemSchema = Yup.object({
                 if (value instanceof File) {
                     return value.size <= IMAGE_SIZE;
                 }
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
 
                 return false;
             })
@@ -201,7 +201,7 @@ export const validationAdminMemSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }).required("Required"),
     // profileImage: Yup.mixed().required("Required").test("fileSize", "File size is too large. Max 300KB.",(value) => {if(value === null) return true; return (value => value && value.size <= IMAGE_SIZE)}).test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG.", (value) => {if(value === null) return true; return (value => SUPPORTED_FORMATS_IMAGE.includes(value.type))}),
@@ -217,7 +217,7 @@ export const validationAdminCSSchema = Yup.object({
                 if (value instanceof File) {
                     return value.size <= IMAGE_SIZE;
                 }
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
 
                 return false;
             })
@@ -226,7 +226,7 @@ export const validationAdminCSSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }).required("Required"),
     // csImage: Yup.mixed().required("Required").test("fileSize", "File size is too large. Max 300KB.",(value) => {if(value === null) return true; return (value => value && value.size <= IMAGE_SIZE)}).test("fileFormat", "Unsupported file format. Allowed: JPG, JPEG, PNG.", (value) => {if(value === null) return true; return (value => SUPPORTED_FORMATS_IMAGE.includes(value.type))}),
@@ -253,7 +253,7 @@ export const validationAdminEventSchema = Yup.object({
                 }
 
                 // Case: Preloaded object (from DB) → skip size check
-                if (value.url) return true;
+                if (value?.path || value?.url) return true;
 
                 return false;
             })
@@ -265,7 +265,7 @@ export const validationAdminEventSchema = Yup.object({
             if (value instanceof File) {
                 return SUPPORTED_FORMATS_IMAGE.includes(value.type);
             }
-            if (value.url) return true;
+            if (value?.path || value?.url) return true;
             return false;
         }).required("Required"),
 
@@ -279,7 +279,7 @@ export const validationAdminEventSchema = Yup.object({
             return value.size <= VIDEO_SIZE;
         }
         // Case: Preloaded object (from DB) → skip size check
-        if (value.url) return true;
+        if (value?.path || value?.url) return true;
         return false;
     })
     // video: Yup.mixed().test("fileSize", "Video file is too large. Max 50MB.", (value) => !value || (value && value.size <= VIDEO_SIZE))

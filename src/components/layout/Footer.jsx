@@ -50,28 +50,6 @@ export default function Footer() {
     }, []);
 
     useEffect(()=>{
-        // const checkStatus = ()=>{
-        //     const now = new Date();
-
-        //     const openTime = new Date(
-        //         now.getFullYear(),
-        //         now.getMonth(),
-        //         now.getDate(),
-        //         9,
-        //         30,
-        //         0
-        //     );
-        //     const closeTime = new Date(
-        //         now.getFullYear(),
-        //         now.getMonth(),
-        //         now.getDate(),
-        //         18,
-        //         30,
-        //         0
-        //     );
-        //     setOpenOrClosed(now >= openTime && now <= closeTime);
-        // }
-        // checkStatus();
         const interval = setInterval(() => {
             setOpenOrClosed(isBusinessOpen());
         }, 60000);
@@ -81,7 +59,6 @@ export default function Footer() {
   return (
     <footer className="footerArea">
         <section className="footerTop commonSection">
-            {/* <div className="overlay"></div> */}
             <div className="container">
                 <div className="row">
                     <div className={`col-lg-3 col-sm-6 col-xs-12 ${isMediumScreen ? "mb-5" : ""} ${isMobile ? "text-center" : ""}`}>
@@ -112,16 +89,6 @@ export default function Footer() {
                                 <p>{import.meta.env.VITE_COMPANY_ADDRESS}</p>
                             </FadeInUp>
                         </div>
-                        {/* <div className="footerContent2">
-                            <FadeInUp delay={0.4}>
-                                <h3>Time: 9:30am to 6:30pm</h3>
-                            </FadeInUp>
-                        </div>
-                        <div className="footerContent2">
-                            <FadeInUp delay={0.45}>
-                                <h3 className={openOrClosed ? "openTime" : "closeTime"}>{openOrClosed ? "Open" : "Closed"}</h3>
-                            </FadeInUp>
-                        </div> */}
                     </div>
                     <div className={`col-lg-3 col-sm-6 col-xs-12 ${isMediumScreen ? "mb-5" : ""} ${isMobile ? "text-center" : ""}`}>
                         <div className="footerContent2">
@@ -145,33 +112,10 @@ export default function Footer() {
                         </div>
                     </div>
                     <div className={`col-lg-3 col-sm-6 col-xs-12 ${isMediumScreen ? "mb-5" : ""} ${isMobile ? "text-center" : ""}`}>
-                        {/* <div className="footerContent2">
-                            <FadeInUp delay={0.4}>
-                                <h3>Time: 9:30am to 6:30pm</h3>
-                            </FadeInUp>
-                        </div>
-                        <div className="footerContent2">
-                            <FadeInUp delay={0.45}>
-                                <h3 className={openOrClosed ? "openTime" : "closeTime"}>{openOrClosed ? "Open" : "Closed"}</h3>
-                            </FadeInUp>
-                        </div> */}
                         <div className="footerContent2">
                             <FadeInUp>
                                 <Subscribe/>
                             </FadeInUp>
-                            {/* <FadeInUp>
-                                <iframe
-                                    width="100%"
-                                    height={isMobile ? "250px" : "180px"}
-                                    // height="217px"
-                                    loading="lazy"
-                                    allowFullScreen
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    // src="https://www.google.com/maps?q=19.953875373285392,73.76669537274853&z=20&output=embed">
-                                    // src="https://www.google.com/maps?q=19.953884697503334,73.76669364723887&z=20&output=embed">
-                                    src={`https://www.google.com/maps?q=${import.meta.env.VITE_LATITUDE_LONGITUDE}&z=20&output=embed`}>
-                                </iframe>
-                            </FadeInUp> */}
                         </div>
                     </div>
                     <div className="col-lg-12 col-sm-12 col-xs-12 text-center">

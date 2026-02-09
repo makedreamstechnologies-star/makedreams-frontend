@@ -1379,6 +1379,7 @@ div.pp_default .pp_close{
     position: relative;
     display: table;
     clear: both;
+    width: 100%;
     background-color: white;
 }
 .sliderDummy{
@@ -1398,6 +1399,7 @@ div.pp_default .pp_close{
 }
 .postThumb img{
     height: 100%;
+    background-color: white;
 }
 .postThumb:hover {
     transform: scale(1.05);

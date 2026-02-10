@@ -12,8 +12,6 @@ export default function EventCarousel({ event }) {
             grabCursor={true}
             centeredSlides={true}
             slidesPerView={3}
-            // loop={true}
-            // autoplay={{ delay: 5000, disableOnInteraction: false }}
             loop={event.multipleImages.length < 6 ? false : true}
             autoplay={event.multipleImages.length < 6 ? false : { delay: 5000, disableOnInteraction: false }}
             initialSlide={event.multipleImages.length <= 5 && Math.floor(event.multipleImages.length / 2)}
@@ -30,11 +28,6 @@ export default function EventCarousel({ event }) {
                 nextEl: ".swipe-button-next",
                 prevEl: ".swipe-button-prev",
             }}
-            // breakpoints={{
-            //     1024: { slidesPerView: 3 },
-            //     600: { slidesPerView: 2 },
-            //     480: { slidesPerView: 1 },
-            // }}
             breakpoints={{
                 1024: { 
                     slidesPerView: 3,
@@ -49,38 +42,18 @@ export default function EventCarousel({ event }) {
                     coverflowEffect: { depth: 10, modifier: 2.5 }
                 }
             }}
-            // {{loopedSlides: event.multipleImages.length}}
             className="imageCaros"
         >
             {event &&
                 event.multipleImages.map((curImg, index) => (
                     <SwiperSlide key={index} className="singleCaros">
-                        <img
-                        src={curImg.url}
-                        // src={`${import.meta.env.VITE_API_KEY}/api/events/images/${curImg}`}
-                        // src={`${import.meta.env.VITE_API_KEY}/api/events/image/${event._id}/${index}`}
-                        alt={curImg.singleImage?.filename || "Event image"}
-                        />
+                        {curImg?.url ?
+                            <img src={curImg?.url} alt="Event's Image"/>
+                            :
+                            <img src={`${import.meta.env.VITE_API_KEY}/${curImg.path}`} alt="Event's Image"/>
+                        }
                     </SwiperSlide>
                 ))}
-            {/* <SwiperSlide className="singleCaros">
-                <img src="/images/home/caro1.jpg" alt="" />
-            </SwiperSlide>
-            <SwiperSlide className="singleCaros">
-                <img src="/images/home/caro2.jpg" alt="" />
-            </SwiperSlide>
-            <SwiperSlide className="singleCaros">
-                <img src="/images/home/caro3.jpg" alt="" />
-            </SwiperSlide>
-            <SwiperSlide className="singleCaros">
-                <img src="/images/home/caro4.jpg" alt="" />
-            </SwiperSlide>
-            <SwiperSlide className="singleCaros">
-                <img src="/images/home/caro5.jpg" alt="" />
-            </SwiperSlide>
-            <SwiperSlide className="singleCaros">
-                <img src="/images/home/caro5.jpg" alt="" />
-            </SwiperSlide> */}
         </Swiper>
         <div className="swipe-button-prev"></div>
         <div className="swipe-button-next"></div>

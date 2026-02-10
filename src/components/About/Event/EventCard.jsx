@@ -23,11 +23,16 @@ export default function EventCard({ curEve, animate }) {
     <Wrapper {...wrapperProps} className={`singleEvents ${curEve.category.key}`}>
         <div className="eventThumb">
             <NavLink to={`/events/${curEve.title.replaceAll(" ", "-")}`}>
-                <img
+                {curEve.singleImage?.url ?
+                    <img src={curEve.singleImage?.url} alt="Event's Image"/>
+                    :
+                    <img src={`${import.meta.env.VITE_API_KEY}/${curEve.singleImage.path}`} alt="Event's Image"/>
+                }
+                {/* <img
                     src={curEve.singleImage?.url}
                     alt="Event's Image"
                     loading="lazy"
-                />
+                /> */}
             </NavLink>
         </div>
         <div className="eventDet">

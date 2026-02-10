@@ -162,7 +162,14 @@ export default function AdminMemberDetails() {
                 _id,
                 name,
                 designation,
-                profileImage: <div className="clientTestiImg2"><img src={profileImage?.url} alt={profileImage?.filename || `Member's image`} className="mb-3"/></div>,
+                profileImage: profileImage?.url ?
+                    <div className="clientTestiImg2">
+                        <img src={profileImage.url} alt={profileImage?.filename || `Member's image`} className="mb-3"/>
+                    </div>
+                    :
+                    <div className="clientTestiImg2">
+                        <img src={`${import.meta.env.VITE_API_KEY}/${profileImage?.path}`} alt={profileImage?.filename || `Member's image`} className="mb-3"/>
+                    </div>,
                 profileImageData: {
                     url: profileImage?.url || "",
                     path: profileImage?.path || "",
@@ -175,7 +182,16 @@ export default function AdminMemberDetails() {
 
     const expandableRow = useCallback((row)=>(
         <div className="p-2">
-            {row.profileImageData?.url && <img src={row.profileImageData?.url} alt={row.profileImageData?.filename || 'Member image'} className="admin-profile-img"/>}
+            {row.profileImageData &&
+                <>
+                    <p className="mb-1"><strong>Posted image:</strong> </p>
+                    {row.profileImageData?.url ?
+                        <img src={row.profileImageData.url} alt={row.profileImageData?.filename || `Member's image`} className="admin-profile-img"/>
+                        :
+                        <img src={`${import.meta.env.VITE_API_KEY}/${row.profileImageData.path}`} alt={row.profileImageData?.filename || `Member's image`} className="admin-profile-img"/>
+                    }
+                </>
+            }
             <p className="mb-1"><strong>Name:</strong> {row.name}</p>
             <p className="mb-1"><strong>Designation:</strong> {row.designation}</p>
         </div>

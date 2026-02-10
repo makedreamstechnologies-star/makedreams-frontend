@@ -36,12 +36,12 @@ const AdminPortfolioForm = ({ adminPortForm, showForm, toggleForm, portEdit, set
             url: updateData.url || "",
             summary : updateData.summary || "",
             description : updateData.description || "",
-            logo : updateData.logoData && updateData.logoData.url ? {
+            logo : updateData.logoData ? {
                 name: updateData.logoData.filename, 
                 path: updateData.logoData.path,
                 url: updateData.logoData.url,
             } : "",
-            singleImage : updateData.singleImageData && updateData.singleImageData.url ? {
+            singleImage : updateData.singleImageData ? {
                 name: updateData.singleImageData.filename, 
                 path: updateData.singleImageData.path,
                 url: updateData.singleImageData.url,
@@ -185,10 +185,19 @@ const AdminPortfolioForm = ({ adminPortForm, showForm, toggleForm, portEdit, set
                                         { values.singleImage ? values.singleImage.name : "Upload Image" }
                                     </label>
 
+
+
                                     <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
-                                        <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("multipleImages", event.currentTarget.files)}} onBlur={handleBlur} autoComplete="off" hidden/>
+                                        <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} 
+                                        onChange={(event)=>{const files = Array.from(event.currentTarget.files);
+                                            setFieldValue("multipleImages", files);}} onBlur={handleBlur} hidden/>
                                         {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
                                     </label>
+
+                                    {/* <label className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""} custom_file_upload me-0 mb-3`}>
+                                        <input className={`required ${errors.multipleImages && touched.multipleImages ? "border-danger": ""}`} type= "file" accept=".jpg, .jpeg, .png, .webp" multiple id="multipleImages" name="multipleImages" onClick={(event)=> event.target.value = null} onChange={(event)=>{ setFieldValue("multipleImages", event.currentTarget.files)}} onBlur={handleBlur} autoComplete="off" hidden/>
+                                        {values.multipleImages?.length ? `${values.multipleImages.length} image(s) selected` : "Upload Images"}
+                                    </label> */}
                                 </div>
 
                                 <input className={`required ${errors.summary && touched.summary ? "border-danger": ""} w-100 me-0 mb-3`} type="text" placeholder="Summary" name="summary" value={values.summary} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>

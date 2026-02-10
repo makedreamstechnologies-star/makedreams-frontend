@@ -156,11 +156,11 @@ export default function Event() {
                                                     {mostViewed.map((curMV, i) => (
                                                         <div className="sidePost" key={i}>
                                                             <div className="sidePostImg">
-                                                                <img
-                                                                    src={curMV.singleImage?.url}
-                                                                    alt="Event's Image"
-                                                                    loading="lazy"
-                                                                />
+                                                                {curMV.singleImage?.url ?
+                                                                    <img src={curMV.singleImage?.url} alt="Event's Image"/>
+                                                                    :
+                                                                    <img src={`${import.meta.env.VITE_API_KEY}/${curMV.singleImage.path}`} alt="Event's Image"/>
+                                                                }
                                                             </div>
                                                             <div className="sidePostCont">
                                                                 <NavLink to={`/events/${curMV.title.replaceAll(" ", "-")}`}>

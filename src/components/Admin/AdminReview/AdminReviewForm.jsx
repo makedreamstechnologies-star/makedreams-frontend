@@ -12,7 +12,7 @@ const AdminReviewForm = ({ adminReviewForm, showForm, toggleForm, reviewEdit, se
             id : updateData._id || "",
             reviewBy : updateData.reviewBy || "",
             reviewText : updateData.reviewText || "",
-            profileImage : updateData.profileImageData && updateData.profileImageData.url ? {
+            profileImage : updateData.profileImageData ? {
                 name: updateData.profileImageData?.filename || "",
                 path: updateData.profileImageData?.path || "",
                 url: updateData.profileImageData?.url || "",
@@ -26,6 +26,9 @@ const AdminReviewForm = ({ adminReviewForm, showForm, toggleForm, reviewEdit, se
         reviewText: "",
         profileImage: ""
     });
+
+    console.log("updateData: ", updateData);
+    console.log("initialValues: ", initialValues);
 
     const resetAll = () => {
         setReviewEdit(false);

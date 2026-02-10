@@ -12,7 +12,7 @@ const AdminMemberForm = ({ adminMemForm, showForm, toggleForm, memEdit, setMemEd
             id : updateData._id || "",
             name : updateData.name || "",
             designation : updateData.designation || "",
-            profileImage : updateData.profileImageData && updateData.profileImageData.url ? {
+            profileImage : updateData.profileImageData ? {
                 name: updateData.profileImageData.filename,
                 path: updateData.profileImageData.path,
                 url: updateData.profileImageData.url,

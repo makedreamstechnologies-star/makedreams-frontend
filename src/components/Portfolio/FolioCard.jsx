@@ -47,7 +47,11 @@ export default function FolioCard({ curProj, animate }) {
             >
                 {curProj.logo ? (
                     <div className="p-3 bg-white">
-                        <img src={curProj.logo.url} alt="Project title" loading="lazy"/>
+                        {curProj.logo?.url ?
+                            <img src={curProj.logo.url} alt={curProj.logo?.filename || "Project image"}  loading="lazy"/>
+                            :
+                            <img src={`${import.meta.env.VITE_API_KEY}/${curProj.logo.path}`} alt={curProj.logo?.filename || "Project image"}  loading="lazy"/>
+                        }
                     </div>
                 ) : (
                     <div className="p-3 defaultImg">

@@ -169,8 +169,11 @@ export default function EventSingle() {
                                             {event.video && event.video !== null &&
                                                 <div className="d-flex justify-content-center align-items-center">
                                                     <video controls className="mt-5">
-                                                        <source src={event.video.url} type="video/mp4"/>
-                                                        {/* <source src={`${import.meta.env.VITE_API_KEY}/api/events/video/${event._id}`} type="video/mp4"/> */}
+                                                        {event.video?.url ?
+                                                            <source src={event.video.url} type="video/mp4"/>
+                                                            :
+                                                            <source src={`${import.meta.env.VITE_API_KEY}/${event.video.path}`} type="video/mp4"/>
+                                                        }
                                                         Your browser does not support the video.
                                                     </video>
                                                 </div>

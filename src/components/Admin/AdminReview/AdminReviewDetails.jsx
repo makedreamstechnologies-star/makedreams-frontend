@@ -162,7 +162,14 @@ export default function AdminReviewDetails() {
                 _id,
                 reviewBy,
                 reviewText,
-                profileImage: <div className="clientTestiImg2"><img src={profileImage.url} alt={profileImage?.filename || 'Blog image'} className="mb-3"/></div>,
+                profileImage: 
+                <div className="clientTestiImg2">
+                    {profileImage?.url ?
+                        <img src={profileImage.url} alt={profileImage?.filename || `Reviewer's image`} className="mb-3"/>
+                        :
+                        <img src={`${import.meta.env.VITE_API_KEY}/${profileImage.path}`} alt={profileImage?.filename || `Reviewer's image`} className="mb-3"/>
+                    }
+                </div>,
                 profileImageData: {
                     url: profileImage?.url || "",
                     path: profileImage?.path || "",

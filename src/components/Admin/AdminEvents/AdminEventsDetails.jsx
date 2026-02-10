@@ -199,7 +199,10 @@ export default function AdminEventsDetails() {
                 },
                 title,
                 description,
-                singleImage: <img src={singleImage?.url} alt={singleImage?.filename || `Event's image`} style={{height: "100px", width: "150px"}}/>,
+                singleImage: singleImage?.url ?
+                    <img src={singleImage?.url} alt={singleImage?.filename || `Event's image`} style={{height: "100px", width: "150px"}}/>
+                    :
+                    <img src={`${import.meta.env.VITE_API_KEY}/${singleImage?.path}`} alt={singleImage?.filename || `Event's image`} style={{height: "100px", width: "150px"}}/>,
                 singleImageData: {
                     url: singleImage?.url || "",
                     path: singleImage?.path || "",
@@ -211,8 +214,8 @@ export default function AdminEventsDetails() {
                     filename: curImg?.filename || "No image",
                 })),
                 videoData: {
-                    url: video ? video?.url : null,
-                    path: video ? video?.path : null,
+                    url: video?.url || "",
+                    path: video?.path || "",
                     filename: video?.filename || "No video",
                 },
             }));
@@ -224,10 +227,14 @@ export default function AdminEventsDetails() {
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.Title}</p>
             <p className="mb-1"><strong>Category:</strong> {row.category.label}</p>
-            {row.singleImageData?.url &&
+            {row.singleImageData &&
                 <>
-                    <p className="mb-1"><strong>Cover Image:</strong> </p>
-                    <img src={row.singleImageData.url} alt={row.singleImageData?.filename || 'Event image'} className="admin-desc-img mb-3"/>
+                    <p className="mb-1"><strong>Posted image:</strong> </p>
+                    {row.singleImageData?.url ?
+                        <img src={row.singleImageData.url} alt={row.singleImageData?.filename || `Event's image`} className="mb-3 admin-desc-img"/>
+                        :
+                        <img src={`${import.meta.env.VITE_API_KEY}/${row.singleImageData.path}`} alt={row.singleImageData?.filename || `Event's image`} className="mb-3 admin-desc-img"/>
+                    }
                 </>
             }
             {row.multipleImagesData.length !== 0 &&
@@ -237,7 +244,11 @@ export default function AdminEventsDetails() {
                         return (
                             <React.Fragment key={index}>
                                 {index > 0 && <> , </>}
-                                <img src={curImg.url} alt={curImg?.filename || `Portfolio image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                                {curImg?.url ?
+                                    <img src={curImg?.url} alt={curImg?.filename || `Event image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                                    :
+                                    <img src={`${import.meta.env.VITE_API_KEY}/${curImg.path}`} alt={curImg?.filename || `Event image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                                }
                             </React.Fragment>
                         )
                     })}
@@ -308,7 +319,6 @@ export default function AdminEventsDetails() {
         }
         <AdminEventComments areAllDeleted={areAllDeleted}/>
         <AdminEveCategory categoryList={categoryList} setCategoryList={setCategoryList} fetchCategories={fetchCategories} loadingEveCate={loadingEveCate}/>
-        {/* <AdminEventCatWrapper adminEveForm={adminEveForm} showForm={showForm} toggleForm={toggleForm} eveEdit={eveEdit} setEveEdit={setEveEdit} eveUpdating={eveUpdating} setEveUpdating={setEveUpdating} eveSending={eveSending} setEveSending={setEveSending} addEveData={addEveData} updateEveData={updateEveData} updateData={memoizedUpdateData} setUpdateData={setUpdateData}/> */}
     </>
   )
 };

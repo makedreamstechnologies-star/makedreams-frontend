@@ -222,9 +222,7 @@ export default function AdminBlogDetails() {
                 blog_image: {
                     url: blog_image?.url || "",
                     path: blog_image?.path || "",
-                    // url: `${import.meta.env.VITE_API_KEY}/api/blog/image/${_id}` || "",
-                    // contentType: blog_image?.contentType || "No contentType",
-                    filename: blog_image?.filename || "No filename",
+                    filename: blog_image?.filename || "No image",
                 },
                 status,
             }));
@@ -247,14 +245,22 @@ export default function AdminBlogDetails() {
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
             <p className="mb-1"><strong>Blog By:</strong> {row.full_name}</p>
-            {/* <p className="mb-1"><strong>Posted image:</strong> </p> */}
-            {row.blog_image?.url &&
+            {row.blog_image &&
+                <>
+                    <p className="mb-1"><strong>Posted image:</strong> </p>
+                    {row.blog_image?.url ?
+                        <img src={row.blog_image.url} alt={row.blog_image?.filename || "Blog image"} className="mb-3 admin-desc-img"/>
+                        :
+                        <img src={`${import.meta.env.VITE_API_KEY}/${row.blog_image.path}`} alt={row.blog_image?.filename || "Blog image"} className="mb-3 admin-desc-img"/>
+                    }
+                </>
+            }
+            {/* {row.blog_image?.url &&
                 <>
                     <p className="mb-1"><strong>Posted image:</strong> </p>
                     <img src={row.blog_image.url} alt={row.blog_image?.filename || 'Blog image'} className="mb-3 admin-desc-img"/>
                 </>
-            }
-            {/* {row.blog_image.contentType !== "No contentType" && <img src={row.blog_image.url} alt={row.blog_image?.filename || 'Blog image'} className="mb-3 admin-desc-img"/>} */}
+            } */}
             <p className="mb-1"><strong>Summary:</strong> {row.summary}</p>
             <p className="mb-1"><strong>Description:</strong> </p>
             <div className="postPage">
@@ -311,16 +317,9 @@ export default function AdminBlogDetails() {
                     </div>
                     // </section>
                 }
-                {/* <section className="blogSidebarArea commonSection">
-                    <div className="singleTesti text-center">
-                        <button type="submit" className="add-button" onClick={handleAddBlogForm}>Add Blog</button>
-                    </div>
-                </section> */}
             </>
         }
         <AdminBlogComments areAllDeleted={areAllDeleted}/>
-        {/* {showForm && */}
-        {/* } */}
     </>
   )
 };

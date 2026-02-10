@@ -52,15 +52,14 @@ export default function Member() {
                                                 <FadeInUp delay={0.3 + (index % 4) * 0.05}>
                                                     <div className="sinlgeTeam">
                                                         <div className="profileImg">
-                                                            {/* {curMem.profileImage.url ? } */}
                                                             {curMem.profileImage ?
-                                                                <img src={curMem.profileImage?.url} width="262" height="262" alt="Member's Image"/>
+                                                                curMem.profileImage?.url ?
+                                                                    <img src={curMem.profileImage.url} width="262" height="262" alt="Member's image"/>
+                                                                    :
+                                                                    <img src={`${import.meta.env.VITE_API_KEY}/${curMem.profileImage.path}`} width="262" height="262" alt="Member's image"/>
                                                               :
                                                                 <img src="/images/about/dummy_male.webp" width="262" height="262" alt=""/>
                                                             }
-                                                            {/* {curMem.profileImage &&
-                                                                <img src={curMem.profileImage?.url} width="262" height="262" alt="" loading="lazy"/>
-                                                            } */}
                                                         </div>
                                                         <div className="teamDetails">
                                                             <h3>{curMem.name.split(" ")[0]}</h3>

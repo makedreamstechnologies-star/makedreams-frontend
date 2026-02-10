@@ -192,10 +192,14 @@ export default function AdminCSDetails() {
     const expandableRow = useCallback((row)=>(
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
-            {row.csImageData?.url &&
+            {row.csImageData &&
                 <>
                     <p className="mb-1"><strong>Posted image:</strong> </p>
-                    <img src={row.csImageData.url} alt={row.csImageData?.filename || 'Csfolio image'} className="mb-3 admin-desc-img"/>
+                    {row.csImageData?.url ?
+                        <img src={row.csImageData.url} alt={row.csImageData?.filename || "Case Study image"} className="mb-3 admin-desc-img"/>
+                        :
+                        <img src={`${import.meta.env.VITE_API_KEY}/${row.csImageData.path}`} alt={row.csImageData?.filename || "Case Study image"} className="mb-3 admin-desc-img"/>
+                    }
                 </>
             }
             <p className="mb-1"><strong>Description:</strong> </p>

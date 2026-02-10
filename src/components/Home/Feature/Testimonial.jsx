@@ -59,27 +59,10 @@ export default function Testimonial() {
                                                 <div className="quote ps-3 pe-3 mb-5">
                                                     <p className="quotation">{curReview.reviewText}</p>
                                                     <div className="clientTestiImg">
-                                                    {/* {curReview.profileImage === undefined ? (
-                                                        <img src="/images/home/testi.jpg" alt="" />
-                                                    ) : (
-                                                        <img
-                                                        src={curReview.profileImage.url}
-                                                        alt={
-                                                            curReview.profileImageData?.filename ||
-                                                            "Client Image"
-                                                        }
-                                                        loading="lazy"
-                                                        />
-                                                    )} */}
-                                                    {curReview.profileImage &&
-                                                        <img
-                                                            src={curReview.profileImage.url}
-                                                            alt={
-                                                                curReview.profileImageData?.filename ||
-                                                                "Client Image"
-                                                            }
-                                                            loading="lazy"
-                                                        />
+                                                    {curReview.profileImage?.url ?
+                                                        <img src={curReview.profileImage.url} alt={curReview.profileImage?.filename || "Client Image"}/>
+                                                        :
+                                                        <img src={`${import.meta.env.VITE_API_KEY}/${curReview.profileImage.path}`} alt={curReview.profileImage?.filename || "Client Image"}/>
                                                     }
                                                     </div>
                                                     <p className="name">
@@ -95,44 +78,6 @@ export default function Testimonial() {
                         </div>
                     </div>
                 </div>
-
-                {/* <div id="blogCarousel" className="carousel slide" data-ride="carousel">
-                    <ol className="carousel-indicators">
-                        {review && review.length !== 1 && review.map((curReview, index)=>{
-                            return (
-                                <li key={index} data-target="#blogCarousel" data-slide-to={`${index}`} className={`${index === 0 && "active"}`}></li>
-                            )
-                        })}
-                    </ol>
-                    <div className="testimonialFirstHome">
-                        <div className="container">
-                            <div className="row">
-                                <div className="col-lg-10 col-lg-offset-1 col-sm-offset-1 col-sm-10 col-xs-12 text-center">
-                                    <div className="singleTesti">
-                                        <h2>What Our <img className="testiImg" src="images/MAKEDREAMSlogo.webp" alt=""/> <span>Happy Clients Say</span></h2>
-                                    </div>
-                                    <div className="carousel-inner" role="listbox">
-                                        { review && review.map((curReview, index)=>{
-                                                const name = curReview.reviewBy.split(" ");
-                                                return (
-                                                    <div className={`item ${index === 0 && "active" }`} key={index}>
-                                                        <div className="quote ps-3 pe-3">
-                                                            <p className="quotation">{curReview.reviewText}</p>
-                                                            <div className="clientTestiImg">
-                                                                {curReview.profileImage === undefined ? <img src="/images/home/testi.jpg" alt=""/> : <img src={`${import.meta.env.VITE_API_KEY}/api/review/image/${curReview._id}`} alt={curReview.profileImageData?.filename || 'Blog image'}/>}
-                                                            </div>
-                                                            <p className="name mb-2">-  <span>{name[0]}</span> {name[1]}  -</p>
-                                                        </div>
-                                                    </div>
-                                                )
-                                            })
-                                        }
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> */}
             </FadeInUp>
         }
     </>

@@ -200,7 +200,14 @@ export default function AdminPortfolioDetails() {
                 url,
                 summary,
                 description,
-                logo: <div className="clientTestiImg3"><img src={logo?.url} alt={logo?.filename || 'Project logo'} className="mb-3"/></div>,
+                logo: logo?.url ?
+                    <div className="clientTestiImg3">
+                        <img src={logo.url} alt={logo?.filename || `Portfolio's logo`} className="mb-3"/>
+                    </div>
+                    :
+                    <div className="clientTestiImg3">
+                        <img src={`${import.meta.env.VITE_API_KEY}/${logo?.path}`} alt={logo?.filename || `Portfolio's logo`} className="mb-3"/>
+                    </div>,
                 logoData: {
                     url: logo?.url || "",
                     path: logo?.path || "",
@@ -224,10 +231,14 @@ export default function AdminPortfolioDetails() {
     const expandableRow = useCallback((row)=>(
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
-            {row.singleImageData?.url &&
+            {row.singleImageData &&
                 <>
                     <p className="mb-1"><strong>Cover Image:</strong> </p>
-                    <img src={row.singleImageData.url} alt={row.singleImageData?.filename || 'Portfolio image'} className="admin-desc-img mb-3"/>
+                    {row.singleImageData?.url ?
+                        <img src={row.singleImageData.url} alt={row.singleImageData?.filename || `Portfolio's image`} className="mb-3 admin-desc-img"/>
+                        :
+                        <img src={`${import.meta.env.VITE_API_KEY}/${row.singleImageData.path}`} alt={row.singleImageData?.filename || `Portfolio's image`} className="mb-3 admin-desc-img"/>
+                    }
                 </>
             }
             <p className="mb-1"><strong>Services Used:</strong> {row.service.map((curService, index) => (
@@ -244,13 +255,17 @@ export default function AdminPortfolioDetails() {
                         return (
                             <React.Fragment key={index}>
                                 {index > 0 && <> , </>}
-                                <img src={curImg.url} alt={curImg?.filename || `Portfolio image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                                {curImg?.url ?
+                                    <img src={curImg?.url} alt={curImg?.filename || `Portfolio image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                                    :
+                                    <img src={`${import.meta.env.VITE_API_KEY}/${curImg.path}`} alt={curImg?.filename || `Portfolio image number ${index + 1}`} className="admin-desc-mul-img mb-3"/>
+                                }
                             </React.Fragment>
                         )
                     })}
                 </div>
             }
-            <a href={row.url} target="_blank" className="mb-3">View Project</a>
+            {row.url &&<a href={row.url} target="_blank" className="mb-3">View Project</a>}
             <p><strong>Description:</strong> </p>
             {row.description[0] === "<" ?
                 <div className="folioItemDesc">

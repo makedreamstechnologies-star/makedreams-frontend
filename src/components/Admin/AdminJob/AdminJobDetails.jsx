@@ -158,7 +158,13 @@ export default function AdminJobDetails() {
         <div className="p-2">
             <p className="mb-1"><strong>Title:</strong> {row.title}</p>
             <p className="mb-1"><strong>For Position:</strong> {row.position}</p>
-            <p className="mb-1"><strong>Description:</strong> {row.description}</p>
+            {row.description[0] === "<" ?
+                <div className="folioItemDesc">
+                    <div dangerouslySetInnerHTML={{ __html: row.description }} />
+                </div>
+              :
+                <p className="mb-3">{row.description}</p>
+            }
         </div>
     ), []);
 

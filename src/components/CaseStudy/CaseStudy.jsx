@@ -67,11 +67,10 @@ export default function CaseStudy() {
                                                 <div className="csCotent">
                                                     <NavLink to={`/case-studies/${curCS.title.replaceAll(" ", "-")}`}>
                                                         <div className="postThumb">
-                                                            {/* {curCS.csImage === null ? */}
-                                                            {curCS.csImage &&
-                                                            //     <img src="/images/blogGrid/thumb2.jpg" width="555" height="370" alt=""/>
-                                                            //   :
+                                                            {curCS.csImage?.url ?
                                                                 <img src={curCS.csImage.url} width="555" height="370" alt={curCS.csImage?.filename || `Case Study's Image`}/>
+                                                                :
+                                                                <img src={`${import.meta.env.VITE_API_KEY}/${curCS.csImage.path}`} width="555" height="370" alt={curCS.csImage?.filename || `Case Study's Image`}/>
                                                             }
                                                             <div className="postDate caseDate">
                                                                 <h1>{curCS.createdDate}</h1>
@@ -82,18 +81,6 @@ export default function CaseStudy() {
                                                     <div className="postContent">
                                                         <h3><NavLink to={`/case-studies/${curCS.title.replaceAll(" ", "-")}`}>{curCS.title}</NavLink></h3>
                                                         {curCS.summary.length > 180 ? <p className="">{curCS.summary.substring(0, 181)}...</p> : <p className="">{curCS.summary}</p>}
-                                                        {/* <p>{curCS.summary}</p> */}
-                                                        {/* <div className="postMeta">
-                                                            <div className="metaLeft pull-left">
-                                                                <i className="icon-user3"></i>
-                                                                <span>by</span>
-                                                                <NavLink to="/member">{curCS.name}</NavLink>
-                                                            </div>
-                                                            <div className="metaRight pull-right">
-                                                                <p><i className="icon-heart4"></i><span>7</span></p>
-                                                            </div>
-                                                            <div className="clearfix"></div>
-                                                        </div> */}
                                                     </div>
                                                 </div>
                                             </ZoomIn>

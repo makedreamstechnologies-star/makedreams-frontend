@@ -50,8 +50,11 @@ export default function CSSingle() {
                                 <div className="col-lg-8 col-sm-8 col-xs-12">
                                     <FadeInUp delay={0.4}>
                                         <div className="blogPostThumb">
-                                            {cs.csImage && <img src={cs.csImage.url} width="740" height="493" alt={cs.csImage?.filename || 'Case Study image'} />}
-                                            {/* {cs.csImage && <img src={`${import.meta.env.VITE_API_KEY}/api/caseStudy/image/${cs._id}`} width="740" height="493" alt={cs.csImage?.filename || 'Case Study image'} />} */}
+                                            {cs.csImage?.url ?
+                                                <img src={cs.csImage.url} width="740" height="493" alt={cs.csImage?.filename || `Case Study's Image`}/>
+                                                :
+                                                <img src={`${import.meta.env.VITE_API_KEY}/${cs.csImage.path}`} width="740" height="493" alt={cs.csImage?.filename || `Case Study's Image`}/>
+                                            }
                                         </div>
                                     </FadeInUp>
                                 </div>

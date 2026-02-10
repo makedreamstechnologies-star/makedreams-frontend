@@ -10,11 +10,9 @@ import { useCallback } from 'react';
 export default function BlogGrid() {
 
     const blogCount = 4;
-    // const [blog, setBlog] = useState([]);
     const [allBlogs, setAllBlogs] = useState([]);
     const [visibleCount, setVisibleCount] = useState(blogCount);
     const [blogLoading, setBlogLoading] = useState(true);
-    // const [load, setLoad] = useState(false);
     const navigate = useNavigate();
 
     //Getting the Blog Details
@@ -22,7 +20,6 @@ export default function BlogGrid() {
         try {
             const res = await getBlog();
             setAllBlogs(res.data);
-            // setBlog(res.data.slice(0, 6));
         } catch (error) {
             console.error(error);
         } finally {
@@ -36,22 +33,8 @@ export default function BlogGrid() {
 
     const visibleBlog = allBlogs.slice(0, visibleCount);
 
-    // Load more data
-    // const loadMoreData = (load)=>{
-    //     if (load) {
-    //         setBlog(prev => [...prev, ...allBlogs.slice(6)]);
-    //     } else {
-    //         setBlog(allBlogs.slice(0, 6));
-    //     }
-    // };
-
-    // useEffect(()=>{
-    //     loadMoreData(load);
-    // }, [load]);
-
     const handleLoadMore = ()=>{
         setVisibleCount(prev => prev + blogCount);
-        // setLoad(prev => !prev);
     }
 
   return (
@@ -62,9 +45,6 @@ export default function BlogGrid() {
             <section className="blogGridArea commonSection">
                 <div className="container">
                     <div className="row">
-                        {/* {blog && blog.length !==0 ?
-                            <>
-                                { blog && blog.map(({_id, title, full_name, summary, createdDate, createdMonth, blog_image, commentsCount}, index)=>{ */}
                         {visibleBlog && visibleBlog.length !==0 ?
                             <>
                                 { visibleBlog && visibleBlog.map(({_id, title, full_name, summary, createdDate, createdMonth, blog_image, commentsCount}, index)=>{
@@ -74,14 +54,11 @@ export default function BlogGrid() {
                                                 <div className="blogCotent">
                                                     <NavLink to={`/blogs/${title.replaceAll(" ", "-")}`}>
                                                         <div className="postThumb">
-                                                            {blog_image &&
-                                                                <img src={blog_image.url} width="555" height="370" alt={blog_image?.filename || 'Blog image'} loading="lazy"/>
-                                                            }
-                                                            {/* {blog_image.url[0] === "h" ?
-                                                                <img src={blog_image.url} width="555" height="370" alt={blog_image?.filename || 'Blog image'} loading="lazy"/>
+                                                            {blog_image?.url ?
+                                                                <img src={blog_image.url} width="555" height="370" alt={blog_image?.filename || "Blog image"}/>
                                                                 :
-                                                                <img src={`${import.meta.env.VITE_API_KEY}${blog_image.url}`} width="555" height="370" alt={blog_image?.filename || 'Blog image'} loading="lazy"/>
-                                                            } */}
+                                                                <img src={`${import.meta.env.VITE_API_KEY}/${blog_image.path}`} width="555" height="370" alt={blog_image?.filename || "Blog image"}/>
+                                                            }
                                                             <div className="postDate">
                                                                 <h1>{createdDate}</h1>
                                                                 <p>{createdMonth}</p>
@@ -108,9 +85,6 @@ export default function BlogGrid() {
                                                                 <span>by</span>
                                                                 <NavLink to="/team">{full_name}</NavLink>
                                                             </div>
-                                                            {/* <div className="metaRight pull-right">
-                                                                <p><i className="icon-heart4"></i><span>7</span></p>
-                                                            </div> */}
                                                             <div className="clearfix"></div>
                                                         </div>
                                                     </div>
@@ -125,11 +99,6 @@ export default function BlogGrid() {
                                         <button className="defaultButton" onClick={handleLoadMore}>Load More</button>
                                     </div>
                                 }
-                                {/* {allBlogs.length > 6 &&
-                                    <div className="col-lg-12 text-center">
-                                        <a className="defaultButton" onClick={handleLoadMore}>{load ? "Load Less" : "Load More"}</a>
-                                    </div>
-                                } */}
                             </>
                           :
                             <FadeInUp>

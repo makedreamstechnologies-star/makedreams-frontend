@@ -3,7 +3,7 @@ import { loadScripts, unloadScripts } from '../../utils/loadScripts';
 import { NavLink } from 'react-router-dom';
 // import Loader from '../Loader/Loader';
 
-export default function Slider() {
+export default function Slider({ handleOnServicesClick }) {
 
     const [firstLoad, setFirstLoad] = useState(true);
     const isMobile = window.innerWidth <= 991;
@@ -153,6 +153,7 @@ export default function Slider() {
                 shadow: 0,
                 fullWidth: "on",
                 fullScreen: "on",
+                // fullScreenOffset: "-40px",
                 // initialFadeIn: 0
                 });
                 revs.bind("revolution.slide.onchange", function (e, data) {
@@ -327,7 +328,8 @@ export default function Slider() {
                 </li>
                 <li data-transition="slotslide-horizontal" data-slotamount="7" data-masterspeed="1000">
                     {/* <div className="slideOverlay"></div> */}
-                    <img src="/images/home1/slider_1.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    <img src="/images/home1/slider_5.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    {/* <img src="/images/home1/slider_1.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/> */}
                     <div className="tp-caption lightgrey_divider lft fadeout"
                             data-x="left"
                             data-y="235"
@@ -360,7 +362,7 @@ export default function Slider() {
                             data-speed="1400"
                             data-start="1300"
                             data-easing="Power4.easeOut">
-                        <NavLink to="#" className="sliderBtn"><i className="icon-bulb"></i><span>Explore Apps</span></NavLink>
+                        <NavLink to="/portfolio" className="sliderBtn"><i className="icon-bulb"></i><span>Explore Apps</span></NavLink>
                     </div>
                     <div className="tp-caption lightgrey_divider lft resFix fadeout"
                             data-x="right"
@@ -377,7 +379,8 @@ export default function Slider() {
                 {/* <li data-transition="boxfade" data-slotamount="7" data-masterspeed="1000"> */}
                 <li data-transition="boxslide" data-slotamount="7" data-masterspeed="1000">
                     {/* <div className="slideOverlay"></div> */}
-                    <img src="/images/home1/slider_4.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    <img src="/images/home1/slider5.png" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/>
+                    {/* <img src="/images/home1/slider_4.webp" alt="slidebg1" data-bgfit="cover" data-bgposition="left top" data-bgrepeat="no-repeat" fetchPriority="low" loading="lazy"/> */}
                     <div className="tp-caption lightgrey_divider lft fadeout"
                             data-x="left"
                             data-y="235"
@@ -410,7 +413,7 @@ export default function Slider() {
                             data-speed="1400"
                             data-start="1300"
                             data-easing="Power4.easeOut">
-                        <NavLink to="#" className="sliderBtn"><i className="icon-bulb"></i><span>Our Services</span></NavLink>
+                        <NavLink to="#" onClick={handleOnServicesClick} className="sliderBtn"><i className="icon-bulb"></i><span>Our Services</span></NavLink>
                     </div>
                     <div className="tp-caption lightgrey_divider lft resFix fadeout"
                             data-x="right"

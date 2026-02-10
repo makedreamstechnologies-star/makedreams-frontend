@@ -77,7 +77,7 @@ const AdminJobForm = ({ adminJobForm, showForm, toggleForm, jobEdit, setJobEdit,
                     <div className="col-lg-8 col-lg-offset-2 col-sm-12 col-xs-12 text-center">
                         <div className="contactForm">
                             <h1 ref={formTop}>{jobEdit ? "Update" : "Add"} <span>Job</span></h1>
-                            <form onSubmit={handleSubmit} id="" autoComplete="off">
+                            <form onSubmit={handleSubmit} autoComplete="off">
                                 <div className="adminContactDiv">
                                     <input className={`required ${errors.title && touched.title ? "border-danger": ""} mb-3`} type="text" placeholder="Title" name="title" value={values.title} onChange={handleChange} onBlur={handleBlur}/>
 

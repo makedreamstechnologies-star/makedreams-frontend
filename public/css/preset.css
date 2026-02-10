@@ -72,7 +72,8 @@ button{
 }
 /************** Commmon Content Style ********************/
 .commonSection{
-    padding: 90px 0 50px;
+    padding: 70px 0 50px;
+    /* padding: 90px 0 50px; */
     /* padding: 116px 0 118px; */
     position: relative;
     background: #FFF;

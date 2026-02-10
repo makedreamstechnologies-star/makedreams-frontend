@@ -26,7 +26,6 @@ export default function Careers() {
     }, []);
 
     let isSingleJob = job && Object.keys(job).length === 1;
-    const fieldList = [];
 
     const handleApply = (position)=>{
         setInitialValues({
@@ -43,10 +42,6 @@ export default function Careers() {
     // For Scrolling directly to Apply Form
     const jobOpenings = useRef(null);
     const scrollToSection = (ref)=>{
-        // window.scrollTo({
-        //     top: ref.current.offsetTop,
-        //     behavior: 'smooth'
-        // })
         const element = ref.current;
         if (element) {
             const yOffset = window.innerWidth < 991 ? -100 : -90;
@@ -56,7 +51,6 @@ export default function Careers() {
     };
 
     const handleReadMore = (index)=>{
-        // setReadMore(prev => ({...prev, [index]: !prev[index]}));
         setReadMore(prev => {
             const isClosing = prev[index];
             if (isClosing) {
@@ -95,10 +89,6 @@ export default function Careers() {
                 for (const key in values) {
                     formData.append(key, values[key]);
                 }
-
-                // for (let [key, value] of formData.entries()) {
-                //     console.log(`${key}:`, value);
-                // }
 
                 const res = await postAppl(formData).finally(()=>setSending(false));
                 action.resetForm();
@@ -177,7 +167,6 @@ export default function Careers() {
                             </div>
                         </div>
                     </div>
-                    {/* <section className="contactArea commonSection"> */}
                     <div className="container pt-5">
                         <div className="row">
                             <div className="col-lg-8 col-lg-offset-2 col-sm-12 col-xs-12 text-center">
@@ -185,6 +174,11 @@ export default function Careers() {
                                     <div className="contactForm">
                                         <h1 ref={jobOpenings}>Apply <span>Now</span></h1>
                                         <form onSubmit={handleSubmit} className="jobOpening_form" encType="multipart/form-data">
+                                            <label className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} custom_label2 m-0`} htmlFor="it_related">
+                                                Is your field of study or experience related to Computer Science or a similar technical field?
+                                                <input className="m-auto me-2 ms-3" type="checkbox" name="it_related" checked={values.it_related} onChange={handleChange} onBlur={handleBlur} id="it_related"/>
+                                            </label>
+
                                             <input className={`required ${errors.full_name && touched.full_name ? "border-danger": ""} m-0`} type="text" placeholder="Full name" name="full_name" value={values.full_name} onChange={handleChange} onBlur={handleBlur}/>
                                             {errors.full_name && touched.full_name && errors.full_name !== "Required" ? <p className="text-danger admin-form-error">{errors.full_name}</p> : ""}
 
@@ -194,23 +188,6 @@ export default function Careers() {
 
                                             <input className={`required ${errors.phone_number && touched.phone_number ? "border-danger": ""} m-0`} type="text" placeholder="Phone Number" name="phone_number" value={values.phone_number} onChange={handleChange} onBlur={handleBlur}/>
                                             {errors.phone_number && touched.phone_number && errors.phone_number !== "Required" ? <p className="text-danger admin-form-error">{errors.phone_number}</p> : ""}
-
-                                            <label className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} custom_label2 m-0`} htmlFor="it_related">
-                                                Is your field of study or experience related to Computer Science or a similar technical field?
-                                                <input className="m-auto me-2 ms-3" type="checkbox" name="it_related" checked={values.it_related} onChange={handleChange} onBlur={handleBlur} id="it_related"/>
-                                            </label>
-
-                                            {/* <input className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} m-0`} type="text" placeholder="Phone Number" name="it_related" value={values.it_related} onChange={handleChange} onBlur={handleBlur}/> */}
-
-                                            {/* <select className={`required ${errors.it_related && touched.it_related ? "border-danger": ""} mb-3 select_form`} type="text" id="category" name="category" value={values.it_related} onChange={handleChange} onBlur={handleBlur}>
-                                                <option value="" disabled>-- Select Your Field--</option>
-                                                { it_fieldList && it_fieldList.map((curFieldItem, index)=>{
-                                                        return(
-                                                            <option key={index} value={curFieldItem.key} className="admin-option">{curFieldItem.label}</option>
-                                                        )
-                                                    })
-                                                }
-                                            </select> */}
 
                                             <select className={`required ${errors.position && touched.position ? "border-danger": ""} select_form m-0`} type="text" id="position" name="position" value={values.position} onChange={handleChange} onBlur={handleBlur}>
                                                 <option value="" disabled>-- Select Position--</option>

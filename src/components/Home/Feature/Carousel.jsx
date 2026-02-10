@@ -8,23 +8,6 @@ import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
 import FadeInUp from '../../animations/FadeInUp';
 
-function StableHeight({ children }) {
-    const ref = useRef(null);
-    const [height, setHeight] = useState(null);
-
-    useEffect(() => {
-        if (ref.current && !height) {
-        setHeight(ref.current.offsetHeight);
-        }
-    }, [height]);
-
-    return (
-        <div style={{ minHeight: height }} ref={ref}>
-        {children}
-        </div>
-    );
-}
-
 export default function Carousel() {
 
     const [portfolio, setPortfolio] = useState([]);
@@ -48,7 +31,6 @@ export default function Carousel() {
 
   return (
     <>
-        <StableHeight>
         {portLoading ?
             <Loader2 background="transparent" after={false}/>
           :
@@ -123,7 +105,6 @@ export default function Carousel() {
                 </div>
             // </section>
         }
-        </StableHeight>
     </>
   )
 }

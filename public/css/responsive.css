@@ -800,9 +800,9 @@
         position: relative;
         top: -143px;
     }
-    .portfolioArea.commonSection {
+    /* .portfolioArea.commonSection {
         padding-bottom: 0;
-    }
+    } */
     .marquee {
         width: 280px;
     }

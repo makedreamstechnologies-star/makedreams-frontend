@@ -201,51 +201,45 @@ const AdminBlogComments = ({ areAllDeleted }) => {
           :
             <>
                 {items && items.length !== 0 && !areAllDeleted ?
-                    // <section className="blogSidebarArea commonSection">
-                        // <div className="container">
-                        <div className="sub-container">
-                            <div className="singleTesti text-center mb-5">
-                                <h2>Comments</h2>
-                            </div>
-                            <FilterableTable
-                                data={items}
-                                columns={columns}
-                                defaultItemsPerPage={5}
-                                actions={actions}
-                                expandableRow={expandableRow}
-                            />
-                            { items.length === 1 ? null
-                              :
-                                <details className="details mt-3">
-                                    <summary className="btn btn-danger fw-semibold cursor-pointer">Bulk comment actions</summary>
-                                    {blogs.map((curBlog, index) =>
-                                        curBlog.comments.length > 0 && (
-                                            <div className="bulk-action-bar d-flex justify-content-between align-items-center mt-3 mb-3" key={index}>
-                                                <span className="text-danger fw-semibold">
-                                                    Delete all comments from "{curBlog.title}" blog.
-                                                </span>
-                                                <button
-                                                    className="btn btn-danger btn-sm"
-                                                    onClick={() => handleDeleteAllComment(curBlog._id)}
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        )
-                                    )}
-                                </details>
-                            }
+                    <div className="sub-container">
+                        <div className="singleTesti text-center mb-5">
+                            <h2>Comments</h2>
                         </div>
-                        // </div>
-                    // </section>
+                        <FilterableTable
+                            data={items}
+                            columns={columns}
+                            defaultItemsPerPage={5}
+                            actions={actions}
+                            expandableRow={expandableRow}
+                        />
+                        { items.length === 1 ? null
+                            :
+                            <details className="details mt-3">
+                                <summary className="btn btn-danger fw-semibold cursor-pointer">Bulk comment actions</summary>
+                                {blogs.map((curBlog, index) =>
+                                    curBlog.comments.length > 0 && (
+                                        <div className="bulk-action-bar d-flex justify-content-between align-items-center mt-3 mb-3" key={index}>
+                                            <span className="text-danger fw-semibold">
+                                                Delete all comments from "{curBlog.title}" blog.
+                                            </span>
+                                            <button
+                                                className="btn btn-danger btn-sm"
+                                                onClick={() => handleDeleteAllComment(curBlog._id)}
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    )
+                                )}
+                            </details>
+                        }
+                    </div>
                   :
-                    // <section className="blogSidebarArea commonSection">
                     <div className="sub-container">
                         <div className="singleTesti text-center">
                             <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Comments on Blogs</span></h2>
                         </div>
                     </div>
-                    // </section>
                 }
             </>
         }

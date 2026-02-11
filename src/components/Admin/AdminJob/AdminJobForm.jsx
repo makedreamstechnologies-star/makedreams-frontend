@@ -89,7 +89,9 @@ const AdminJobForm = ({ adminJobForm, showForm, toggleForm, jobEdit, setJobEdit,
                                     <input className={`required ${errors.qualification && touched.qualification ? "border-danger": ""} m-0 mb-3`} type="text" placeholder="Qualification" name="qualification" value={values.qualification} onChange={handleChange} onBlur={handleBlur}/>
                                 </div>
 
-                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description. Use html tags p, ul, li for better styling." name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
+                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
+
+                                <p className="text-dark">Instructions:- Use p, ul, li HTML tags in the description for better styling.</p>
 
                                 <div className="submitButton">
                                     <button disabled={isSubmitting} type="submit">{jobEdit ? `${jobUpdating ? "Updating..." : "Update"}` : `${jobSending ? "Submitting..." : "Submit"}`}</button>

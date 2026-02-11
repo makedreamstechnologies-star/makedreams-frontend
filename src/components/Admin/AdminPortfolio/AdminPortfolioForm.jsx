@@ -202,7 +202,9 @@ const AdminPortfolioForm = ({ adminPortForm, showForm, toggleForm, portEdit, set
 
                                 <input className={`required ${errors.summary && touched.summary ? "border-danger": ""} w-100 me-0 mb-3`} type="text" placeholder="Summary" name="summary" value={values.summary} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
 
-                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description. Use html tags p, ul, li for better styling." name="description" value={values.description} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
+                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
+
+                                <p className="text-dark">Instructions:- Use p, ul, li HTML tags in the description for better styling.</p>
 
                                 {errors.title && touched.title && errors.title !== "Required" ? <p className="text-danger">{errors.title}</p> : ""}
                                 {errors.summary && touched.summary && errors.summary !== "Required" ? <p className="text-danger">{errors.summary}</p> : ""}

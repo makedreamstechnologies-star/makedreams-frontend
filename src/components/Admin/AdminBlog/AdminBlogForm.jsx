@@ -133,7 +133,9 @@ const AdminBlogForm = ({ adminBlogForm, showForm, toggleForm, blogEdit, setBlogE
                                             </label>
                                         </div>
 
-                                        <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description. Use html tags h5, p, ul, li for better styling." name="description" value={values.description} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
+                                        <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur} autoComplete="off"/>
+
+                                        <p className="text-dark">Instructions:- Use h5, p, ul, li HTML tags in the description for better styling.</p>
 
                                         {errors.title && touched.title && errors.title !== "Required" ? <p className="text-danger">{errors.title}</p> : ""}
                                         {errors.full_name && touched.full_name && errors.full_name !== "Required" ? <p className="text-danger">{errors.full_name}</p> : ""}

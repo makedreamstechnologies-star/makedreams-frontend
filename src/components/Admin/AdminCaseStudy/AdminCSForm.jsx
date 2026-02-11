@@ -97,7 +97,10 @@ const AdminCSForm = ({ adminCsForm, showForm, toggleForm, csEdit, setCsEdit, csU
 
                                 <input className={`required ${errors.summary && touched.summary ? "border-danger": ""} w-100 mb-3`} type="text" placeholder="Summary" name="summary" value={values.summary} onChange={handleChange} onBlur={handleBlur}/>
 
-                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description. Use html tags h5, p, ul, li for better styling." name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
+                                <textarea ref={textareaRef} className={`required ${errors.description && touched.description ? "border-danger": ""} m-0`} placeholder="Description" name="description" value={values.description} onChange={handleChange} onBlur={handleBlur}/>
+
+                                <p className="text-dark">Instructions:- Use h5, p, ul, li HTML tags in the description for better styling.</p>
+
                                 {errors.csImage && touched.csImage && errors.csImage !== "Required" ? <p className="text-danger">{errors.csImage}</p> : ""}
 
                                 {errors.title && touched.title && errors.title !== "Required" ? <p className="text-danger">{errors.title}</p> : ""}

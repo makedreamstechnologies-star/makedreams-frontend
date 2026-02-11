@@ -41,9 +41,10 @@ export default function Home() {
         ]);
         setPortfolio(portfolioRes.data.slice(0, 10));
         setReview(reviewRes.data);
-        setLoading(false);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoading(false);
       }
   }
 

@@ -1,6 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { getProject } from '../../../api/databaseApi/portfolioApi';
-import Loader2 from '../../Loader/Loader2';
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -8,45 +6,18 @@ import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
 import FadeInUp from '../../animations/FadeInUp';
 
-export default function Carousel() {
-
-    const [portfolio, setPortfolio] = useState([]);
-    const [portLoading, setPortLoading] = useState(true);
-
-    const fetchPortfolio = async()=>{
-        try {
-            const res = await getProject();
-            const firstTen = res.data.slice(0, 10);
-            setPortfolio(firstTen);
-        } catch (error) {
-            console.error(error);
-        } finally {
-            setPortLoading(false);
-        }
-    }
-
-    useEffect(()=>{
-        fetchPortfolio();
-    }, []);
-
+export default function Carousel({ portfolio }) {
   return (
     <>
-        {portLoading ?
-            <Loader2 background="transparent" after={false}/>
-          :
-            // <section className="memberArea commonSection">
-            portfolio.length !== 0 &&
-            <div className="caroselArea">
-                <div className="container">
-                    <div className="row">
-                        <FadeInUp>
+        {portfolio.length !== 0 &&
+            <FadeInUp>
+                <div className="caroselArea">
+                    <div className="container">
+                        <div className="row">
                             <div className="singleTesti text-center mb-5">
-                                {/* <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/> */}
                                 <h2>Featured <span>Projects</span></h2>
                             </div>
-                        </FadeInUp>
-                        <div className="col-lg-12 col-sm-12 col-xs-12">
-                            <FadeInUp>
+                            <div className="col-lg-12 col-sm-12 col-xs-12">
                                 <Swiper
                                     modules={[Pagination, Autoplay]}
                                     pagination={{ clickable: true }}
@@ -98,12 +69,11 @@ export default function Carousel() {
                                         </SwiperSlide>
                                     ))}
                                 </Swiper>
-                            </FadeInUp>
+                            </div>
                         </div>
                     </div>
                 </div>
-                </div>
-            // </section>
+            </FadeInUp>
         }
     </>
   )

@@ -1,6 +1,3 @@
-import { useEffect, useState } from 'react'
-import { getReview } from '../../../api/databaseApi/reviewApi';
-import Loader2 from '../../Loader/Loader2';
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -8,32 +5,10 @@ import "swiper/css/autoplay";
 import { Pagination, Autoplay } from "swiper/modules";
 import FadeInUp from '../../animations/FadeInUp';
 
-export default function Testimonial() {
-
-    const [reviewLoading, setReviewLoading] = useState(true);
-    const [review, setReview] = useState([]);
-
-    const fetchReview = async()=>{
-        try {
-            const res = await getReview();
-            setReview(res.data);
-        } catch (error) {
-            console.error(error);
-        } finally {
-            setReviewLoading(false);
-        }
-    }
-
-    useEffect(()=>{
-        fetchReview();
-    }, []);
-
+export default function Testimonial({ review }) {
   return (
     <>
-        { reviewLoading ?
-            <Loader2 background="transparent" after={false}/>
-          :
-            review.length !== 0 &&
+        {review.length !== 0 &&
             <FadeInUp>
                 <div className="testimonialFirstHome">
                     <div className="container">

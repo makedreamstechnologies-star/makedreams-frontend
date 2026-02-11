@@ -169,7 +169,7 @@ const FilterableTable = ({
                       })}
                       {actions.length > 0 && (
                         <td>
-                          {/* <div className="d-flex justify-content-center"> */}
+                          <div className="d-flex justify-content-start">
                           {actions.map((action, i) => (
                             <button
                               key={i}
@@ -179,7 +179,7 @@ const FilterableTable = ({
                               {action.label}
                             </button>
                           ))}
-                          {/* </div> */}
+                          </div>
                         </td>
                       )}
                     </tr>

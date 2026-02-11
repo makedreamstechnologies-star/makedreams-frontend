@@ -4,7 +4,7 @@ import BactToTop from '../BactToTop'
 import Breadcrumb from '../Breadcrumb'
 import { title } from '../TitleFunction'
 import FadeInUp from '../animations/FadeInUp'
-import Footer2 from '../layout/Footer2'
+import Footer from '../layout/Footer'
 
 export default function ErrorPage() {
 
@@ -33,7 +33,7 @@ export default function ErrorPage() {
                     </div>
                 </div>
             </section>
-            <Footer2/>
+            <Footer/>
             <BactToTop/>
         </div>
     </>

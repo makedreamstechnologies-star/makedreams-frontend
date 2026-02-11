@@ -240,9 +240,11 @@ const AdminBlogComments = ({ areAllDeleted }) => {
                     // </section>
                   :
                     // <section className="blogSidebarArea commonSection">
+                    <div className="sub-container">
                         <div className="singleTesti text-center">
                             <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Comments on Blogs</span></h2>
                         </div>
+                    </div>
                     // </section>
                 }
             </>

@@ -170,15 +170,15 @@ const FilterableTable = ({
                       {actions.length > 0 && (
                         <td>
                           <div className="d-flex justify-content-start">
-                          {actions.map((action, i) => (
-                            <button
-                              key={i}
-                              className={`btn btn-sm m-2 ms-0 ${action.className || "btn-primary"}`}
-                              onClick={() => action.onClick(row)}
-                            >
-                              {action.label}
-                            </button>
-                          ))}
+                            {actions.map((action, i) => (
+                              <button
+                                key={i}
+                                className={`btn btn-sm m-2 ms-0 ${action.className || "btn-primary"}`}
+                                onClick={() => action.onClick(row)}
+                              >
+                                {action.label}
+                              </button>
+                            ))}
                           </div>
                         </td>
                       )}

@@ -156,7 +156,7 @@ export default function Careers() {
                                                           : null
                                                         }
                                                     </div>
-                                                    <div className="apply">
+                                                    <div className="apply move-bottom">
                                                         <button onClick={()=>handleApply(curJob.position)}>Apply</button>
                                                     </div>
                                                 </div>

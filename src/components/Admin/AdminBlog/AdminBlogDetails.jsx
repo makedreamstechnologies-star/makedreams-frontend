@@ -234,8 +234,7 @@ export default function AdminBlogDetails() {
         status: (row) => {
             return (
                 <td key={row._id}>
-                    <button disabled={statusUpdating} className={`btn btn-${row.status === 1 ? "success" : "secondary"}`} onClick={()=>handleStatus(row._id, row.status)}>{row.status === 1 ? "Active" : "Inactive"}</button>
-                    <p className="d-none">{row.status === 1 ? "Active" : "Inactive"}</p>
+                    <button disabled={statusUpdating} className={`btn btn-sm m-2 ms-0 btn-${row.status === 1 ? "success" : "secondary"}`} onClick={()=>handleStatus(row._id, row.status)}>{row.status === 1 ? "Active" : "Inactive"}</button>
                 </td>
             )
         }

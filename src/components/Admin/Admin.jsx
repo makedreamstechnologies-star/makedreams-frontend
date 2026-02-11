@@ -1,6 +1,5 @@
 import { Outlet } from 'react-router-dom';
 import ScrollToTop from '../ScrollToTop';
-import AdminSubDetails from './AdminSubDetails';
 import BactToTop from '../BactToTop';
 import { updatedTitle } from '../TitleFunction';
 import AdminHeader from './AdminHeader';
@@ -30,7 +29,6 @@ export default function Admin() {
             <section className="blogSidebarArea commonSection">
                 <div className="container">
                     <Outlet/>
-                    <AdminSubDetails/>
                 </div>
             </section>
             <AdminFooter/>

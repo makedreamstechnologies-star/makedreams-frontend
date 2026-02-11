@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Subscribe from "../Subscribe";
+import AdminSubDetails from "./AdminSubDetails";
 
 function isBusinessOpen() {
 
@@ -92,7 +92,7 @@ export default function AdminFooter() {
                     </div>
                     <div className={`col-lg-3 col-sm-6 col-xs-12 ${isMediumScreen ? "mb-5" : ""} ${isMobile ? "text-center" : ""}`}>
                         <div className="footerContent2">
-                            <Subscribe/>
+                            <AdminSubDetails/>
                         </div>
                     </div>
                     <div className="col-lg-12 col-sm-12 col-xs-12 text-center">

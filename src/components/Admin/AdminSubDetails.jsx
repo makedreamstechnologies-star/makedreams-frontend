@@ -22,40 +22,24 @@ export default function AdminSubDetails() {
         fetchSubscribers();
     }, []);
 
-    //Downloading Subscribes emails
-    // const downloadSubEmail = async()=>{
-    //     try {
-    //         const response = await getEmailsSub();
-    //         const url = window.URL.createObjectURL(new Blob([response.data]));
-    //         const link = document.createElement('a');
-    //         link.href = url;
-    //         link.setAttribute('download', 'subscribers.csv');
-    //         document.body.appendChild(link);
-    //         link.click();
-    //         document.body.removeChild(link);
-    //     } catch (error) {
-    //         console.error('Error downloading subscribers emails: ', error);
-    //     }
-    // }
-
   return (
     <>
         {loadingSub ?
             <Loader2 background="transparent" after={false}/>
           :
             <>
-                {subscribers && subscribers.length !== 0 ? 
-                    // <section className="blogSidebarArea commonSection">
-                    <div className="singleTesti text-center mb-5">
-                        <h2>{subscribers.length} {subscribers.length === 1 ? "Person" : "People"} Subscribed <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>To The Newsletter</span></h2>
-                    </div>
-                    // </section>
-                  :
-                    // <section className="blogSidebarArea commonSection">
-                    <div className="singleTesti text-center">
-                        <h2>No New <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>Subscribers</span></h2>
-                    </div>
-                    // </section>
+                {subscribers && subscribers.length !== 0 ?
+                    <h2>{subscribers.length} {subscribers.length === 1 ? "Person" : "People"} Subscribed To The Newsletter</h2>
+
+                    // <div className="singleTesti text-center mb-5">
+                    //     <h2>{subscribers.length} {subscribers.length === 1 ? "Person" : "People"} Subscribed <img className="testiImg" src="/images/MAKEDREAMSlogo.webp" alt=""/><span>To The Newsletter</span></h2>
+                    // </div>
+                    :
+                    <h2>No New Subscribers</h2>
+
+                    // <div className="singleTesti text-center">
+                    //     <h2>No New Subscribers</h2>
+                    // </div>
                 }
             </>
         }

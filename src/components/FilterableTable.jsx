@@ -32,39 +32,50 @@ const FilterableTable = ({
   const sortedData = useMemo(() => {
     let sorted = [...data];
     if (sortConfig.key) {
-      sorted.sort((a, b) => {
-        if (a[sortConfig.key] < b[sortConfig.key])
-          return sortConfig.direction === "asc" ? -1 : 1;
-        if (a[sortConfig.key] > b[sortConfig.key])
-          return sortConfig.direction === "asc" ? 1 : -1;
-        return 0;
-      });
-      // if (sortConfig.key === "_index") {
-      //   // Sort by original position in the array
-      //   sorted.sort((a, b) => {
-      //     const indexA = data.indexOf(a);
-      //     const indexB = data.indexOf(b);
-      //     return sortConfig.direction === "asc"
-      //       ? indexA - indexB
-      //       : indexB - indexA;
-      //   });
-      // } else {
-      //   // Normal field sorting
-      //   sorted.sort((a, b) => {
-      //     if (a[sortConfig.key] < b[sortConfig.key])
-      //       return sortConfig.direction === "asc" ? -1 : 1;
-      //     if (a[sortConfig.key] > b[sortConfig.key])
-      //       return sortConfig.direction === "asc" ? 1 : -1;
-      //     return 0;
-      //   });
-      // }
+      // sorted.sort((a, b) => {
+      //   if (a[sortConfig.key] < b[sortConfig.key])
+      //     return sortConfig.direction === "asc" ? -1 : 1;
+      //   if (a[sortConfig.key] > b[sortConfig.key])
+      //     return sortConfig.direction === "asc" ? 1 : -1;
+      //   return 0;
+      // });
+      if (sortConfig.key === "_index") {
+        // Sort by original position in the array
+        sorted.sort((a, b) => {
+          const indexA = data.indexOf(a);
+          const indexB = data.indexOf(b);
+          return sortConfig.direction === "asc"
+            ? indexA - indexB
+            : indexB - indexA;
+        });
+      } else {
+        // Normal field sorting
+        sorted.sort((a, b) => {
+          if (a[sortConfig.key] < b[sortConfig.key])
+            return sortConfig.direction === "asc" ? -1 : 1;
+          if (a[sortConfig.key] > b[sortConfig.key])
+            return sortConfig.direction === "asc" ? 1 : -1;
+          return 0;
+        });
+      }
     }
     return sorted;
   }, [data, sortConfig]);
 
   // Filtering logic
+  // const filteredData = useMemo(() => {
+  //   return data.filter((item) =>
+  //     Object.keys(filters).every((key) =>
+  //       item[key]
+  //         ?.toString()
+  //         .toLowerCase()
+  //         .includes(filters[key].toLowerCase())
+  //     )
+  //   );
+  // }, [data, filters]);
+
   const filteredData = useMemo(() => {
-    return data.filter((item) =>
+    return sortedData.filter((item) =>
       Object.keys(filters).every((key) =>
         item[key]
           ?.toString()
@@ -72,7 +83,7 @@ const FilterableTable = ({
           .includes(filters[key].toLowerCase())
       )
     );
-  }, [data, filters]);
+  }, [sortedData, filters]);
 
   // Pagination logic
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -102,19 +113,22 @@ const FilterableTable = ({
           <thead>
             <tr>
               {expandableRow && <th>#</th>}
-              <th>Index</th>
+              <th 
+                style={{ cursor: "pointer" }}
+                onClick={() => handleSort("_index")}
+              >Index</th>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  // style={{ cursor: "pointer" }}
-                  // onClick={() => handleSort(col.key)}
+                  style={{ cursor: "pointer" }}
+                  onClick={() => handleSort(col.key)}
                 >
                   {col.label}{" "}
-                  {/* {sortConfig.key === col.key
+                  {sortConfig.key === col.key
                     ? sortConfig.direction === "asc"
                       ? "▲"
                       : "▼"
-                    : ""} */}
+                    : ""}
                 </th>
               ))}
               {actions.length > 0 && <th>Actions</th>}

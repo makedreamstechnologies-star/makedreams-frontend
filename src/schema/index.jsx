@@ -37,7 +37,7 @@ const singleImg = Yup.mixed().test("fileSize", "Image for multiple images sectio
 export const validationContactSchema = Yup.object({
     full_name : Yup.string().min(2, "Name must have at least 2 letters").max(30, "Name must have at most 30 letters").required("Required"),
     email_address : Yup.string().matches(email_reg, "Please Enter a valid Email").required("Required"),
-    message: Yup.string().min(10, "Message must have at least 10 letters").max(250, "Message must have at most 250 letters").required("Required"),
+    message: Yup.string().min(10, "Message must have at least 10 letters").max(650, "Message must have at most 650 letters").required("Required"),
 })
 
 export const validationSubscribeSchema = Yup.object({

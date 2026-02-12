@@ -61,9 +61,18 @@ export default function Slider({ handleOnServicesClick }) {
             initSlider();
         };
 
-        requestIdleCallback
-        ? requestIdleCallback(() => loadScripts(scripts).then(safeInit))
-        : setTimeout(() => loadScripts(scripts).then(safeInit), 0);
+        // requestIdleCallback
+        // ? requestIdleCallback(() => loadScripts(scripts).then(safeInit))
+        // : setTimeout(() => loadScripts(scripts).then(safeInit), 0);
+
+        const start = async () => {
+            await loadScripts(scripts);
+            requestAnimationFrame(() => {
+                safeInit();
+            });
+        };
+
+        start();
 
         return () => {
             destroyed = true;

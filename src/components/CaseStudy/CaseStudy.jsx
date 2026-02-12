@@ -57,7 +57,7 @@ export default function CaseStudy() {
           :
             <section className="blogGridArea commonSection">
                 <div className="container">
-                    <div className="row">
+                    <div className={`row  ${visibleCS.length === 1 ? "justify-content-center" : ""}`}>
                         {visibleCS && visibleCS.length !==0 ?
                             <>
                                 { visibleCS && visibleCS.map((curCS, index)=>{

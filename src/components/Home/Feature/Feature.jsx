@@ -11,10 +11,8 @@ export default function Feature() {
     { title: "Magento", desc: "Powerful and feature-rich Magento development for growth-focused eCommerce.", img: "/images/logo/Magneto.webp" },
     { title: "API Integration", desc: "Reliable API integrations that connect systems and automate workflows.", img: "/images/logo/api.webp" },
     { title: "CodeIgniter", desc: "Lightweight and high-performance web applications using CodeIgniter.", img: "/images/logo/CodeIgniter.webp" },
-    // { title: "X-Cart", desc: "Flexible and secure X-Cart development for modern online stores.", img: "/images/logo/X-Cart.webp" },
   ];
 
-  // const isNotWide = window.innerWidth <= 1199;
   const [load, setLoad] = useState(false);
   const [isNotWide, setIsNotWide] = useState(window.innerWidth <= 1199);
 

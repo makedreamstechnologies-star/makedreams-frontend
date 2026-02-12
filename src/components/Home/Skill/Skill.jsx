@@ -71,7 +71,6 @@ export default function Skill() {
           </div>
         </div>
       </section>
-      <div className="reverse-triangle overlay2"></div>
     </>
   );
 }

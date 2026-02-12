@@ -44,7 +44,7 @@ export default function BlogGrid() {
           :
             <section className="blogGridArea commonSection">
                 <div className="container">
-                    <div className="row">
+                    <div className={`row ${visibleBlog.length === 1 ? "justify-content-center" : ""}`}>
                         {visibleBlog && visibleBlog.length !==0 ?
                             <>
                                 { visibleBlog && visibleBlog.map(({_id, title, full_name, summary, createdDate, createdMonth, blog_image, commentsCount}, index)=>{
